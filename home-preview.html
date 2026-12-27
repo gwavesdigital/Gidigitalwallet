@@ -35,6 +35,48 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .quick{margin-top:21px}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quick-item{border:1px solid var(--line);border-radius:13px;padding:12px 10px;background:var(--surface);font-size:12px;font-weight:650}.quick-item span{display:block;font-size:18px;margin-bottom:5px}.bottom{display:flex;justify-content:space-around;margin-top:22px;padding:13px 4px 2px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.bottom .active{color:var(--text);font-weight:750}.bottom span{display:flex;flex-direction:column;align-items:center;gap:4px}.bottom i{font-style:normal;font-size:18px}
 @media(min-width:560px){.app{padding-top:24px}.wallet-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.wallet{min-height:96px;padding:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Uniform GI welcome-card tricolour frame for all wallet tiles */
+.wallet{border:1.5px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(90deg,#efc39f 0%,#f5dfcd 32.8%,#fff 33.4%,#fff 66.1%,#dce9dd 66.7%,#9fc5a4 100%) border-box;border-radius:15px;padding:13px 11px}
+:root[data-theme="dark"] .wallet{background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(90deg,#e8a66e 0%,#f2c69e 32.7%,#fff 33.3%,#fff 66.3%,#fff 66.9%,#8dbb94 67.5%,#6f9e78 100%) border-box}
+.tri-card{padding:1.5px;border-radius:17px;background:linear-gradient(90deg,#efc39f 0%,#f5dfcd 32.8%,#fff 33.4%,#fff 66.1%,#dce9dd 66.7%,#9fc5a4 100%);box-shadow:var(--shadow)}
+:root[data-theme="dark"] .tri-card{background:linear-gradient(90deg,#e8a66e 0%,#f2c69e 32.7%,#fff 33.3%,#fff 66.3%,#fff 66.9%,#8dbb94 67.5%,#6f9e78 100%)}
+.tri-card-inner{height:100%;min-height:106px;border-radius:15.5px;background:var(--surface);padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.doc-screen{display:none;margin-top:4px}.doc-screen.active{display:block}
+.doc-head{display:flex;align-items:center;gap:10px;margin-bottom:15px}.doc-head h2{font-size:19px;margin:0}.doc-head p{font-size:11px;color:var(--muted);margin:3px 0 0}
+.doc-back{border:0;background:transparent;color:var(--muted);padding:3px 0 13px;font-size:12px}
+.doc-folder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.doc-folder{border:0;background:transparent;text-align:left;padding:0;min-width:0}
+.doc-folder .tri-card-inner{min-height:112px}
+.doc-folder .folder-icon{font-size:25px;line-height:1}
+.doc-folder b{font-size:13px}.doc-folder small{font-size:10px;color:var(--muted)}
+.doc-action{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px;display:flex;align-items:center;gap:12px;text-align:left;margin-top:10px}
+.doc-action .action-icon{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:21px;flex:none}
+.doc-action b{display:block;font-size:13px}.doc-action small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.doc-primary{width:100%;border:0;border-radius:13px;background:var(--text);color:var(--bg);padding:14px;font-weight:750;margin-top:14px}
+.doc-secondary{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 12px;font-size:12px}
+.doc-empty{border:1px dashed var(--line);border-radius:14px;padding:22px 14px;text-align:center;color:var(--muted);font-size:12px;margin-top:14px}
+.doc-toolbar{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.doc-pages{display:grid;gap:10px;margin-top:12px}
+.doc-page{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--surface);display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:center}
+.doc-page img,.doc-page .pdf-thumb{width:76px;height:88px;object-fit:contain;background:var(--soft);border-radius:8px}
+.doc-page .pdf-thumb{display:grid;place-items:center;font-size:12px;font-weight:800}
+.doc-page b{font-size:11px;display:block;overflow-wrap:anywhere}.doc-page small{font-size:10px;color:var(--muted)}
+.doc-page-controls{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.doc-page-controls button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 7px;font-size:10px}
+.doc-edit-preview{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--soft);text-align:center;margin-top:12px}
+.doc-edit-preview img{max-width:100%;max-height:260px;object-fit:contain;transition:filter .15s,transform .15s}
+.doc-edit-preview iframe{width:100%;height:360px;border:0;background:#fff}
+.doc-edit-preview label{display:block;text-align:left;font-size:11px;color:var(--muted);margin-top:10px}
+.doc-edit-preview input{width:100%}
+.doc-hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}
+.doc-status{padding:11px;border-radius:12px;background:var(--soft);font-size:11px;color:var(--muted);margin-top:12px}
+.auth-screen{display:none;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:22px 18px;text-align:center;margin-top:8px}
+.auth-screen.active{display:block}.auth-screen .auth-mark{width:70px;height:70px;border-radius:22px;background:var(--soft);display:grid;place-items:center;margin:0 auto 15px}
+.auth-screen h2{font-size:19px;margin:0 0 6px}.auth-screen p{font-size:12px;color:var(--muted);line-height:1.5}
+.auth-demo{border:1px solid var(--orange);border-radius:12px;padding:11px;text-align:left;font-size:11px;color:var(--muted);margin:15px 0}
+@media(min-width:560px){.doc-folder-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -80,6 +122,62 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
  <article class="wallet"><svg class="yellow" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 9a7 7 0 0 1 12-2l2 5M4 12l2 5a7 7 0 0 0 12-2"/></svg><b>Subscription Wallet</b></article>
  <article class="wallet"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20q0-7 6-7t6 7M15 14q5-1 6 5"/></svg><b>Social Wallet</b></article>
  <article class="wallet"><svg class="orange" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M8 13h3M8 17h7"/></svg><b>Planner Wallet</b></article>
+</section>
+
+<section class="auth-screen" id="walletAuthScreen" aria-live="polite">
+ <div class="auth-mark"><span style="font-size:34px">⌑</span></div>
+ <h2 id="authWalletName">Verify to Open Wallet</h2>
+ <p data-en="Use the fingerprint or face authentication supported by your device." data-te="మీ పరికరం అందించే వేలిముద్ర లేదా ముఖ గుర్తింపుతో ధృవీకరించండి.">మీ పరికరం అందించే వేలిముద్ర లేదా ముఖ గుర్తింపుతో ధృవీకరించండి.</p>
+ <div class="auth-demo"><b data-en="Prototype notice" data-te="ప్రివ్యూ గమనిక">ప్రివ్యూ గమనిక</b><br><span data-en="Real biometric verification is not connected yet. This preview button only demonstrates the next screen; it does not verify your identity." data-te="నిజమైన బయోమెట్రిక్ ధృవీకరణ ఇంకా అనుసంధానం కాలేదు. ఈ ప్రివ్యూ బటన్ తదుపరి స్క్రీన్‌ను మాత్రమే చూపిస్తుంది; మీ గుర్తింపును ధృవీకరించదు.">నిజమైన బయోమెట్రిక్ ధృవీకరణ ఇంకా అనుసంధానం కాలేదు. ఈ ప్రివ్యూ బటన్ తదుపరి స్క్రీన్‌ను మాత్రమే చూపిస్తుంది; మీ గుర్తింపును ధృవీకరించదు.</span></div>
+ <button class="doc-primary" id="authPreviewContinue" type="button" data-en="Continue Preview (Not Verified)" data-te="ప్రివ్యూ కొనసాగించండి (ధృవీకరణ కాదు)">ప్రివ్యూ కొనసాగించండి (ధృవీకరణ కాదు)</button>
+ <button class="doc-secondary" id="authCancel" type="button" style="margin-top:10px" data-en="Cancel" data-te="రద్దు చేయండి">రద్దు చేయండి</button>
+</section>
+<section class="doc-screen" id="docScreen" aria-live="polite">
+ <button class="doc-back" id="docHomeBack" type="button">← <span data-en="Back to Wallets" data-te="వాలెట్లకు వెనక్కి">వాలెట్లకు వెనక్కి</span></button>
+ <div id="docFolderHome">
+  <div class="doc-head"><div class="detail-symbol">▤</div><div><h2 data-en="Doc Wallet" data-te="డాక్ వాలెట్">డాక్ వాలెట్</h2><p data-en="Choose a folder to organise your documents" data-te="మీ డాక్యుమెంట్లను క్రమబద్ధీకరించడానికి ఫోల్డర్ ఎంచుకోండి">మీ డాక్యుమెంట్లను క్రమబద్ధీకరించడానికి ఫోల్డర్ ఎంచుకోండి</p></div></div>
+  <div class="doc-folder-grid">
+   <button class="doc-folder" data-folder="Education"><div class="tri-card"><div class="tri-card-inner"><span class="folder-icon">🎓</span><b data-en="Education" data-te="విద్య">విద్య</b><small data-en="Study records" data-te="విద్యా పత్రాలు">విద్యా పత్రాలు</small></div></div></button>
+   <button class="doc-folder" data-folder="Personal"><div class="tri-card"><div class="tri-card-inner"><span class="folder-icon">👤</span><b data-en="Personal" data-te="వ్యక్తిగతం">వ్యక్తిగతం</b><small data-en="Personal files" data-te="వ్యక్తిగత ఫైల్స్">వ్యక్తిగత ఫైల్స్</small></div></div></button>
+   <button class="doc-folder" data-folder="Work"><div class="tri-card"><div class="tri-card-inner"><span class="folder-icon">💼</span><b data-en="Work" data-te="పని">పని</b><small data-en="Work documents" data-te="పని పత్రాలు">పని పత్రాలు</small></div></div></button>
+   <button class="doc-folder" data-folder="Other"><div class="tri-card"><div class="tri-card-inner"><span class="folder-icon">📁</span><b data-en="Other" data-te="ఇతరాలు">ఇతరాలు</b><small data-en="Other documents" data-te="ఇతర పత్రాలు">ఇతర పత్రాలు</small></div></div></button>
+  </div>
+  <button class="doc-action" id="createFolder"><span class="action-icon">＋</span><span><b data-en="Create New Folder" data-te="కొత్త ఫోల్డర్ సృష్టించండి">కొత్త ఫోల్డర్ సృష్టించండి</b><small data-en="Add your own document section" data-te="మీకు కావలసిన కొత్త విభాగాన్ని జోడించండి">మీకు కావలసిన కొత్త విభాగాన్ని జోడించండి</small></span></button>
+ </div>
+ <div id="docFolderView" hidden>
+  <div class="doc-head"><div class="detail-symbol">📁</div><div><h2 id="activeFolderTitle">Education</h2><p data-en="Documents in this folder" data-te="ఈ ఫోల్డర్‌లోని డాక్యుమెంట్లు">ఈ ఫోల్డర్‌లోని డాక్యుమెంట్లు</p></div></div>
+  <div id="savedDocList" class="doc-empty" data-en="No documents in this folder yet." data-te="ఈ ఫోల్డర్‌లో ఇంకా డాక్యుమెంట్లు లేవు.">ఈ ఫోల్డర్‌లో ఇంకా డాక్యుమెంట్లు లేవు.</div>
+  <button class="doc-primary" id="addDocument">＋ <span data-en="Add Document" data-te="డాక్యుమెంట్ జోడించండి">డాక్యుమెంట్ జోడించండి</span></button>
+ </div>
+ <div id="docMethodView" hidden>
+  <div class="doc-head"><div class="detail-symbol">＋</div><div><h2 data-en="Add Document" data-te="డాక్యుమెంట్ జోడించండి">డాక్యుమెంట్ జోడించండి</h2><p id="methodFolderName"></p></div></div>
+  <button class="doc-action" id="scanDocument"><span class="action-icon">📷</span><span><b data-en="Scan Document" data-te="డాక్యుమెంట్ స్కాన్ చేయండి">డాక్యుమెంట్ స్కాన్ చేయండి</b><small data-en="Use your camera to capture pages" data-te="కెమెరాతో పేజీలను ఫోటో తీయండి">కెమెరాతో పేజీలను ఫోటో తీయండి</small></span></button>
+  <button class="doc-action" id="uploadDocument"><span class="action-icon">📂</span><span><b data-en="Upload File" data-te="ఫైల్ అప్‌లోడ్ చేయండి">ఫైల్ అప్‌లోడ్ చేయండి</b><small data-en="Choose PDF or image files from your device" data-te="మీ ఫోన్ నుంచి PDF లేదా ఇమేజ్ ఫైల్స్ ఎంచుకోండి">మీ ఫోన్ నుంచి PDF లేదా ఇమేజ్ ఫైల్స్ ఎంచుకోండి</small></span></button>
+  <p class="doc-hint" data-en="You can add multiple image pages to one document. Camera access depends on your browser and device permissions." data-te="ఒకే డాక్యుమెంట్‌కు అనేక ఇమేజ్ పేజీలు జోడించవచ్చు. కెమెరా యాక్సెస్ మీ బ్రౌజర్, పరికర అనుమతులపై ఆధారపడి ఉంటుంది.">ఒకే డాక్యుమెంట్‌కు అనేక ఇమేజ్ పేజీలు జోడించవచ్చు. కెమెరా యాక్సెస్ మీ బ్రౌజర్, పరికర అనుమతులపై ఆధారపడి ఉంటుంది.</p>
+ </div>
+ <div id="docEditorView" hidden>
+  <div class="doc-head"><div class="detail-symbol">✎</div><div><h2 data-en="Edit & Preview" data-te="సవరించండి & ప్రివ్యూ చూడండి">సవరించండి & ప్రివ్యూ చూడండి</h2><p data-en="Review pages before saving" data-te="సేవ్ చేసే ముందు పేజీలను పరిశీలించండి">సేవ్ చేసే ముందు పేజీలను పరిశీలించండి</p></div></div>
+  <label style="display:block;font-size:11px;color:var(--muted)" for="docName" data-en="Document name" data-te="డాక్యుమెంట్ పేరు">డాక్యుమెంట్ పేరు</label>
+  <input id="docName" type="text" maxlength="80" placeholder="Document name" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--text);margin-top:6px">
+  <div class="doc-edit-preview" id="docEditPreview"><div class="doc-empty" data-en="Select a page to preview it here." data-te="ప్రివ్యూ కోసం ఒక పేజీని ఎంచుకోండి.">ప్రివ్యూ కోసం ఒక పేజీని ఎంచుకోండి.</div></div>
+  <div class="doc-toolbar">
+   <button class="doc-secondary" id="rotatePage">↻ <span data-en="Rotate" data-te="తిప్పండి">తిప్పండి</span></button>
+   <button class="doc-secondary" id="removePage">× <span data-en="Remove Page" data-te="పేజీ తొలగించండి">పేజీ తొలగించండి</span></button>
+   <button class="doc-secondary" id="addMorePages">＋ <span data-en="Add Pages" data-te="పేజీలు జోడించండి">పేజీలు జోడించండి</span></button>
+  </div>
+  <div class="doc-edit-preview" id="docAdjustments" hidden>
+   <label>Brightness <input id="docBrightness" type="range" min="50" max="150" value="100"></label>
+   <label>Contrast <input id="docContrast" type="range" min="50" max="150" value="100"></label>
+   <label>Zoom / Crop preview <input id="docZoom" type="range" min="100" max="180" value="100"></label>
+   <label>Filter <select id="docFilter" style="width:100%;padding:8px;border-radius:8px;background:var(--surface);color:var(--text)"><option value="none">Original</option><option value="grayscale(1)">Grayscale</option><option value="contrast(1.15) grayscale(1)">Document</option><option value="sepia(.35)">Warm</option></select></label>
+  </div>
+  <div class="doc-pages" id="docPages"></div>
+  <button class="doc-primary" id="saveDocument" data-en="Save to This Folder" data-te="ఈ ఫోల్డర్‌లో సేవ్ చేయండి">ఈ ఫోల్డర్‌లో సేవ్ చేయండి</button>
+  <p class="doc-hint" data-en="Prototype only: files and edits stay in this page session. Secure permanent storage, true image cropping, and image-to-PDF export are not implemented yet. Avoid sensitive documents until those protections are built and tested." data-te="ఇది ప్రోటోటైప్ మాత్రమే: ఫైల్స్, సవరణలు ఈ పేజీ సెషన్‌లోనే ఉంటాయి. శాశ్వత భద్రమైన నిల్వ, నిజమైన ఇమేజ్ క్రాపింగ్, ఇమేజ్‌లను PDFగా మార్చడం ఇంకా అమలుకాలేదు. ఆ రక్షణలు అమలై పరీక్షించే వరకు సున్నితమైన పత్రాలు ఉపయోగించవద్దు.">ఇది ప్రోటోటైప్ మాత్రమే: ఫైల్స్, సవరణలు ఈ పేజీ సెషన్‌లోనే ఉంటాయి. శాశ్వత భద్రమైన నిల్వ, నిజమైన ఇమేజ్ క్రాపింగ్, ఇమేజ్‌లను PDFగా మార్చడం ఇంకా అమలుకాలేదు. ఆ రక్షణలు అమలై పరీక్షించే వరకు సున్నితమైన పత్రాలు ఉపయోగించవద్దు.</p>
+ </div>
+ <input id="scanInput" type="file" accept="image/*" capture="environment" multiple hidden>
+ <input id="uploadInput" type="file" accept="image/*,application/pdf" multiple hidden>
+ <div id="docNotice" class="doc-status" hidden></div>
 </section>
 <section class="wallet-detail" id="walletDetail" aria-live="polite">
  <button class="detail-back" id="detailBack" type="button">← <span data-en="Back to Home" data-te="హోమ్‌కు వెనక్కి">హోమ్‌కు వెనక్కి</span></button>
@@ -128,14 +226,50 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
  }
  document.querySelectorAll('.wallet').forEach((card,index)=>{
   card.setAttribute('role','button');card.setAttribute('tabindex','0');
-  card.addEventListener('click',()=>openWallet(index));
-  card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openWallet(index)}});
+  card.addEventListener('click',()=>showWalletAuth(index));
+  card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();showWalletAuth(index)}});
  });
  document.getElementById('detailBack').addEventListener('click',closeWallet);
+
+ // Device authentication gate is UI-only until real WebAuthn credentials and server challenges are configured.
+ let pendingWalletIndex=null;
+ const authScreen=document.getElementById('walletAuthScreen');
+ function showWalletAuth(index){pendingWalletIndex=index;homeSections.forEach(el=>el.hidden=true);detail.classList.remove('active');document.getElementById('docScreen').classList.remove('active');authScreen.classList.add('active');document.getElementById('authWalletName').textContent=(lang==='te'?walletData[index][1]:walletData[index][0])+' · '+(lang==='te'?'ధృవీకరించండి':'Verify to Open');window.scrollTo({top:0,behavior:'smooth'});}
+ document.getElementById('authPreviewContinue').addEventListener('click',()=>{const i=pendingWalletIndex;authScreen.classList.remove('active');pendingWalletIndex=null;if(i===0){openDocHome();return;}openWallet(i);});
+ document.getElementById('authCancel').addEventListener('click',()=>{authScreen.classList.remove('active');pendingWalletIndex=null;homeSections.forEach(el=>el.hidden=false);window.scrollTo({top:0,behavior:'smooth'});});
+ // Doc Wallet flow: folder -> add -> scan/upload -> edit/preview -> save.
+ const docScreen=document.getElementById('docScreen'),docFolderHome=document.getElementById('docFolderHome'),docFolderView=document.getElementById('docFolderView'),docMethodView=document.getElementById('docMethodView'),docEditorView=document.getElementById('docEditorView');
+ let activeFolder='Education',docPages=[],activePage=0,folderDocs={},customFolders=[];
+ function docView(view){docFolderHome.hidden=view!=='home';docFolderView.hidden=view!=='folder';docMethodView.hidden=view!=='method';docEditorView.hidden=view!=='editor';document.getElementById('docNotice').hidden=true;}
+ function openDocHome(){authScreen.classList.remove('active');docScreen.classList.add('active');detail.classList.remove('active');homeSections.forEach(el=>el.hidden=true);docView('home');window.scrollTo({top:0,behavior:'smooth'});}
+ function closeDocHome(){docScreen.classList.remove('active');homeSections.forEach(el=>el.hidden=false);window.scrollTo({top:0,behavior:'smooth'});}
+ function openFolder(name){activeFolder=name;document.getElementById('activeFolderTitle').textContent=name;renderFolderDocs();docView('folder');window.scrollTo({top:0,behavior:'smooth'});}
+ function renderFolderDocs(){const list=document.getElementById('savedDocList'),docs=folderDocs[activeFolder]||[];list.className=docs.length?'doc-pages':'doc-empty';list.innerHTML=docs.length?docs.map(d=>'<div class="doc-page"><div class="pdf-thumb">DOC</div><div><b>'+escapeDoc(d.name)+'</b><small>'+d.count+' page(s) · This session only</small></div></div>').join(''):(lang==='te'?'ఈ ఫోల్డర్‌లో ఇంకా డాక్యుమెంట్లు లేవు.':'No documents in this folder yet.');}
+ function escapeDoc(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+ function openEditor(files){const arr=Array.from(files||[]);if(!arr.length)return;arr.forEach(file=>{if(file.type.startsWith('image/')||file.type==='application/pdf')docPages.push({file,name:file.name,url:URL.createObjectURL(file),type:file.type,rotation:0});});if(!docPages.length)return;activePage=0;document.getElementById('docName').value=docPages[0].name.replace(/\.[^.]+$/,'');docView('editor');renderDocEditor();window.scrollTo({top:0,behavior:'smooth'});}
+ function renderDocEditor(){const p=docPages[activePage];const preview=document.getElementById('docEditPreview');if(!p){preview.innerHTML='<div class="doc-empty">No pages selected.</div>';document.getElementById('docPages').innerHTML='';return;}preview.innerHTML=p.type==='application/pdf'?'<iframe title="PDF preview" src="'+p.url+'"></iframe>':'<img id="activeDocImage" alt="Document page preview" src="'+p.url+'" style="transform:rotate('+p.rotation+'deg)">';document.getElementById('docAdjustments').hidden=p.type==='application/pdf';renderDocPages();applyDocAdjustments();}
+ function renderDocPages(){document.getElementById('docPages').innerHTML=docPages.map((p,i)=>'<div class="doc-page" data-page="'+i+'">'+(p.type==='application/pdf'?'<div class="pdf-thumb">PDF</div>':'<img alt="" src="'+p.url+'">')+'<div><b>'+escapeDoc(p.name)+'</b><small>Page / file '+(i+1)+'</small><div class="doc-page-controls"><button data-act="select" data-i="'+i+'">Open</button><button data-act="up" data-i="'+i+'">↑</button><button data-act="down" data-i="'+i+'">↓</button><button data-act="remove" data-i="'+i+'">Remove</button></div></div></div>').join('');}
+ function applyDocAdjustments(){const img=document.getElementById('activeDocImage');if(!img)return;const b=document.getElementById('docBrightness').value,cx=document.getElementById('docContrast').value,z=document.getElementById('docZoom').value,f=document.getElementById('docFilter').value;img.style.filter='brightness('+b+'%) contrast('+cx+'%) '+f;img.style.transform='rotate('+docPages[activePage].rotation+'deg) scale('+z/100+')';}
+ function revokeDocUrls(){docPages.forEach(p=>{if(p.url)URL.revokeObjectURL(p.url);});}
+ document.querySelectorAll('.doc-folder').forEach(btn=>btn.addEventListener('click',()=>openFolder(btn.dataset.folder)));
+ document.getElementById('createFolder').addEventListener('click',()=>{const name=prompt(lang==='te'?'కొత్త ఫోల్డర్ పేరు నమోదు చేయండి':'Enter a new folder name');if(!name||!name.trim())return;const clean=name.trim().slice(0,40);if(['Education','Personal','Work','Other',...customFolders].some(x=>x.toLowerCase()===clean.toLowerCase())){alert(lang==='te'?'ఈ ఫోల్డర్ ఇప్పటికే ఉంది.':'That folder already exists.');return;}customFolders.push(clean);const btn=document.createElement('button');btn.className='doc-folder';btn.dataset.folder=clean;btn.innerHTML='<div class="tri-card"><div class="tri-card-inner"><span class="folder-icon">📁</span><b>'+escapeDoc(clean)+'</b><small>Custom folder</small></div></div>';btn.addEventListener('click',()=>openFolder(clean));document.querySelector('.doc-folder-grid').appendChild(btn);});
+ document.getElementById('docHomeBack').addEventListener('click',closeDocHome);
+ document.getElementById('addDocument').addEventListener('click',()=>{document.getElementById('methodFolderName').textContent=activeFolder;docView('method');});
+ document.getElementById('scanDocument').addEventListener('click',()=>document.getElementById('scanInput').click());
+ document.getElementById('uploadDocument').addEventListener('click',()=>document.getElementById('uploadInput').click());
+ document.getElementById('addMorePages').addEventListener('click',()=>document.getElementById('uploadInput').click());
+ document.getElementById('scanInput').addEventListener('change',e=>{openEditor(e.target.files);e.target.value='';});
+ document.getElementById('uploadInput').addEventListener('change',e=>{openEditor(e.target.files);e.target.value='';});
+ document.getElementById('rotatePage').addEventListener('click',()=>{if(!docPages[activePage])return;docPages[activePage].rotation=(docPages[activePage].rotation+90)%360;renderDocEditor();});
+ document.getElementById('removePage').addEventListener('click',()=>{const p=docPages.splice(activePage,1)[0];if(p?.url)URL.revokeObjectURL(p.url);activePage=Math.max(0,Math.min(activePage,docPages.length-1));renderDocEditor();});
+ document.getElementById('docPages').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const i=Number(b.dataset.i),act=b.dataset.act;if(act==='select'){activePage=i;renderDocEditor();}else if(act==='remove'){const p=docPages.splice(i,1)[0];if(p?.url)URL.revokeObjectURL(p.url);activePage=Math.min(activePage,docPages.length-1);renderDocEditor();}else if(act==='up'&&i>0){[docPages[i-1],docPages[i]]=[docPages[i],docPages[i-1]];activePage=i-1;renderDocEditor();}else if(act==='down'&&i<docPages.length-1){[docPages[i+1],docPages[i]]=[docPages[i],docPages[i+1]];activePage=i+1;renderDocEditor();}});
+ ['docBrightness','docContrast','docZoom','docFilter'].forEach(id=>document.getElementById(id).addEventListener('input',applyDocAdjustments));
+ document.getElementById('saveDocument').addEventListener('click',()=>{if(!docPages.length){alert(lang==='te'?'ముందుగా కనీసం ఒక పేజీ జోడించండి.':'Add at least one page first.');return;}const name=document.getElementById('docName').value.trim()||docPages[0].name;folderDocs[activeFolder]=folderDocs[activeFolder]||[];folderDocs[activeFolder].push({name,count:docPages.length});revokeDocUrls();docPages=[];renderFolderDocs();docView('folder');document.getElementById('docNotice').hidden=false;document.getElementById('docNotice').textContent=lang==='te'?'ప్రివ్యూ సెషన్‌లో డాక్యుమెంట్ జోడించబడింది. పేజీ మూసిన తర్వాత ఫైల్ నిల్వ ఉండదు.':'Added to this preview session only. The file will not persist after the page closes.';});
+
  document.querySelector('.bottom span').addEventListener('click',closeWallet);
  const themeBtn=document.getElementById('themeBtn'),langBtn=document.getElementById('langBtn');
  let theme=localStorage.getItem('gi-theme')||'system',lang=localStorage.getItem('gi-lang')||'te';
- function applyTheme(){const dark=theme==='dark'||(theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);root.dataset.theme=dark?'dark':'light';themeBtn.textContent=dark?'☀':'◐';document.querySelector('meta[name="theme-color"]').content=dark?'#111315':'#ffffff'}
+ function applyTheme(){const dark=theme==='dark'||(theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);root.dataset.theme=dark?'dark':'light';themeBtn.textContent=dark?'☀':'◐';document.querySelector('meta[name="theme-color"]').content=dark?'#000000':'#ffffff'}
  function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-en][data-te]').forEach(el=>el.textContent=el.dataset[lang==='te'?'te':'en']);langBtn.textContent=lang==='te'?'తెలుగు':'English';if(detail.classList.contains('active')){const i=walletData.findIndex(x=>x[0]===document.getElementById('detailTitle').textContent||x[1]===document.getElementById('detailTitle').textContent);if(i>=0){document.getElementById('detailTitle').textContent=lang==='te'?walletData[i][1]:walletData[i][0];document.getElementById('detailNote').textContent=lang==='te'?walletData[i][6]:walletData[i][5];document.getElementById('detailCount').textContent=lang==='te'?'ఇంకా వివరాలు లేవు':'No items';}}}
  themeBtn.addEventListener('click',()=>{theme=theme==='system'?'light':theme==='light'?'dark':'system';localStorage.setItem('gi-theme',theme);applyTheme()});
  langBtn.addEventListener('click',()=>{lang=lang==='te'?'en':'te';localStorage.setItem('gi-lang',lang);applyLang()});
