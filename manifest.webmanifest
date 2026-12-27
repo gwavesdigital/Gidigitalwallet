@@ -1,0 +1,17 @@
+{
+  "id": "./integrated-preview.html",
+  "name": "GI Digital Wallet",
+  "short_name": "GI Wallet",
+  "description": "Your personal digital space",
+  "lang": "en-IN",
+  "start_url": "./integrated-preview.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
