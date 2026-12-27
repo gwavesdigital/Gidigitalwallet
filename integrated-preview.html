@@ -185,7 +185,7 @@ h1{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:0 0 8px}h2{font-
  refreshInstallButton();
  if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 
- function applyTheme(){let dark=theme==='dark'||(theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);root.dataset.theme=dark?'dark':'light';themeBtn.textContent=dark?'☀':'◐';document.querySelector('meta[name="theme-color"]').content=dark?'#111315':'#ffffff'}
+ function applyTheme(){let dark=theme==='dark'||(theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);root.dataset.theme=dark?'dark':'light';themeBtn.textContent=dark?'☀':'◐';document.querySelector('meta[name="theme-color"]').content=dark?'#000000':'#ffffff'}
  function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-en][data-te]').forEach(el=>el.textContent=el.dataset[lang==='te'?'te':'en']);langBtn.textContent=lang==='te'?'తెలుగు':'English';document.getElementById('initTab').textContent=lang==='te'?'మొదటి సెటప్':'First-time setup';document.getElementById('loginTab').textContent=lang==='te'?'లాగిన్':'Returning login';showMessage(messageIndex)}
  themeBtn.addEventListener('click',()=>{theme=theme==='system'?'light':theme==='light'?'dark':'system';localStorage.setItem('gi-theme',theme);applyTheme()});
  langBtn.addEventListener('click',()=>{lang=lang==='te'?'en':'te';localStorage.setItem('gi-lang',lang);applyLang()});
