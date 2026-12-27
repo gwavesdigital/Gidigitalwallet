@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<title>GI Digital Wallet — Master Blueprint</title>
+<style>
+  @page { margin: 20mm; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Telugu', Arial, sans-serif;
+    line-height: 1.6; color: #1E293B; max-width: 900px;
+    margin: 0 auto; padding: 20px; background: #fff;
+  }
+  h1 { color: #0F172A; border-bottom: 4px solid #10B981; padding-bottom: 12px; font-size: 32px; }
+  h2 { color: #0F172A; background: #F1F5F9; padding: 10px 16px; border-left: 5px solid #10B981; margin-top: 32px; page-break-after: avoid; }
+  h3 { color: #1E3A8A; margin-top: 20px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; page-break-inside: avoid; }
+  th { background: #0F172A; color: #fff; padding: 10px; text-align: left; }
+  td { padding: 8px 10px; border-bottom: 1px solid #E2E8F0; }
+  tr:nth-child(even) { background: #F8FAFC; }
+  code, pre { background: #0F172A; color: #10B981; padding: 2px 6px; border-radius: 4px; font-family: 'Consolas', monospace; }
+  pre { padding: 14px; overflow-x: auto; font-size: 13px; }
+  .header-box { background: linear-gradient(135deg, #0F172A, #1E3A8A); color: #fff; padding: 40px; border-radius: 16px; text-align: center; margin-bottom: 30px; }
+  .header-box h1 { color: #fff; border: none; }
+  .tagline { color: #F59E0B; font-size: 18px; font-style: italic; }
+  .badge { display: inline-block; background: #10B981; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+  .decision { background: #FFFBEB; border-left: 4px solid #F59E0B; padding: 12px 16px; margin: 12px 0; }
+  .flow { background: #F0FDF4; border: 2px dashed #10B981; padding: 20px; border-radius: 12px; font-family: monospace; white-space: pre; font-size: 13px; }
+  ul li { margin: 4px 0; }
+  .footer { text-align: center; margin-top: 40px; padding: 20px; background: #0F172A; color: #10B981; border-radius: 12px; }
+  @media print { body { padding: 0; } .header-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+
+<div class="header-box">
+  <h1>GI DIGITAL WALLET</h1>
+  <p class="tagline">"మీ డిజిటల్ లైఫ్ — ఒకే లాకర్‌లో, సేఫ్‌గా"</p>
+  <p><span class="badge">MASTER BLUEPRINT</span> <span class="badge">FINAL DECISIONS</span> <span class="badge">VERSION 1.0</span></p>
+</div>
+
+<h2>1️⃣ PROJECT IDENTITY (FINAL)</h2>
+<table>
+<tr><th>Field</th><th>Decision</th></tr>
+<tr><td><b>App Name</b></td><td><b>GI DIGITAL WALLET</b></td></tr>
+<tr><td>Short Name</td><td>GI Wallet</td></tr>
+<tr><td>Tagline</td><td>"మీ డిజిటల్ లైఫ్ — ఒకే లాకర్‌లో, సేఫ్‌గా"</td></tr>
+<tr><td>Logo Concept</td><td>🛡️ + 💼 (Shield + Wallet)</td></tr>
+<tr><td>Primary Color</td><td>#0F172A (Deep Navy)</td></tr>
+<tr><td>Accent Color</td><td>#10B981 (Emerald)</td></tr>
+<tr><td>Highlight Color</td><td>#F59E0B (Gold)</td></tr>
+<tr><td>Danger Color</td><td>#EF4444 (Red)</td></tr>
+<tr><td>Default Language</td><td>తెలుగు (Telugu)</td></tr>
+<tr><td>Supported Languages</td><td>Telugu + English + Hindi</td></tr>
+<tr><td>Platform</td><td>PWA (Android / iOS / Desktop)</td></tr>
+<tr><td>Marketing Position</td><td>"Hack Resistant" (NOT "Hack Proof")</td></tr>
+</table>
+
+<h2>2️⃣ FINAL FEATURE SCOPE — 12 WALLETS</h2>
+
+<h3>🔐 DATA WALLETS (7)</h3>
+<table>
+<tr><th>#</th><th>Wallet</th><th>Stores</th><th>Phase</th></tr>
+<tr><td>1</td><td>📄 Doc Wallet</td><td>Aadhaar, PAN, Ration, Certificates, Insurance</td><td>MVP</td></tr>
+<tr><td>2</td><td>🆔 ID Wallet</td><td>Verified IDs (filtered view from Doc + QR)</td><td>V3</td></tr>
+<tr><td>3</td><td>🔑 Password Wallet</td><td>Login details + generator</td><td>MVP</td></tr>
+<tr><td>4</td><td>🔒 Security Wallet</td><td>Private photos, files</td><td>V2</td></tr>
+<tr><td>5</td><td>💳 Card Wallet</td><td>Debit / Credit cards</td><td>V2</td></tr>
+<tr><td>6</td><td>🏥 Health Wallet</td><td>Prescriptions, Lab reports</td><td>V2</td></tr>
+<tr><td>7</td><td>📝 Notes Wallet</td><td>Private notes</td><td>V3</td></tr>
+</table>
+
+<h3>💰 MONEY WALLET (1)</h3>
+<table>
+<tr><th>#</th><th>Wallet</th><th>Stores</th><th>Phase</th></tr>
+<tr><td>8</td><td>💵 Money Wallet</td><td>Budget + Expenses + Savings + Money Plan</td><td>MVP (Basic)</td></tr>
+</table>
+
+<h3>🔔 LIFE WALLETS (4)</h3>
+<table>
+<tr><th>#</th><th>Wallet</th><th>Stores</th><th>Phase</th></tr>
+<tr><td>9</td><td>🧾 Bill Wallet</td><td>Power, Water, Gas, Mobile, DTH</td><td>MVP (Basic)</td></tr>
+<tr><td>10</td><td>📺 Subscription Wallet</td><td>Netflix, Hotstar, Spotify, OTT</td><td>V2</td></tr>
+<tr><td>11</td><td>📱 Social Wallet</td><td>Instagram, FB, X logins</td><td>V3</td></tr>
+<tr><td>12</td><td>📅 Planner Wallet</td><td>Reminders, Tasks, Goals</td><td>V3</td></tr>
+</table>
+
+<div class="decision"><b>KEY DECISION:</b> ID Wallet = filtered view from Doc Wallet (NO duplicate storage)</div>
+
+<h2>3️⃣ MVP DEFINITION (FINAL)</h2>
+<div class="flow">GI DIGITAL WALLET — MVP
+5 Weeks Timeline
+─────────────────────────────────────
+✅ 📄 Doc Wallet (Scan + Save + Search)
+✅ 🔑 Password Wallet (Generator + Save)
+✅ 💵 Money Wallet (Expense + Budget Basic)
+✅ 🧾 Bill Wallet (Reminders)
+✅ 🔐 Login System (Random PIN + Biometric)
+✅ 🚨 Panic Mode
+✅ 📴 Offline Support
+─────────────────────────────────────
+🎯 Target: 100 users
+📅 Duration: 5 weeks
+💰 Cost: ₹0 (Free tools)</div>
+
+<h2>4️⃣ LOGIN SYSTEM (FINAL DECISION)</h2>
+
+<h3>🎯 CONCEPT: Biometric-Protected One-Time Random PIN</h3>
+
+<table>
+<tr><th>Feature</th><th>Decision</th></tr>
+<tr><td>PIN Type</td><td>Random 4-digit (every session)</td></tr>
+<tr><td>PIN Validity</td><td><b>30 seconds</b></td></tr>
+<tr><td>Biometric</td><td><b>Finger OR Face (either one)</b></td></tr>
+<tr><td>Wrong PIN</td><td><b>3 attempts → new PIN</b></td></tr>
+<tr><td>PIN Usage</td><td><b>One-time only</b></td></tr>
+<tr><td>Storage</td><td><b>RAM only (never on disk)</b></td></tr>
+<tr><td>Sign Out</td><td><b>Clear key + PIN</b></td></tr>
+<tr><td>Tech</td><td>WebAuthn (device auto-select)</td></tr>
+<tr><td>UI</td><td>Two buttons + "OR" divider</td></tr>
+</table>
+
+<h3>🔄 FINAL LOGIN FLOW</h3>
+<div class="flow">Open App
+    ↓
+Generate Random PIN (RAM only)
+    ↓
+👆 Finger OR 😊 Face (either one)
+    ↓
+✅ Verified
+    ↓
+🔢 Display PIN (30 seconds countdown)
+    ↓
+⌨️ Enter PIN
+    ↓
+✅ PIN correct → PIN invalidated
+    ↓
+🔑 Master Key → RAM only
+    ↓
+🔓 Vault unlocks
+    ↓
+📱 Use app
+    ↓
+🚪 Sign out / Lock / Close
+    ↓
+🔑 Key + 🎲 PIN → cleared from RAM
+    ↓
+🔄 Next open → NEW random PIN</div>
+
+<h3>❌ REMOVED (Final)</h3>
+<ul>
+<li>❌ User-set PIN (random PIN only)</li>
+<li>❌ Both biometrics required (either one enough)</li>
+<li>❌ Camera face detection (WebAuthn only)</li>
+</ul>
+
+<h2>5️⃣ SECURITY ARCHITECTURE (FINAL — 7 LAYERS)</h2>
+<table>
+<tr><th>Layer</th><th>Technology</th><th>Details</th></tr>
+<tr><td>1</td><td>Local-First</td><td>Data on phone only</td></tr>
+<tr><td>2</td><td>AES-256-GCM</td><td>Web Crypto API</td></tr>
+<tr><td>3</td><td>PBKDF2</td><td>100K iterations</td></tr>
+<tr><td>4</td><td>Zero-Knowledge</td><td>Server never knows key</td></tr>
+<tr><td>5</td><td>WebAuthn</td><td>Finger / Face verification</td></tr>
+<tr><td>6</td><td>Panic + Decoy</td><td>V2 phase</td></tr>
+<tr><td>7</td><td>HTTPS + CSP</td><td>Cloudflare headers</td></tr>
+</table>
+
+<h3>🔐 Additional Measures (Final)</h3>
+<ul>
+<li>✅ Rate limiting (3 attempts → new PIN)</li>
+<li>✅ Auto-lock (30 seconds inactivity)</li>
+<li>✅ Background lock</li>
+<li>✅ 12-word random recovery key (BIP39)</li>
+<li>✅ CSP headers</li>
+<li>✅ Breach monitor (V4 phase)</li>
+</ul>
+
+<h3>🔑 Recovery (Final)</h3>
+<ul>
+<li>✅ 12-word random recovery key (setup once)</li>
+<li>❌ No PIN recovery (random PIN)</li>
+</ul>
+
+<h2>6️⃣ TECH STACK (FINAL)</h2>
+
+<h3>🖥️ FRONTEND</h3>
+<pre>React 18 + Vite + Tailwind CSS
+PWA: vite-plugin-pwa + Workbox
+State: Zustand
+Charts: Recharts
+OCR: Tesseract.js (offline)
+DB: Dexie.js (IndexedDB)
+Crypto: Web Crypto API
+Auth: WebAuthn</pre>
+
+<h3>☁️ BACKEND / HOSTING</h3>
+<pre>Repo: GitHub PRIVATE
+Hosting: Cloudflare Pages (Free)
+API: Cloudflare Workers (Free)
+Backup: Cloudflare R2 (Free 10GB)
+Session: Cloudflare KV (Free)
+CI/CD: GitHub Actions (Free)</pre>
+
+<h3>💰 COST</h3>
+<pre>MVP: ₹0/month
+Up to 10,000 users: ₹0/month</pre>
+
+<h2>7️⃣ DATA MODEL (FINAL)</h2>
+<pre>IndexedDB: GIDigitalWalletDB
+├── vaults/         (Wallet metadata)
+├── docs/           (Documents — encrypted)
+├── passwords/      (Passwords — encrypted)
+├── money/
+│   ├── expenses/   (Expenses)
+│   ├── income/     (Income)
+│   └── budget/     (Budget)
+├── bills/          (Bills)
+├── cards/          (Cards — V2)
+├── health/         (Health — V2)
+├── subscriptions/  (Subscriptions — V2)
+└── settings/       (Settings)</pre>
+<p><b>All data encrypted with AES-256-GCM</b></p>
+
+<h2>8️⃣ UI SCREENS (FINAL — MVP)</h2>
+
+<h3>🔐 Login Flow (4 screens)</h3>
+<ol>
+<li>Lock Screen — Finger / Face buttons + "OR"</li>
+<li>PIN Display — Random PIN (30s countdown)</li>
+<li>PIN Entry — Keypad</li>
+<li>Home — Wallet grid</li>
+</ol>
+
+<h3>🏠 Home Screen Layout</h3>
+<div class="flow">┌─────────────────────────────────────┐
+│  🔐 GI DIGITAL WALLET    🔔  👤     │
+├─────────────────────────────────────┤
+│  నమస్తే, రాజు! 👋                    │
+│  💰 This month: ₹22,400 expense      │
+│  🏦 ₹12,600 saved                    │
+│                                     │
+│  ⚠️ REMINDERS                       │
+│  ⚡ Power bill — 5 days left         │
+│                                     │
+│  ─── YOUR WALLETS (4) ───           │
+│  📄 Docs  🔑 Pass  💵 Money  🧾 Bill │
+│                                     │
+│  🚨 PANIC BUTTON                     │
+│                                     │
+│  🏠  💰  🔐  👤                     │
+└─────────────────────────────────────┘</div>
+
+<h3>📄 Doc Wallet (4 screens)</h3>
+<ol>
+<li>Doc List (grid + search)</li>
+<li>Scan (camera + crop)</li>
+<li>Save (type + tags)</li>
+<li>Detail (share + edit + delete)</li>
+</ol>
+
+<h3>🔑 Password Wallet (3 screens)</h3>
+<ol>
+<li>Password List</li>
+<li>Generator (strength + copy)</li>
+<li>Add / Edit</li>
+</ol>
+
+<h3>💵 Money Wallet (4 screens)</h3>
+<ol>
+<li>Summary (income / expense / savings + chart)</li>
+<li>Expense List + Add</li>
+<li>Budget Set</li>
+<li>Categories</li>
+</ol>
+
+<h3>🧾 Bill Wallet (2 screens)</h3>
+<ol>
+<li>Bill List (due dates)</li>
+<li>Add Bill</li>
+</ol>
+
+<h3>🚨 Panic + Settings (3 screens)</h3>
+<ol>
+<li>Panic confirmation</li>
+<li>Recovery key</li>
+<li>Security settings</li>
+</ol>
+
+<p><b>Total MVP Screens: ~20</b></p>
+
+<h2>9️⃣ DEVELOPMENT PHASES (FINAL)</h2>
+
+<h3>🥇 PHASE 1: MVP — 5 Weeks</h3>
+<table>
+<tr><th>Week</th><th>Task</th></tr>
+<tr><td><b>Week 1</b></td><td>PWA setup + Login system (PIN + WebAuthn) + Encryption</td></tr>
+<tr><td><b>Week 2</b></td><td>Doc Wallet (Scan + Save + Search) + Password Wallet</td></tr>
+<tr><td><b>Week 3</b></td><td>Money Wallet (Expense + Budget) + Bill Wallet</td></tr>
+<tr><td><b>Week 4</b></td><td>Home + Panic + Offline + Cloudflare deploy</td></tr>
+<tr><td><b>Week 5</b></td><td>Testing + Bug fixes + Release</td></tr>
+</table>
+
+<h3>🥈 PHASE 2: V2 — 4 Weeks</h3>
+<ul>
+<li>Security + Card + Health wallets</li>
+<li>Money Wallet (Full — Savings + Plan + Charts)</li>
+<li>Subscription Wallet</li>
+<li>Encrypted Cloud Backup (R2)</li>
+<li>Decoy Vault</li>
+</ul>
+
+<h3>🥉 PHASE 3: V3 — 4 Weeks</h3>
+<ul>
+<li>ID + Notes + Planner wallets</li>
+<li>Social Wallet</li>
+<li>Family Profiles</li>
+<li>SMS / Clipboard parsing</li>
+<li>Receipt scan → auto-fill</li>
+</ul>
+
+<h3>🏅 PHASE 4: V4 — 4 Weeks</h3>
+<ul>
+<li>Smart Insights</li>
+<li>Breach Monitor</li>
+<li>Voice Commands</li>
+<li>Gamification</li>
+<li>Annual Report</li>
+</ul>
+
+<p><b>Total: 5 months (MVP in 5 weeks)</b></p>
+
+<h2>🔟 MONETIZATION (FINAL)</h2>
+
+<h3>💰 FREEMIUM MODEL</h3>
+<table>
+<tr><th>Feature</th><th>Free</th><th>Premium (₹49/month)</th></tr>
+<tr><td>Doc Wallet</td><td>20 docs</td><td>Unlimited</td></tr>
+<tr><td>Passwords</td><td>20 passwords</td><td>Unlimited</td></tr>
+<tr><td>Money Wallet</td><td>Basic</td><td>Full + Charts</td></tr>
+<tr><td>Bill Wallet</td><td>5 bills</td><td>Unlimited</td></tr>
+<tr><td>Cloud Backup</td><td>❌</td><td>✅ 1GB</td></tr>
+<tr><td>Family Profiles</td><td>1</td><td>5</td></tr>
+<tr><td><b>Ads</b></td><td>❌</td><td>❌</td></tr>
+</table>
+
+<h3>💸 Additional Revenue</h3>
+<ul>
+<li>B2B API (Banks / Fintech) — ₹10,000+/month</li>
+<li>Featured Listings — Local services</li>
+<li>Sponsorship — GitHub Sponsors</li>
+</ul>
+
+<h3>🎯 Break-Even</h3>
+<pre>1,000 premium × ₹49 = ₹49,000/month
+→ Covers Cloudflare costs
+→ Remaining for development</pre>
+
+<h2>1️⃣1️⃣ TRUST + MARKETING (FINAL)</h2>
+
+<h3>📢 Messaging</h3>
+<ul>
+<li>✅ "Hack Resistant" (NOT "Hack Proof")</li>
+<li>✅ "Your data stays on your phone"</li>
+<li>✅ "We cannot see it"</li>
+<li>✅ "Either one is enough — Finger OR Face"</li>
+<li>❌ "100% Hack Proof" (NEVER claim)</li>
+</ul>
+
+<h3>📄 Deliverables</h3>
+<ul>
+<li>✅ Security whitepaper (publish)</li>
+<li>✅ Privacy policy (simple Telugu)</li>
+<li>✅ Encryption code open source (crypto.js only)</li>
+<li>✅ GitHub private repo</li>
+</ul>
+
+<h2>1️⃣2️⃣ FINAL DECISIONS SUMMARY (20 POINTS)</h2>
+<table>
+<tr><th>#</th><th>Item</th><th>Final Decision</th></tr>
+<tr><td>1</td><td>App Name</td><td><b>GI DIGITAL WALLET</b></td></tr>
+<tr><td>2</td><td>Wallets</td><td>12 wallets (3 categories)</td></tr>
+<tr><td>3</td><td>MVP</td><td>4 wallets + Login + Panic</td></tr>
+<tr><td>4</td><td>Login</td><td>Random PIN + Finger OR Face</td></tr>
+<tr><td>5</td><td>PIN Validity</td><td>30 seconds</td></tr>
+<tr><td>6</td><td>Wrong PIN</td><td>3 attempts → new PIN</td></tr>
+<tr><td>7</td><td>Biometric</td><td>Either one (WebAuthn)</td></tr>
+<tr><td>8</td><td>Encryption</td><td>AES-256-GCM + PBKDF2</td></tr>
+<tr><td>9</td><td>Storage</td><td>IndexedDB (Local-First)</td></tr>
+<tr><td>10</td><td>Cloud</td><td>Encrypted backup (optional)</td></tr>
+<tr><td>11</td><td>Hosting</td><td>Cloudflare Pages + Workers + R2</td></tr>
+<tr><td>12</td><td>Repo</td><td>GitHub PRIVATE</td></tr>
+<tr><td>13</td><td>Cost</td><td>₹0/month (MVP)</td></tr>
+<tr><td>14</td><td>Monetization</td><td>Freemium ₹49/month</td></tr>
+<tr><td>15</td><td>Timeline</td><td>MVP 5 weeks, Full 5 months</td></tr>
+<tr><td>16</td><td>Recovery</td><td>12-word random key</td></tr>
+<tr><td>17</td><td>ID Wallet</td><td>Filtered view from Doc Wallet</td></tr>
+<tr><td>18</td><td>Languages</td><td>Telugu default + English + Hindi</td></tr>
+<tr><td>19</td><td>Marketing</td><td>"Hack Resistant"</td></tr>
+<tr><td>20</td><td>Open Source</td><td>crypto.js only</td></tr>
+</table>
+
+<h2>1️⃣3️⃣ WEEK 1 — START HERE</h2>
+
+<h3>✅ Task 1: Project Setup</h3>
+<pre>npm create vite@latest gi-digital-wallet -- --template react
+cd gi-digital-wallet
+npm install
+npm install -D tailwindcss postcss autoprefixer
+npm install dexie zustand vite-plugin-pwa</pre>
+
+<h3>✅ Task 2: Folder Structure</h3>
+<pre>gi-digital-wallet/
+├── src/
+│   ├── lib/
+│   │   ├── pin.js
+│   │   ├── biometric.js
+│   │   ├── session.js
+│   │   ├── crypto.js
+│   │   └── db.js
+│   ├── screens/
+│   │   ├── LockScreen.jsx
+│   │   ├── PinDisplay.jsx
+│   │   ├── PinEntry.jsx
+│   │   └── Home.jsx
+│   ├── components/
+│   └── App.jsx
+├── public/
+│   ├── manifest.json
+│   └── icons/
+└── worker/
+    └── worker.js</pre>
+
+<h3>✅ Task 3: Login System (Week 1 Focus)</h3>
+<ul>
+<li>pin.js — Random PIN generator</li>
+<li>biometric.js — WebAuthn wrapper</li>
+<li>session.js — Session management</li>
+<li>crypto.js — AES-256</li>
+<li>LockScreen.jsx + PinDisplay.jsx + PinEntry.jsx</li>
+</ul>
+
+<h3>✅ Task 4: Cloudflare Setup</h3>
+<ul>
+<li>Create GitHub PRIVATE repo</li>
+<li>Connect Cloudflare Pages</li>
+<li>Add GitHub Actions deploy.yml</li>
+</ul>
+
+<h2>1️⃣4️⃣ INSTRUCTIONS FOR NEW AGENT / NEW CHAT</h2>
+<div class="decision">
+<b>Copy this section to start work in a new chat:</b>
+</div>
+<pre>PROJECT: GI DIGITAL WALLET (PWA)
+
+TAGLINE: "మీ డిజిటల్ లైఫ్ — ఒకే లాకర్‌లో, సేఫ్‌గా"
+
+CORE CONCEPT:
+Biometric-protected one-time random PIN digital wallet.
+All data encrypted locally on phone. Zero-knowledge cloud.
+
+KEY DECISIONS (FINAL):
+1. App Name: GI DIGITAL WALLET
+2. Login: Random 4-digit PIN (30s validity) + Finger OR Face (WebAuthn)
+3. Wrong PIN: 3 attempts → new PIN
+4. PIN: One-time only, RAM only, never on disk
+5. Encryption: AES-256-GCM + PBKDF2 (100K iterations)
+6. Storage: IndexedDB (Dexie.js) — local-first
+7. Cloud: Cloudflare Pages + Workers + R2 (encrypted backup only)
+8. Repo: GitHub PRIVATE
+9. Tech: React 18 + Vite + Tailwind + PWA + WebAuthn
+10. Cost: ₹0/month (MVP)
+11. Timeline: MVP 5 weeks
+12. Languages: Telugu (default) + English + Hindi
+13. Marketing: "Hack Resistant" (NOT "Hack Proof")
+14. Open Source: crypto.js only
+
+MVP SCOPE (4 wallets + login + panic):
+- Doc Wallet (scan + save + search)
+- Password Wallet (generator + save)
+- Money Wallet (expense + budget)
+- Bill Wallet (reminders)
+- Login System (random PIN + WebAuthn)
+- Panic Mode
+- Offline Support
+
+FULL SCOPE (12 wallets):
+Data: Docs, ID, Passwords, Security, Cards, Health, Notes
+Money: Money Wallet
+Life: Bills, Subscriptions, Social, Planner
+
+UI COLORS:
+- Primary: #0F172A (Deep Navy)
+- Accent: #10B981 (Emerald)
+- Highlight: #F59E0B (Gold)
+- Danger: #EF4444 (Red)
+
+START WITH: Week 1 — Login system code
+- pin.js (random PIN)
+- biometric.js (WebAuthn)
+- session.js (session management)
+- crypto.js (AES-256)
+- LockScreen + PinDisplay + PinEntry screens
+
+NEXT STEP: Provide complete Week 1 code starter.</pre>
+
+<div class="footer">
+  <p><b>GI DIGITAL WALLET — READY TO BUILD</b></p>
+  <p>"Hack Resistant. Local-First. Zero-Knowledge."</p>
+  <p>All 20 decisions final. 5 weeks to MVP. ₹0 cost.</p>
+  <p>🚀 LET'S START BUILDING 🚀</p>
+</div>
+
+</body>
+</html>
