@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GI Wallet">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>GI Digital Wallet</title>
 <style>
 :root{color-scheme:light;--bg:#fff;--surface:#fff;--soft:#f5f6f6;--text:#17191c;--muted:#747980;--line:#e7e9eb;--green:#258b50;--orange:#df8a43;--red:#d64c4c;--shadow:0 8px 30px #1111}
@@ -33,7 +38,7 @@ h1{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:0 0 8px}h2{font-
   </svg>
   <div><b>GI DIGITAL WALLET</b><small data-en="Your Personal Digital Space" data-te="మీ వ్యక్తిగత డిజిటల్ ప్రదేశం">మీ వ్యక్తిగత డిజిటల్ ప్రదేశం</small></div>
  </div>
- <div class="actions"><button class="ctrl" id="theme" aria-label="Theme">◐</button><button class="ctrl" id="language">తెలుగు</button></div>
+ <div class="actions"><button class="ctrl" id="installApp" type="button" aria-label="Install GI Digital Wallet">↓ <span data-en="Install" data-te="ఇన్‌స్టాల్">ఇన్‌స్టాల్</span></button><button class="ctrl" id="theme" aria-label="Theme">◐</button><button class="ctrl" id="language">తెలుగు</button></div>
 </header>
 
 <div class="preview-switch" aria-label="Preview mode">
@@ -165,6 +170,21 @@ h1{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:0 0 8px}h2{font-
  let lang=localStorage.getItem('gi-lang')||'te';
  let theme=localStorage.getItem('gi-theme')||'system';
  const themeBtn=document.getElementById('theme'),langBtn=document.getElementById('language');
+ const installBtn=document.getElementById('installApp');
+ let installPrompt=null;
+ const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+ function refreshInstallButton(){installBtn.hidden=isStandalone();}
+ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;refreshInstallButton()});
+ window.addEventListener('appinstalled',()=>{installPrompt=null;installBtn.hidden=true});
+ installBtn.addEventListener('click',async()=>{
+  if(isStandalone()){installBtn.hidden=true;return;}
+  if(installPrompt){installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice&&choice.outcome==='accepted')installBtn.hidden=true;installPrompt=null;return;}
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  alert(ios?(lang==='te'?'Safariలో Share నొక్కి “Add to Home Screen” ఎంచుకోండి.':'In Safari, tap Share, then choose “Add to Home Screen”.'):(lang==='te'?'Chrome మెనూలో “Install app” లేదా “Add to Home screen” ఎంచుకోండి.':'Open the browser menu and choose “Install app” or “Add to Home screen”.'));
+ });
+ refreshInstallButton();
+ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
  function applyTheme(){let dark=theme==='dark'||(theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);root.dataset.theme=dark?'dark':'light';themeBtn.textContent=dark?'☀':'◐';document.querySelector('meta[name="theme-color"]').content=dark?'#111315':'#ffffff'}
  function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-en][data-te]').forEach(el=>el.textContent=el.dataset[lang==='te'?'te':'en']);langBtn.textContent=lang==='te'?'తెలుగు':'English';document.getElementById('initTab').textContent=lang==='te'?'మొదటి సెటప్':'First-time setup';document.getElementById('loginTab').textContent=lang==='te'?'లాగిన్':'Returning login';showMessage(messageIndex)}
  themeBtn.addEventListener('click',()=>{theme=theme==='system'?'light':theme==='light'?'dark':'system';localStorage.setItem('gi-theme',theme);applyTheme()});
