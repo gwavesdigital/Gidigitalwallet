@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#fff"/>
+<rect x="72" y="146" width="368" height="250" rx="42" fill="none" stroke="#17191c" stroke-width="22"/>
+<path d="M98 142h286q32 0 32 32v32H168q-38 0-38 38v116" fill="none" stroke="#17191c" stroke-width="18" stroke-linecap="round"/>
+<rect x="316" y="220" width="134" height="112" rx="24" fill="#fff" stroke="#17191c" stroke-width="18"/>
+<circle cx="365" cy="276" r="12" fill="#17191c"/>
+<path d="M350 220v-24a34 34 0 0 1 68 0v24" fill="none" stroke="#17191c" stroke-width="18" stroke-linecap="round"/>
+<text x="144" y="304" font-family="Arial,sans-serif" font-size="112" font-weight="800" letter-spacing="-12" fill="#17191c">GI</text>
+<path d="M92 420h328" stroke="#e6b58b" stroke-width="10" stroke-linecap="round"/>
+<path d="M92 436h328" stroke="#9fc5a4" stroke-width="10" stroke-linecap="round"/>
+</svg>
