@@ -42,7 +42,11 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .tri-card{padding:1.5px;border-radius:17px;background:linear-gradient(90deg,#efc39f 0%,#f5dfcd 32.8%,#fff 33.4%,#fff 66.1%,#dce9dd 66.7%,#9fc5a4 100%);box-shadow:var(--shadow)}
 :root[data-theme="dark"] .tri-card{background:linear-gradient(90deg,#e8a66e 0%,#f2c69e 32.7%,#fff 33.3%,#fff 66.3%,#fff 66.9%,#8dbb94 67.5%,#6f9e78 100%)}
 .tri-card-inner{height:100%;min-height:106px;border-radius:15.5px;background:var(--surface);padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
-.doc-screen{display:none;margin-top:4px}.doc-screen.active{display:block}
+.doc-screen{display:none;position:fixed;inset:0;z-index:105;width:100vw;height:100dvh;max-width:none;margin:0;padding:calc(18px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);color:var(--text);border:0;border-radius:0}
+.doc-screen.active{display:block}
+.auth-screen{display:none;position:fixed;inset:0;z-index:110;width:100vw;height:100dvh;max-width:none;min-height:100dvh;margin:0;padding:24px 22px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;align-content:center;background:var(--bg);color:var(--text);border:0;border-radius:0;text-align:center}
+.auth-screen.active{display:grid}
+body.wallet-overlay-open{overflow:hidden}.doc-screen.active{display:block}
 .doc-head{display:flex;align-items:center;gap:10px;margin-bottom:15px}.doc-head h2{font-size:19px;margin:0}.doc-head p{font-size:11px;color:var(--muted);margin:3px 0 0}
 .doc-back{border:0;background:transparent;color:var(--muted);padding:3px 0 13px;font-size:12px}
 .doc-folder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
@@ -234,15 +238,15 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
  // Device authentication gate is UI-only until real WebAuthn credentials and server challenges are configured.
  let pendingWalletIndex=null;
  const authScreen=document.getElementById('walletAuthScreen');
- function showWalletAuth(index){pendingWalletIndex=index;homeSections.forEach(el=>el.hidden=true);detail.classList.remove('active');document.getElementById('docScreen').classList.remove('active');authScreen.classList.add('active');document.getElementById('authWalletName').textContent=(lang==='te'?walletData[index][1]:walletData[index][0])+' · '+(lang==='te'?'ధృవీకరించండి':'Verify to Open');window.scrollTo({top:0,behavior:'smooth'});}
+ function showWalletAuth(index){pendingWalletIndex=index;homeSections.forEach(el=>el.hidden=true);detail.classList.remove('active');docScreen.classList.remove('active');document.body.classList.add('wallet-overlay-open');authScreen.classList.add('active');document.getElementById('authWalletName').textContent=(lang==='te'?walletData[index][1]:walletData[index][0])+' · '+(lang==='te'?'ధృవీకరించండి':'Verify to Open');window.scrollTo({top:0,behavior:'smooth'});}
  document.getElementById('authPreviewContinue').addEventListener('click',()=>{const i=pendingWalletIndex;authScreen.classList.remove('active');pendingWalletIndex=null;if(i===0){openDocHome();return;}openWallet(i);});
- document.getElementById('authCancel').addEventListener('click',()=>{authScreen.classList.remove('active');pendingWalletIndex=null;homeSections.forEach(el=>el.hidden=false);window.scrollTo({top:0,behavior:'smooth'});});
+ document.getElementById('authCancel').addEventListener('click',()=>{authScreen.classList.remove('active');document.body.classList.remove('wallet-overlay-open');pendingWalletIndex=null;homeSections.forEach(el=>el.hidden=false);window.scrollTo({top:0,behavior:'smooth'});});
  // Doc Wallet flow: folder -> add -> scan/upload -> edit/preview -> save.
  const docScreen=document.getElementById('docScreen'),docFolderHome=document.getElementById('docFolderHome'),docFolderView=document.getElementById('docFolderView'),docMethodView=document.getElementById('docMethodView'),docEditorView=document.getElementById('docEditorView');
  let activeFolder='Education',docPages=[],activePage=0,folderDocs={},customFolders=[];
  function docView(view){docFolderHome.hidden=view!=='home';docFolderView.hidden=view!=='folder';docMethodView.hidden=view!=='method';docEditorView.hidden=view!=='editor';document.getElementById('docNotice').hidden=true;}
- function openDocHome(){authScreen.classList.remove('active');docScreen.classList.add('active');detail.classList.remove('active');homeSections.forEach(el=>el.hidden=true);docView('home');window.scrollTo({top:0,behavior:'smooth'});}
- function closeDocHome(){docScreen.classList.remove('active');homeSections.forEach(el=>el.hidden=false);window.scrollTo({top:0,behavior:'smooth'});}
+ function openDocHome(){authScreen.classList.remove('active');docScreen.classList.add('active');document.body.classList.add('wallet-overlay-open');detail.classList.remove('active');homeSections.forEach(el=>el.hidden=true);docView('home');window.scrollTo({top:0,behavior:'smooth'});}
+ function closeDocHome(){docScreen.classList.remove('active');document.body.classList.remove('wallet-overlay-open');if(docPages.length)revokeDocUrls();docPages=[];activePage=0;docView('home');homeSections.forEach(el=>el.hidden=false);window.scrollTo({top:0,behavior:'smooth'});}
  function openFolder(name){activeFolder=name;document.getElementById('activeFolderTitle').textContent=name;renderFolderDocs();docView('folder');window.scrollTo({top:0,behavior:'smooth'});}
  function renderFolderDocs(){const list=document.getElementById('savedDocList'),docs=folderDocs[activeFolder]||[];list.className=docs.length?'doc-pages':'doc-empty';list.innerHTML=docs.length?docs.map(d=>'<div class="doc-page"><div class="pdf-thumb">DOC</div><div><b>'+escapeDoc(d.name)+'</b><small>'+d.count+' page(s) · This session only</small></div></div>').join(''):(lang==='te'?'ఈ ఫోల్డర్‌లో ఇంకా డాక్యుమెంట్లు లేవు.':'No documents in this folder yet.');}
  function escapeDoc(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
