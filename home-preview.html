@@ -80,6 +80,14 @@ body.wallet-overlay-open{overflow:hidden}
 .auth-demo{border:1px solid var(--orange);border-radius:12px;padding:11px;text-align:left;font-size:11px;color:var(--muted);margin:15px 0}
 @media(min-width:560px){.doc-folder-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
+/* Final viewport, theme and fixed-ribbon alignment */
+html,body{width:100%;height:100%;min-height:100%;background:var(--bg);color:var(--text)}
+header{margin-bottom:8px}
+.desc{margin-bottom:10px}
+.doc-screen{padding:0}
+.doc-screen .doc-back{position:relative;margin:0;padding:calc(10px + env(safe-area-inset-top)) 18px 12px;background:var(--bg);color:var(--muted);border:0;border-bottom:1px solid var(--line)}
+.bottom{align-self:stretch}
+:root[data-theme="dark"] .doc-edit-preview iframe{background:#000}
 </style>
 </head>
 <body>
@@ -243,7 +251,7 @@ body.wallet-overlay-open{overflow:hidden}
  let pendingWalletIndex=null;
  const authScreen=document.getElementById('walletAuthScreen');
  function showWalletAuth(index){pendingWalletIndex=index;homeSections.forEach(el=>el.hidden=true);detail.classList.remove('active');docScreen.classList.remove('active');document.body.classList.add('wallet-overlay-open');authScreen.classList.add('active');document.getElementById('authWalletName').textContent=(lang==='te'?walletData[index][1]:walletData[index][0])+' · '+(lang==='te'?'ధృవీకరించండి':'Verify to Open');window.scrollTo({top:0,behavior:'smooth'});}
- document.getElementById('authPreviewContinue').addEventListener('click',()=>{const i=pendingWalletIndex;authScreen.classList.remove('active');pendingWalletIndex=null;if(i===0){openDocHome();return;}openWallet(i);});
+ document.getElementById('authPreviewContinue').addEventListener('click',()=>{const i=pendingWalletIndex;authScreen.classList.remove('active');pendingWalletIndex=null;if(i===0){openDocHome();return;}document.body.classList.remove('wallet-overlay-open');openWallet(i);});
  document.getElementById('authCancel').addEventListener('click',()=>{authScreen.classList.remove('active');document.body.classList.remove('wallet-overlay-open');pendingWalletIndex=null;homeSections.forEach(el=>el.hidden=false);window.scrollTo({top:0,behavior:'smooth'});});
  // Doc Wallet flow: folder -> add -> scan/upload -> edit/preview -> save.
  const docScreen=document.getElementById('docScreen'),docFolderHome=document.getElementById('docFolderHome'),docFolderView=document.getElementById('docFolderView'),docMethodView=document.getElementById('docMethodView'),docEditorView=document.getElementById('docEditorView');
