@@ -9,14 +9,14 @@
 :root{color-scheme:light;--bg:#fff;--surface:#fff;--soft:#f7f7f7;--text:#17191c;--muted:#747980;--line:#e8e9eb;--green:#269b57;--yellow:#dfbd35;--red:#d94343;--orange:#ed8c3b;--shadow:0 4px 18px #1111}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#000;--surface:#000;--soft:#101010;--text:#fff;--muted:#b8b8b8;--line:#303030;--green:#36b96b;--yellow:#e5c52d;--red:#f05252;--orange:#ff983d;--shadow:0 4px 18px #0003}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Noto Sans Telugu",sans-serif;transition:background .2s,color .2s}
-button{font:inherit;color:inherit;cursor:pointer}.app{max-width:760px;margin:auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;cursor:pointer}.app{width:100%;max-width:760px;height:100dvh;margin:auto;padding:calc(9px + env(safe-area-inset-top)) 14px 0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}header{min-height:48px;margin-bottom:8px}.main-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 1px 14px;scrollbar-width:thin}.main-scroll::-webkit-scrollbar{width:3px}.main-scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand svg{width:48px;height:42px;flex:none}.brand-name{font-size:14px;font-weight:800;letter-spacing:.045em}.brand-sub{font-size:11px;color:var(--muted)}.head-actions{display:flex;align-items:center;gap:7px}.control{border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:8px 9px;font-size:12px;min-height:36px}.iconbtn{width:36px;display:grid;place-items:center;font-size:17px}
 .install{display:none;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;margin:0 0 16px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}.install.show{display:flex}.install strong{font-size:13px}.install small{display:block;color:var(--muted);font-size:11px}.install button{border:0;border-radius:9px;background:var(--text);color:var(--bg);padding:8px 12px;font-weight:700;font-size:12px}
-.welcome{position:relative;border-radius:21px;padding:1.5px;background:linear-gradient(90deg,#efc39f 0%,#f5dfcd 32.8%,#fff 33.4%,#fff 66.1%,#dce9dd 66.7%,#9fc5a4 100%);margin-bottom:22px;box-shadow:var(--shadow)}
+.welcome{position:relative;border-radius:21px;padding:1.5px;background:linear-gradient(90deg,#efc39f 0%,#f5dfcd 32.8%,#fff 33.4%,#fff 66.1%,#dce9dd 66.7%,#9fc5a4 100%);margin-bottom:13px;box-shadow:var(--shadow)}
 :root[data-theme="dark"] .welcome{background:linear-gradient(90deg,#e8a66e 0%,#f2c69e 32.7%,#fff 33.3%,#fff 66.3%,#fff 66.9%,#8dbb94 67.5%,#6f9e78 100%)}
-.welcome-inner{background:var(--surface);border-radius:19px;padding:18px}.welcome-top,.welcome-bottom,.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.eyebrow{font-size:12px;color:var(--muted)}.secure{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-size:11px;font-weight:700}.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}h1{font-size:24px;line-height:1.2;margin:10px 0 6px;letter-spacing:-.03em}.desc{font-size:12px;color:var(--muted);margin:0 0 16px}.welcome-bottom{border-top:1px solid var(--line);padding-top:12px;font-size:12px}.date-time{text-align:right}.date-time strong{display:block;font-size:13px;font-variant-numeric:tabular-nums}.date-time span{font-size:11px;color:var(--muted)}
+.welcome-inner{background:var(--surface);border-radius:19px;padding:14px}.welcome-top,.welcome-bottom,.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.eyebrow{font-size:12px;color:var(--muted)}.secure{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-size:11px;font-weight:700}.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}h1{font-size:21px;line-height:1.2;margin:8px 0 5px;letter-spacing:-.03em}.desc{font-size:12px;color:var(--muted);margin:0 0 16px}.welcome-bottom{border-top:1px solid var(--line);padding-top:12px;font-size:12px}.date-time{text-align:right}.date-time strong{display:block;font-size:13px;font-variant-numeric:tabular-nums}.date-time span{font-size:11px;color:var(--muted)}
 .section-head{margin:0 1px 12px}.section-head h2{font-size:16px;margin:0}.section-head span{font-size:11px;color:var(--muted)}
-.wallet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.wallet{min-height:88px;border:1px solid var(--line);border-radius:14px;padding:12px 10px;background:var(--surface);display:flex;flex-direction:column;justify-content:space-between;gap:12px}.wallet svg{width:21px;height:21px;stroke:var(--text)}.wallet .green{stroke:var(--green)}.wallet .orange{stroke:var(--orange)}.wallet .yellow{stroke:var(--yellow)}.wallet .red{stroke:var(--red)}.wallet b{font-size:12px;font-weight:650}
+.wallet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wallet{min-height:clamp(66px,8.4vh,78px);border:1px solid var(--line);border-radius:14px;padding:9px 9px;background:var(--surface);display:flex;flex-direction:column;justify-content:space-between;gap:7px}.wallet svg{width:21px;height:21px;stroke:var(--text)}.wallet .green{stroke:var(--green)}.wallet .orange{stroke:var(--orange)}.wallet .yellow{stroke:var(--yellow)}.wallet .red{stroke:var(--red)}.wallet b{font-size:12px;font-weight:650}
 
 .wallet{cursor:pointer;text-align:left;transition:border-color .15s,transform .15s}
 .wallet:focus-visible{outline:2px solid var(--green);outline-offset:3px}
@@ -32,8 +32,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .detail-empty strong{display:block;font-size:13px;margin:8px 0 4px}
 .detail-empty p{font-size:11px;color:var(--muted)}
 .detail-note{font-size:11px;color:var(--muted);background:var(--soft);border-radius:12px;padding:12px;margin-top:14px}
-.quick{margin-top:21px}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quick-item{border:1px solid var(--line);border-radius:13px;padding:12px 10px;background:var(--surface);font-size:12px;font-weight:650}.quick-item span{display:block;font-size:18px;margin-bottom:5px}.bottom{display:flex;justify-content:space-around;margin-top:22px;padding:13px 4px 2px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.bottom .active{color:var(--text);font-weight:750}.bottom span{display:flex;flex-direction:column;align-items:center;gap:4px}.bottom i{font-style:normal;font-size:18px}
-@media(min-width:560px){.app{padding-top:24px}.wallet-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.wallet{min-height:96px;padding:14px}}
+.quick{margin-top:14px}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quick-item{border:1px solid var(--line);border-radius:13px;padding:12px 10px;background:var(--surface);font-size:12px;font-weight:650}.quick-item span{display:block;font-size:18px;margin-bottom:5px}.bottom{position:relative;z-index:120;display:flex;justify-content:space-around;margin:0 -14px;padding:8px 4px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg);color:var(--muted);font-size:11px;min-height:57px}.bottom .active{color:var(--text);font-weight:750}.bottom span{display:flex;flex-direction:column;align-items:center;gap:4px}.bottom i{font-style:normal;font-size:18px}
+@media(min-width:560px){.wallet-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.wallet{min-height:78px;padding:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* Uniform GI welcome-card tricolour frame for all wallet tiles */
@@ -43,10 +43,10 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 :root[data-theme="dark"] .tri-card{background:linear-gradient(90deg,#e8a66e 0%,#f2c69e 32.7%,#fff 33.3%,#fff 66.3%,#fff 66.9%,#8dbb94 67.5%,#6f9e78 100%)}
 .tri-card-inner{height:100%;min-height:106px;border-radius:15.5px;background:var(--surface);padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
 .doc-screen{display:none;position:fixed;inset:0;z-index:105;width:100vw;height:100dvh;max-width:none;margin:0;padding:calc(18px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);color:var(--text);border:0;border-radius:0}
-.doc-screen.active{display:block}
-.auth-screen{display:none;position:fixed;inset:0;z-index:110;width:100vw;height:100dvh;max-width:none;min-height:100dvh;margin:0;padding:24px 22px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;align-content:center;background:var(--bg);color:var(--text);border:0;border-radius:0;text-align:center}
+.doc-screen.active{display:grid;grid-template-rows:auto minmax(0,1fr)}.doc-back{position:relative;z-index:1;margin:0;padding:calc(10px + env(safe-area-inset-top)) 18px 12px;background:var(--bg);border-bottom:1px solid var(--line)}.doc-content{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 18px calc(76px + env(safe-area-inset-bottom));scrollbar-width:thin}.doc-content::-webkit-scrollbar{width:3px}.doc-content::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px}
+.auth-screen{display:none;position:fixed;inset:0;z-index:130;width:100vw;height:100dvh;max-width:none;min-height:100dvh;margin:0;padding:24px 22px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;align-content:center;background:var(--bg);color:var(--text);border:0;border-radius:0;text-align:center}
 .auth-screen.active{display:grid}
-body.wallet-overlay-open{overflow:hidden}.doc-screen.active{display:block}
+body.wallet-overlay-open{overflow:hidden}
 .doc-head{display:flex;align-items:center;gap:10px;margin-bottom:15px}.doc-head h2{font-size:19px;margin:0}.doc-head p{font-size:11px;color:var(--muted);margin:3px 0 0}
 .doc-back{border:0;background:transparent;color:var(--muted);padding:3px 0 13px;font-size:12px}
 .doc-folder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
@@ -75,8 +75,7 @@ body.wallet-overlay-open{overflow:hidden}.doc-screen.active{display:block}
 .doc-edit-preview input{width:100%}
 .doc-hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}
 .doc-status{padding:11px;border-radius:12px;background:var(--soft);font-size:11px;color:var(--muted);margin-top:12px}
-.auth-screen{display:none;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:22px 18px;text-align:center;margin-top:8px}
-.auth-screen.active{display:block}.auth-screen .auth-mark{width:70px;height:70px;border-radius:22px;background:var(--soft);display:grid;place-items:center;margin:0 auto 15px}
+.auth-screen .auth-mark{width:70px;height:70px;border-radius:22px;background:var(--soft);display:grid;place-items:center;margin:0 auto 15px}
 .auth-screen h2{font-size:19px;margin:0 0 6px}.auth-screen p{font-size:12px;color:var(--muted);line-height:1.5}
 .auth-demo{border:1px solid var(--orange);border-radius:12px;padding:11px;text-align:left;font-size:11px;color:var(--muted);margin:15px 0}
 @media(min-width:560px){.doc-folder-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -103,6 +102,7 @@ body.wallet-overlay-open{overflow:hidden}.doc-screen.active{display:block}
   <button class="control iconbtn" aria-label="Settings" title="Settings">⚙</button>
  </div>
 </header>
+<div class="main-scroll" id="mainScroll">
 <section class="install" id="installBanner"><div><strong data-en="Install GI Wallet" data-te="GI Wallet యాప్ ఇన్‌స్టాల్ చేయండి">GI Wallet యాప్ ఇన్‌స్టాల్ చేయండి</strong><small data-en="Add the app to your device" data-te="మీ ఫోన్‌లో యాప్‌గా జోడించండి">మీ ఫోన్‌లో యాప్‌గా జోడించండి</small></div><button id="installBtn" data-en="Install" data-te="ఇన్‌స్టాల్">ఇన్‌స్టాల్</button></section>
 <section class="welcome">
  <div class="welcome-inner">
@@ -138,6 +138,7 @@ body.wallet-overlay-open{overflow:hidden}.doc-screen.active{display:block}
 </section>
 <section class="doc-screen" id="docScreen" aria-live="polite">
  <button class="doc-back" id="docHomeBack" type="button">← <span data-en="Back to Wallets" data-te="వాలెట్లకు వెనక్కి">వాలెట్లకు వెనక్కి</span></button>
+ <div class="doc-content">
  <div id="docFolderHome">
   <div class="doc-head"><div class="detail-symbol">▤</div><div><h2 data-en="Doc Wallet" data-te="డాక్ వాలెట్">డాక్ వాలెట్</h2><p data-en="Choose a folder to organise your documents" data-te="మీ డాక్యుమెంట్లను క్రమబద్ధీకరించడానికి ఫోల్డర్ ఎంచుకోండి">మీ డాక్యుమెంట్లను క్రమబద్ధీకరించడానికి ఫోల్డర్ ఎంచుకోండి</p></div></div>
   <div class="doc-folder-grid">
@@ -182,6 +183,7 @@ body.wallet-overlay-open{overflow:hidden}.doc-screen.active{display:block}
  <input id="scanInput" type="file" accept="image/*" capture="environment" multiple hidden>
  <input id="uploadInput" type="file" accept="image/*,application/pdf" multiple hidden>
  <div id="docNotice" class="doc-status" hidden></div>
+ </div>
 </section>
 <section class="wallet-detail" id="walletDetail" aria-live="polite">
  <button class="detail-back" id="detailBack" type="button">← <span data-en="Back to Home" data-te="హోమ్‌కు వెనక్కి">హోమ్‌కు వెనక్కి</span></button>
@@ -191,6 +193,7 @@ body.wallet-overlay-open{overflow:hidden}.doc-screen.active{display:block}
  <div class="detail-note" id="detailNote"></div>
 </section>
 <section class="quick"><div class="section-head"><h2 data-en="Quick Access" data-te="త్వరిత ఎంపికలు">త్వరిత ఎంపికలు</h2></div><div class="quick-grid"><button class="quick-item"><span>＋</span><span data-en="Add New" data-te="కొత్తది జోడించండి">కొత్తది జోడించండి</span></button><button class="quick-item"><span>▧</span><span data-en="Scan Document" data-te="డాక్యుమెంట్ స్కాన్">డాక్యుమెంట్ స్కాన్</span></button><button class="quick-item"><span>◷</span><span data-en="Recent" data-te="ఇటీవలి">ఇటీవలి</span></button></div></section>
+</div>
 <nav class="bottom"><span class="active"><i>⌂</i><span data-en="Home" data-te="హోమ్">హోమ్</span></span><span><i>▤</i><span data-en="Files" data-te="ఫైల్స్">ఫైల్స్</span></span><span><i>◷</i><span data-en="Activity" data-te="కార్యకలాపాలు">కార్యకలాపాలు</span></span><span><i>○</i><span data-en="Profile" data-te="ప్రొఫైల్">ప్రొఫైల్</span></span></nav>
 </main>
 <script>
