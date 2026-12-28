@@ -77,7 +77,7 @@ body.wallet-overlay-open{overflow:hidden}
 .doc-status{padding:11px;border-radius:12px;background:var(--soft);font-size:11px;color:var(--muted);margin-top:12px}
 .auth-screen .auth-mark{width:70px;height:70px;border-radius:22px;background:var(--soft);display:grid;place-items:center;margin:0 auto 15px}
 .auth-screen h2{font-size:19px;margin:0 0 6px}.auth-screen p{font-size:12px;color:var(--muted);line-height:1.5}
-.auth-demo{border:1px solid var(--orange);border-radius:12px;padding:11px;text-align:left;font-size:11px;color:var(--muted);margin:15px 0}
+.security-note{border:1px solid var(--orange);border-radius:12px;padding:11px;text-align:left;font-size:11px;color:var(--muted);margin:15px 0}
 @media(min-width:560px){.doc-folder-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 /* Final viewport, theme and fixed-ribbon alignment */
@@ -355,8 +355,8 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
  <div class="auth-mark"><span style="font-size:34px">⌑</span></div>
  <h2 id="authWalletName">Verify to Open Wallet</h2>
  <p data-en="Use the fingerprint or face authentication supported by your device." data-te="మీ పరికరం అందించే వేలిముద్ర లేదా ముఖ గుర్తింపుతో ధృవీకరించండి.">మీ పరికరం అందించే వేలిముద్ర లేదా ముఖ గుర్తింపుతో ధృవీకరించండి.</p>
- <div class="auth-demo"><b data-en="Device verification" data-te="పరికర ధృవీకరణ">పరికర ధృవీకరణ</b><br><span id="authDemoMessage" data-en="Confirm with the fingerprint, face or supported screen-lock method registered on this device." data-te="కొనసాగడానికి మీ పరికరంలో నమోదు చేసిన వేలిముద్ర / ముఖ గుర్తింపు లేదా మద్దతు ఉన్న స్క్రీన్-లాక్‌తో ధృవీకరించండి.">కొనసాగడానికి మీ పరికరంలో నమోదు చేసిన వేలిముద్ర / ముఖ గుర్తింపు లేదా మద్దతు ఉన్న స్క్రీన్-లాక్‌తో ధృవీకరించండి.</span><br><small data-en="Local device prompt only. Server-side signature verification is still required before production use." data-te="ఇది పరికరంలోని స్థానిక ధృవీకరణ ప్రాంప్ట్ మాత్రమే. నిజమైన వినియోగానికి సర్వర్-సైడ్ సిగ్నేచర్ తనిఖీ ఇంకా అవసరం.">ఇది పరికరంలోని స్థానిక ధృవీకరణ ప్రాంప్ట్ మాత్రమే. నిజమైన వినియోగానికి సర్వర్-సైడ్ సిగ్నేచర్ తనిఖీ ఇంకా అవసరం.</small></div>
- <button class="doc-primary" id="authPreviewContinue" type="button" data-en="Verify with device" data-te="పరికరంతో ధృవీకరించండి">పరికరంతో ధృవీకరించండి</button>
+ <div class="security-note"><b data-en="Device verification" data-te="పరికర ధృవీకరణ">పరికర ధృవీకరణ</b><br><span id="authMessage" data-en="Confirm with the fingerprint, face or supported screen-lock method registered on this device." data-te="కొనసాగడానికి మీ పరికరంలో నమోదు చేసిన వేలిముద్ర / ముఖ గుర్తింపు లేదా మద్దతు ఉన్న స్క్రీన్-లాక్‌తో ధృవీకరించండి.">కొనసాగడానికి మీ పరికరంలో నమోదు చేసిన వేలిముద్ర / ముఖ గుర్తింపు లేదా మద్దతు ఉన్న స్క్రీన్-లాక్‌తో ధృవీకరించండి.</span><br><small data-en="Local device prompt only. Server-side signature verification is still required before production use." data-te="ఇది పరికరంలోని స్థానిక ధృవీకరణ ప్రాంప్ట్ మాత్రమే. నిజమైన వినియోగానికి సర్వర్-సైడ్ సిగ్నేచర్ తనిఖీ ఇంకా అవసరం.">ఇది పరికరంలోని స్థానిక ధృవీకరణ ప్రాంప్ట్ మాత్రమే. నిజమైన వినియోగానికి సర్వర్-సైడ్ సిగ్నేచర్ తనిఖీ ఇంకా అవసరం.</small></div>
+ <button class="doc-primary" id="authVerifyButton" type="button" data-en="Verify with device" data-te="పరికరంతో ధృవీకరించండి">పరికరంతో ధృవీకరించండి</button>
  <button class="doc-secondary" id="authCancel" type="button" style="margin-top:10px" data-en="Cancel" data-te="రద్దు చేయండి">రద్దు చేయండి</button>
 </section>
 <section class="doc-screen" id="docScreen" aria-live="polite">
@@ -428,7 +428,7 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
 <div class="logout-dialog" id="logoutDialog" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
  <div class="logout-panel"><div class="logout-symbol">↪</div>
   <h3 id="logoutTitle" data-en="Log out of GI Wallet?" data-te="GI Wallet నుంచి లాగ్ అవుట్ చేయాలా?">GI Wallet నుంచి లాగ్ అవుట్ చేయాలా?</h3>
-  <p data-en="Your current preview session will end and the wallet will return to the Login screen." data-te="ప్రస్తుత ప్రివ్యూ సెషన్ ముగిసి వాలెట్ లాగిన్ స్క్రీన్‌కు వెళ్తుంది.">ప్రస్తుత ప్రివ్యూ సెషన్ ముగిసి వాలెట్ లాగిన్ స్క్రీన్‌కు వెళ్తుంది.</p>
+  <p data-en="Your current app session will end and the wallet will return to Login." data-te="ప్రస్తుత యాప్ సెషన్ ముగిసి వాలెట్ లాగిన్ స్క్రీన్‌కు వెళ్తుంది.">ప్రస్తుత యాప్ సెషన్ ముగిసి వాలెట్ లాగిన్ స్క్రీన్‌కు వెళ్తుంది.</p>
   <div class="logout-actions"><button type="button" id="cancelLogout" data-en="Stay logged in" data-te="వెనక్కి వెళ్లండి">వెనక్కి వెళ్లండి</button><button type="button" class="confirm-logout" id="confirmLogout" data-en="Logout" data-te="లాగ్ అవుట్">లాగ్ అవుట్</button></div>
  </div>
 </div>
@@ -496,8 +496,8 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
     : '<div class="footer-panel-head"><span class="panel-icon">⌁</span><div><h2>Activity</h2><p>Your wallet activity will appear here.</p></div></div><div class="footer-empty"><span>◷</span><strong>No activity yet</strong><p>Actions you take in your wallet will be listed here.</p></div>';
   }else{
    footerPanel.innerHTML=lang==='te'
-    ? '<div class="footer-panel-head"><span class="panel-icon">◉</span><div><h2>ప్రొఫైల్</h2><p>మీ వ్యక్తిగత సెట్టింగ్‌లు.</p></div></div><div class="profile-preview-row"><span>◉</span><div><strong>ప్రొఫైల్ వివరాలు</strong><small>ప్రొఫైల్ సెటప్ ఇంకా అందుబాటులో లేదు.</small></div></div><div class="profile-preview-row"><span>⌑</span><div><strong>భద్రత సెటప్</strong><small>పరికర ధృవీకరణను నిర్వహించండి.</small></div></div><button type="button" data-action="logout" class="doc-secondary" style="width:100%;margin-top:16px">లాగ్ అవుట్</button>'
-    : '<div class="footer-panel-head"><span class="panel-icon">◉</span><div><h2>Profile</h2><p>Your personal preferences and settings.</p></div></div><div class="profile-preview-row"><span>◉</span><div><strong>Profile details</strong><small>Profile setup is not available in this preview yet.</small></div></div><div class="profile-preview-row"><span>⌑</span><div><strong>Security Setup</strong><small>Manage your device authentication.</small></div></div><button type="button" data-action="logout" class="doc-secondary" style="width:100%;margin-top:16px">Log out</button>';
+    ? '<div class="footer-panel-head"><span class="panel-icon">◉</span><div><h2>ప్రొఫైల్</h2><p>మీ వ్యక్తిగత సెట్టింగ్‌లు.</p></div></div><div class="profile-preview-row"><span>◉</span><div><strong>ప్రొఫైల్ వివరాలు</strong><small>ప్రొఫైల్ వివరాలు ఇంకా సెటప్ కాలేదు.</small></div></div><div class="profile-preview-row"><span>⌑</span><div><strong>భద్రత సెటప్</strong><small>పరికర ధృవీకరణను నిర్వహించండి.</small></div></div><button type="button" data-action="logout" class="doc-secondary" style="width:100%;margin-top:16px">లాగ్ అవుట్</button>'
+    : '<div class="footer-panel-head"><span class="panel-icon">◉</span><div><h2>Profile</h2><p>Your personal preferences and settings.</p></div></div><div class="profile-preview-row"><span>◉</span><div><strong>Profile details</strong><small>Profile details are not set up yet.</small></div></div><div class="profile-preview-row"><span>⌑</span><div><strong>Security Setup</strong><small>Manage your device authentication.</small></div></div><button type="button" data-action="logout" class="doc-secondary" style="width:100%;margin-top:16px">Log out</button>';
   }
   window.scrollTo({top:0,behavior:'smooth'});
  }
@@ -518,9 +518,9 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
  const authScreen=document.getElementById('walletAuthScreen');
  function b64urlToBytes(value){const base=value.replace(/-/g,'+').replace(/_/g,'/');const binary=atob(base+'='.repeat((4-base.length%4)%4));return Uint8Array.from(binary,ch=>ch.charCodeAt(0));}
  function bytesToBase64url(bytes){let binary='';for(const b of new Uint8Array(bytes))binary+=String.fromCharCode(b);return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
- function showWalletAuth(index){pendingWalletIndex=index;homeSections.forEach(el=>el.hidden=true);detail.classList.remove('active');docScreen.classList.remove('active');document.body.classList.add('wallet-overlay-open');authScreen.classList.add('active');document.getElementById('authWalletName').textContent=(lang==='te'?walletData[index][1]:walletData[index][0])+' · '+(lang==='te'?'ధృవీకరించండి':'Verify to Open');document.getElementById('authDemoMessage').textContent=lang==='te'?'కొనసాగడానికి మీ పరికరంలో నమోదు చేసిన వేలిముద్ర / ముఖ గుర్తింపు లేదా మద్దతు ఉన్న స్క్రీన్-లాక్‌తో ధృవీకరించండి.':'Confirm with the fingerprint, face or supported screen-lock method registered on this device.';document.getElementById('authPreviewContinue').disabled=false;window.scrollTo({top:0,behavior:'smooth'});}
+ function showWalletAuth(index){pendingWalletIndex=index;homeSections.forEach(el=>el.hidden=true);detail.classList.remove('active');docScreen.classList.remove('active');document.body.classList.add('wallet-overlay-open');authScreen.classList.add('active');document.getElementById('authWalletName').textContent=(lang==='te'?walletData[index][1]:walletData[index][0])+' · '+(lang==='te'?'ధృవీకరించండి':'Verify to Open');document.getElementById('authMessage').textContent=lang==='te'?'కొనసాగడానికి మీ పరికరంలో నమోదు చేసిన వేలిముద్ర / ముఖ గుర్తింపు లేదా మద్దతు ఉన్న స్క్రీన్-లాక్‌తో ధృవీకరించండి.':'Confirm with the fingerprint, face or supported screen-lock method registered on this device.';document.getElementById('authVerifyButton').disabled=false;window.scrollTo({top:0,behavior:'smooth'});}
  async function verifyPendingWallet(){
-  const i=pendingWalletIndex,button=document.getElementById('authPreviewContinue'),message=document.getElementById('authDemoMessage');
+  const i=pendingWalletIndex,button=document.getElementById('authVerifyButton'),message=document.getElementById('authMessage');
   if(i===null)return;
   const saved=localStorage.getItem(DEVICE_CREDENTIAL_KEY);
   if(!saved||!navigator.credentials||!window.PublicKeyCredential){message.textContent=lang==='te'?'ఈ పరికరంలో నమోదు చేసిన authentication లేదు. మొదటి సెటప్‌లో నమోదు చేయండి.':'No registered device authenticator found. Complete first-time setup first.';return;}
@@ -545,7 +545,7 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
    button.disabled=false;button.textContent=lang==='te'?'పరికరంతో ధృవీకరించండి':'Verify with device';
   }
  }
- document.getElementById('authPreviewContinue').addEventListener('click',verifyPendingWallet);
+ document.getElementById('authVerifyButton').addEventListener('click',verifyPendingWallet);
  document.getElementById('authCancel').addEventListener('click',()=>{authScreen.classList.remove('active');document.body.classList.remove('wallet-overlay-open');pendingWalletIndex=null;homeSections.forEach(el=>el.hidden=false);window.scrollTo({top:0,behavior:'smooth'});});
  // Doc Wallet flow: folder -> add -> scan/upload -> edit/preview -> save.
  const docScreen=document.getElementById('docScreen'),docFolderHome=document.getElementById('docFolderHome'),docFolderView=document.getElementById('docFolderView'),docMethodView=document.getElementById('docMethodView'),docEditorView=document.getElementById('docEditorView');
@@ -574,7 +574,7 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
  document.getElementById('removePage').addEventListener('click',()=>{const p=docPages.splice(activePage,1)[0];if(p?.url)URL.revokeObjectURL(p.url);activePage=Math.max(0,Math.min(activePage,docPages.length-1));renderDocEditor();});
  document.getElementById('docPages').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const i=Number(b.dataset.i),act=b.dataset.act;if(act==='select'){activePage=i;renderDocEditor();}else if(act==='remove'){const p=docPages.splice(i,1)[0];if(p?.url)URL.revokeObjectURL(p.url);activePage=Math.min(activePage,docPages.length-1);renderDocEditor();}else if(act==='up'&&i>0){[docPages[i-1],docPages[i]]=[docPages[i],docPages[i-1]];activePage=i-1;renderDocEditor();}else if(act==='down'&&i<docPages.length-1){[docPages[i+1],docPages[i]]=[docPages[i],docPages[i+1]];activePage=i+1;renderDocEditor();}});
  ['docBrightness','docContrast','docZoom','docFilter'].forEach(id=>document.getElementById(id).addEventListener('input',applyDocAdjustments));
- document.getElementById('saveDocument').addEventListener('click',()=>{if(!docPages.length){alert(lang==='te'?'ముందుగా కనీసం ఒక పేజీ జోడించండి.':'Add at least one page first.');return;}const name=document.getElementById('docName').value.trim()||docPages[0].name;folderDocs[activeFolder]=folderDocs[activeFolder]||[];folderDocs[activeFolder].push({name,count:docPages.length});revokeDocUrls();docPages=[];renderFolderDocs();docView('folder');document.getElementById('docNotice').hidden=false;document.getElementById('docNotice').textContent=lang==='te'?'ప్రివ్యూ సెషన్‌లో డాక్యుమెంట్ జోడించబడింది. పేజీ మూసిన తర్వాత ఫైల్ నిల్వ ఉండదు.':'Added to this preview session only. The file will not persist after the page closes.';});
+ document.getElementById('saveDocument').addEventListener('click',()=>{if(!docPages.length){alert(lang==='te'?'ముందుగా కనీసం ఒక పేజీ జోడించండి.':'Add at least one page first.');return;}const name=document.getElementById('docName').value.trim()||docPages[0].name;folderDocs[activeFolder]=folderDocs[activeFolder]||[];folderDocs[activeFolder].push({name,count:docPages.length});revokeDocUrls();docPages=[];renderFolderDocs();docView('folder');document.getElementById('docNotice').hidden=false;document.getElementById('docNotice').textContent=lang==='te'?'ఈ సెషన్‌లో డాక్యుమెంట్ జోడించబడింది. యాప్ మూసిన తర్వాత ఫైల్ నిల్వ ఉండదు.':'Added for this session only. The file will not persist after the app closes.';});
 
  document.querySelector('.bottom span').addEventListener('click',closeWallet);
 
@@ -593,8 +593,8 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
  document.getElementById('cancelLogout').addEventListener('click',()=>logoutDialog.classList.remove('active'));
  document.getElementById('confirmLogout').addEventListener('click',()=>{
   logoutDialog.classList.remove('active');
-  if(window.parent!==window){window.parent.document.querySelector('.home-frame').src='home-preview.html';window.parent.document.querySelector('#loginTab').click();}
-  else{alert(lang==='te'?'ఈ ప్రివ్యూ లాగ్ అవుట్ చర్యను ప్రధాన లాగిన్ స్క్రీన్ నిర్వహిస్తుంది.':'The integrated preview handles the logout transition.');}
+  if(window.parent!==window)window.parent.postMessage({type:'GI_WALLET_LOGOUT'},location.origin);
+  else{alert(lang==='te'?'ప్రధాన యాప్‌లోకి తిరిగి వెళ్లి లాగ్ అవుట్ చేయండి.':'Return to the main app to complete logout.');}
  });
 
  const themeBtn=document.getElementById('themeBtn'),langBtn=document.getElementById('langBtn');
