@@ -355,8 +355,8 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
  <div class="auth-mark"><span style="font-size:34px">⌑</span></div>
  <h2 id="authWalletName">Verify to Open Wallet</h2>
  <p data-en="Use the fingerprint or face authentication supported by your device." data-te="మీ పరికరం అందించే వేలిముద్ర లేదా ముఖ గుర్తింపుతో ధృవీకరించండి.">మీ పరికరం అందించే వేలిముద్ర లేదా ముఖ గుర్తింపుతో ధృవీకరించండి.</p>
- <div class="auth-demo"><b data-en="Prototype notice" data-te="ప్రివ్యూ గమనిక">ప్రివ్యూ గమనిక</b><br><span data-en="Real biometric verification is not connected yet. This preview button only demonstrates the next screen; it does not verify your identity." data-te="నిజమైన బయోమెట్రిక్ ధృవీకరణ ఇంకా అనుసంధానం కాలేదు. ఈ ప్రివ్యూ బటన్ తదుపరి స్క్రీన్‌ను మాత్రమే చూపిస్తుంది; మీ గుర్తింపును ధృవీకరించదు.">నిజమైన బయోమెట్రిక్ ధృవీకరణ ఇంకా అనుసంధానం కాలేదు. ఈ ప్రివ్యూ బటన్ తదుపరి స్క్రీన్‌ను మాత్రమే చూపిస్తుంది; మీ గుర్తింపును ధృవీకరించదు.</span></div>
- <button class="doc-primary" id="authPreviewContinue" type="button" data-en="Continue Preview (Not Verified)" data-te="ప్రివ్యూ కొనసాగించండి (ధృవీకరణ కాదు)">ప్రివ్యూ కొనసాగించండి (ధృవీకరణ కాదు)</button>
+ <div class="auth-demo"><b data-en="Device verification" data-te="పరికర ధృవీకరణ">పరికర ధృవీకరణ</b><br><span id="authDemoMessage" data-en="Confirm with the fingerprint, face or supported screen-lock method registered on this device." data-te="కొనసాగడానికి మీ పరికరంలో నమోదు చేసిన వేలిముద్ర / ముఖ గుర్తింపు లేదా మద్దతు ఉన్న స్క్రీన్-లాక్‌తో ధృవీకరించండి.">కొనసాగడానికి మీ పరికరంలో నమోదు చేసిన వేలిముద్ర / ముఖ గుర్తింపు లేదా మద్దతు ఉన్న స్క్రీన్-లాక్‌తో ధృవీకరించండి.</span><br><small data-en="Local device prompt only. Server-side signature verification is still required before production use." data-te="ఇది పరికరంలోని స్థానిక ధృవీకరణ ప్రాంప్ట్ మాత్రమే. నిజమైన వినియోగానికి సర్వర్-సైడ్ సిగ్నేచర్ తనిఖీ ఇంకా అవసరం.">ఇది పరికరంలోని స్థానిక ధృవీకరణ ప్రాంప్ట్ మాత్రమే. నిజమైన వినియోగానికి సర్వర్-సైడ్ సిగ్నేచర్ తనిఖీ ఇంకా అవసరం.</small></div>
+ <button class="doc-primary" id="authPreviewContinue" type="button" data-en="Verify with device" data-te="పరికరంతో ధృవీకరించండి">పరికరంతో ధృవీకరించండి</button>
  <button class="doc-secondary" id="authCancel" type="button" style="margin-top:10px" data-en="Cancel" data-te="రద్దు చేయండి">రద్దు చేయండి</button>
 </section>
 <section class="doc-screen" id="docScreen" aria-live="polite">
@@ -506,11 +506,40 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
   if(button)setFooterTab(button.dataset.tab);
  });
 
- // Device authentication gate is UI-only until real WebAuthn credentials and server challenges are configured.
+ // Each wallet requires a fresh platform-authenticator assertion.
+ const DEVICE_CREDENTIAL_KEY='gi-wallet-device-credential-v1';
  let pendingWalletIndex=null;
  const authScreen=document.getElementById('walletAuthScreen');
- function showWalletAuth(index){pendingWalletIndex=index;homeSections.forEach(el=>el.hidden=true);detail.classList.remove('active');docScreen.classList.remove('active');document.body.classList.add('wallet-overlay-open');authScreen.classList.add('active');document.getElementById('authWalletName').textContent=(lang==='te'?walletData[index][1]:walletData[index][0])+' · '+(lang==='te'?'ధృవీకరించండి':'Verify to Open');window.scrollTo({top:0,behavior:'smooth'});}
- document.getElementById('authPreviewContinue').addEventListener('click',()=>{const i=pendingWalletIndex;authScreen.classList.remove('active');pendingWalletIndex=null;if(i===0){openDocHome();return;}document.body.classList.remove('wallet-overlay-open');openWallet(i);});
+ function b64urlToBytes(value){const base=value.replace(/-/g,'+').replace(/_/g,'/');const binary=atob(base+'='.repeat((4-base.length%4)%4));return Uint8Array.from(binary,ch=>ch.charCodeAt(0));}
+ function bytesToBase64url(bytes){let binary='';for(const b of new Uint8Array(bytes))binary+=String.fromCharCode(b);return btoa(binary).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');}
+ function showWalletAuth(index){pendingWalletIndex=index;homeSections.forEach(el=>el.hidden=true);detail.classList.remove('active');docScreen.classList.remove('active');document.body.classList.add('wallet-overlay-open');authScreen.classList.add('active');document.getElementById('authWalletName').textContent=(lang==='te'?walletData[index][1]:walletData[index][0])+' · '+(lang==='te'?'ధృవీకరించండి':'Verify to Open');document.getElementById('authDemoMessage').textContent=lang==='te'?'కొనసాగడానికి మీ పరికరంలో నమోదు చేసిన వేలిముద్ర / ముఖ గుర్తింపు లేదా మద్దతు ఉన్న స్క్రీన్-లాక్‌తో ధృవీకరించండి.':'Confirm with the fingerprint, face or supported screen-lock method registered on this device.';document.getElementById('authPreviewContinue').disabled=false;window.scrollTo({top:0,behavior:'smooth'});}
+ async function verifyPendingWallet(){
+  const i=pendingWalletIndex,button=document.getElementById('authPreviewContinue'),message=document.getElementById('authDemoMessage');
+  if(i===null)return;
+  const saved=localStorage.getItem(DEVICE_CREDENTIAL_KEY);
+  if(!saved||!navigator.credentials||!window.PublicKeyCredential){message.textContent=lang==='te'?'ఈ పరికరంలో నమోదు చేసిన authentication లేదు. మొదటి సెటప్‌లో నమోదు చేయండి.':'No registered device authenticator found. Complete first-time setup first.';return;}
+  button.disabled=true;button.textContent=lang==='te'?'ధృవీకరిస్తోంది…':'Verifying…';
+  try{
+   const challenge=new Uint8Array(32);crypto.getRandomValues(challenge);
+   const credential=await navigator.credentials.get({publicKey:{challenge,allowCredentials:[{type:'public-key',id:b64urlToBytes(saved)}],userVerification:'required',timeout:60000}});
+   if(!credential)throw new Error('Authentication was cancelled.');
+   const clientData=JSON.parse(new TextDecoder().decode(credential.response.clientDataJSON));
+   const authData=new Uint8Array(credential.response.authenticatorData);
+   const expectedRpHash=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(location.hostname)));
+   const rpHashMatches=expectedRpHash.every((byte,index)=>authData[index]===byte);
+   const flags=authData[32];
+   const valid=credential.type==='public-key'&&bytesToBase64url(credential.rawId)===saved&&clientData.type==='webauthn.get'&&clientData.origin===location.origin&&clientData.challenge===bytesToBase64url(challenge)&&rpHashMatches&&(flags&1)!==0&&(flags&4)!==0;
+   if(!valid)throw new Error('Device verification could not be confirmed.');
+   authScreen.classList.remove('active');pendingWalletIndex=null;document.body.classList.remove('wallet-overlay-open');
+   if(i===0){openDocHome();return;}
+   openWallet(i);
+  }catch(error){
+   message.textContent=(lang==='te'?'ధృవీకరణ కాలేదు: ':'Verification not completed: ')+(error&&error.name==='NotAllowedError'?'Cancelled or timed out.':(error.message||'Try again.'));
+  }finally{
+   button.disabled=false;button.textContent=lang==='te'?'పరికరంతో ధృవీకరించండి':'Verify with device';
+  }
+ }
+ document.getElementById('authPreviewContinue').addEventListener('click',verifyPendingWallet);
  document.getElementById('authCancel').addEventListener('click',()=>{authScreen.classList.remove('active');document.body.classList.remove('wallet-overlay-open');pendingWalletIndex=null;homeSections.forEach(el=>el.hidden=false);window.scrollTo({top:0,behavior:'smooth'});});
  // Doc Wallet flow: folder -> add -> scan/upload -> edit/preview -> save.
  const docScreen=document.getElementById('docScreen'),docFolderHome=document.getElementById('docFolderHome'),docFolderView=document.getElementById('docFolderView'),docMethodView=document.getElementById('docMethodView'),docEditorView=document.getElementById('docEditorView');
