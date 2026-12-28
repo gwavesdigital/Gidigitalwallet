@@ -511,7 +511,7 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
  let pendingWalletIndex=null;
  const authScreen=document.getElementById('walletAuthScreen');
  function b64urlToBytes(value){const base=value.replace(/-/g,'+').replace(/_/g,'/');const binary=atob(base+'='.repeat((4-base.length%4)%4));return Uint8Array.from(binary,ch=>ch.charCodeAt(0));}
- function bytesToBase64url(bytes){let binary='';for(const b of new Uint8Array(bytes))binary+=String.fromCharCode(b);return btoa(binary).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');}
+ function bytesToBase64url(bytes){let binary='';for(const b of new Uint8Array(bytes))binary+=String.fromCharCode(b);return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
  function showWalletAuth(index){pendingWalletIndex=index;homeSections.forEach(el=>el.hidden=true);detail.classList.remove('active');docScreen.classList.remove('active');document.body.classList.add('wallet-overlay-open');authScreen.classList.add('active');document.getElementById('authWalletName').textContent=(lang==='te'?walletData[index][1]:walletData[index][0])+' · '+(lang==='te'?'ధృవీకరించండి':'Verify to Open');document.getElementById('authDemoMessage').textContent=lang==='te'?'కొనసాగడానికి మీ పరికరంలో నమోదు చేసిన వేలిముద్ర / ముఖ గుర్తింపు లేదా మద్దతు ఉన్న స్క్రీన్-లాక్‌తో ధృవీకరించండి.':'Confirm with the fingerprint, face or supported screen-lock method registered on this device.';document.getElementById('authPreviewContinue').disabled=false;window.scrollTo({top:0,behavior:'smooth'});}
  async function verifyPendingWallet(){
   const i=pendingWalletIndex,button=document.getElementById('authPreviewContinue'),message=document.getElementById('authDemoMessage');
