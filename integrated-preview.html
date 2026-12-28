@@ -133,8 +133,8 @@ h1{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:0 0 8px}h2{font-
    <div class="list-item"><div class="mini-icon"><svg viewBox="0 0 24 24"><path d="M12 2a8 8 0 0 0-8 8v3M7 15v-5a5 5 0 0 1 10 0v8M12 8v10M8 19c1 2 2 3 4 3"/></svg></div><div><b data-en="Registered device authentication" data-te="నమోదైన పరికర ధృవీకరణ">నమోదైన పరికర ధృవీకరణ</b><small data-en="Fingerprint or face, as supported" data-te="పరికర మద్దతు ప్రకారం వేలిముద్ర లేదా ముఖ గుర్తింపు">పరికర మద్దతు ప్రకారం వేలిముద్ర లేదా ముఖ గుర్తింపు</small></div></div>
    <div class="list-item"><div class="mini-icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-4 4 3 3m-6-1 3 3"/></svg></div><div><b data-en="PIN fallback" data-te="ప్రత్యామ్నాయ PIN">ప్రత్యామ్నాయ PIN</b><small data-en="Available when device verification cannot be used" data-te="పరికర ధృవీకరణ ఉపయోగించలేనప్పుడు అందుబాటులో ఉంటుంది">పరికర ధృవీకరణ ఉపయోగించలేనప్పుడు అందుబాటులో ఉంటుంది</small></div></div>
   </div>
-  <button class="btn" id="loginPreview" data-en="Preview Device Verification" data-te="పరికర ధృవీకరణ ప్రివ్యూ">పరికర ధృవీకరణ ప్రివ్యూ</button>
-  <p class="status" data-en="No biometric prompt or wallet unlock is performed in this design preview." data-te="ఈ డిజైన్ ప్రివ్యూలో బయోమెట్రిక్ అభ్యర్థన లేదా వాలెట్ అన్‌లాక్ జరగదు.">ఈ డిజైన్ ప్రివ్యూలో బయోమెట్రిక్ అభ్యర్థన లేదా వాలెట్ అన్‌లాక్ జరగదు.</p>
+  <button class="btn" id="loginPreview" data-en="Verify & Reveal New PIN" data-te="ధృవీకరించి కొత్త PIN చూపించండి">ధృవీకరించి కొత్త PIN చూపించండి</button>
+  <p class="status" id="loginStatus" data-en="Use your registered face, fingerprint or supported device verification." data-te="నమోదు చేసిన ముఖ గుర్తింపు, వేలిముద్ర లేదా పరికరం అందించే ధృవీకరణను ఉపయోగించండి.">నమోదు చేసిన ముఖ గుర్తింపు, వేలిముద్ర లేదా పరికరం అందించే ధృవీకరణను ఉపయోగించండి.</p>
  </div></div>
  <details class="trust-center">
   <summary><span data-en="How GI protects your information" data-te="GI మీ సమాచారాన్ని ఎలా కాపాడుతుంది">GI మీ సమాచారాన్ని ఎలా కాపాడుతుంది</span><span>＋</span></summary>
@@ -147,11 +147,16 @@ h1{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:0 0 8px}h2{font-
   <div class="hero-icon"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="23"/><path d="M22 32h20M32 22v20"/></svg></div>
   <h1 data-en="Your new 4-digit Security PIN" data-te="మీ కొత్త 4 అంకెల సెక్యూరిటీ PIN">మీ కొత్త 4 అంకెల సెక్యూరిటీ PIN</h1>
   <p class="sub" data-en="After device verification, view your new Security PIN and enter it below to unlock your wallet." data-te="పరికర ధృవీకరణ తర్వాత మీ కొత్త సెక్యూరిటీ PIN చూడండి. వాలెట్‌ను అన్‌లాక్ చేయడానికి దాన్ని క్రింద నమోదు చేయండి.">పరికర ధృవీకరణ తర్వాత మీ కొత్త సెక్యూరిటీ PIN చూడండి. వాలెట్‌ను అన్‌లాక్ చేయడానికి దాన్ని క్రింద నమోదు చేయండి.</p>
-  <div class="codebox"><div class="tag" data-en="SECURITY PIN · SAMPLE" data-te="సెక్యూరిటీ PIN · నమూనా">సెక్యూరిటీ PIN · నమూనా</div><div class="code" style="font-size:28px;letter-spacing:8px">4827</div><p class="muted" style="font-size:11px;margin-top:7px" data-en="Preview example only. A real PIN is not generated here." data-te="ఇది ప్రివ్యూ నమూనా మాత్రమే. ఇక్కడ నిజమైన PIN రూపొందించబడదు.">ఇది ప్రివ్యూ నమూనా మాత్రమే. ఇక్కడ నిజమైన PIN రూపొందించబడదు.</p></div>
-  <label for="securityPinEntry" class="sub" data-en="Enter your 4-digit Security PIN" data-te="మీ 4 అంకెల సెక్యూరిటీ PIN నమోదు చేయండి">మీ 4 అంకెల సెక్యూరిటీ PIN నమోదు చేయండి</label>
+  <div class="codebox">
+   <div class="tag" data-en="NEW RANDOM PIN" data-te="కొత్త యాదృచ్ఛిక PIN">కొత్త యాదృచ్ఛిక PIN</div>
+   <div class="code" id="generatedPinDisplay" style="font-size:28px;letter-spacing:8px">••••</div>
+   <p class="muted" id="pinVisibilityCountdown" style="font-size:11px;margin-top:7px" data-en="PIN is hidden. Verify again to reveal it for 30 seconds." data-te="PIN దాచబడింది. 30 సెకన్ల పాటు చూడటానికి మళ్లీ ధృవీకరించండి.">PIN దాచబడింది. 30 సెకన్ల పాటు చూడటానికి మళ్లీ ధృవీకరించండి.</p>
+  </div>
+  <button class="btn secondary" id="revealPinAgain" type="button" data-en="Verify Again & Show PIN" data-te="మళ్లీ ధృవీకరించి PIN చూపించండి">మళ్లీ ధృవీకరించి PIN చూపించండి</button>
+  <label for="securityPinEntry" class="sub" data-en="Enter the generated 4-digit PIN" data-te="జనరేట్ అయిన 4 అంకెల PIN నమోదు చేయండి">జనరేట్ అయిన 4 అంకెల PIN నమోదు చేయండి</label>
   <input id="securityPinEntry" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]{4}" placeholder="••••" style="width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);text-align:center;font-size:22px;letter-spacing:10px;margin:8px 0">
-  <button class="btn" id="unlockPreview" data-en="Unlock Wallet Preview" data-te="వాలెట్ ప్రివ్యూ అన్‌లాక్ చేయండి">వాలెట్ ప్రివ్యూ అన్‌లాక్ చేయండి</button>
-  <p class="status" id="pinEntryStatus" data-en="Enter the sample PIN shown above to continue." data-te="కొనసాగడానికి పైన చూపిన నమూనా PIN నమోదు చేయండి.">కొనసాగడానికి పైన చూపిన నమూనా PIN నమోదు చేయండి.</p>
+  <button class="btn" id="unlockPreview" data-en="Login to Wallet" data-te="వాలెట్‌లోకి లాగిన్ అవ్వండి">వాలెట్‌లోకి లాగిన్ అవ్వండి</button>
+  <p class="status" id="pinEntryStatus" data-en="Enter the PIN shown after biometric verification." data-te="బయోమెట్రిక్ ధృవీకరణ తర్వాత చూపిన PIN నమోదు చేయండి.">బయోమెట్రిక్ ధృవీకరణ తర్వాత చూపిన PIN నమోదు చేయండి.</p>
  </div></div>
 </section>
 <section class="screen" id="walletHome">
@@ -234,7 +239,8 @@ h1{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:0 0 8px}h2{font-
    localStorage.setItem(DEVICE_CREDENTIAL_KEY,bytesToBase64url(credential.rawId));
    localStorage.setItem('gi-wallet-device-registered','yes');
    status.textContent=lang==='te'?'ఈ పరికరంలో authentication నమోదు పూర్తయింది.':'Device authenticator registration completed on this device.';
-   screen('pin');
+   sessionPin=generateSessionPin();
+   screen('login');
   }catch(error){
    status.textContent=(lang==='te'?'నమోదు కాలేదు: ':'Registration not completed: ')+(error&&error.name==='NotAllowedError'?'Request cancelled or timed out.':(error.message||'Device authentication unavailable.'));
   }finally{button.disabled=false;}
@@ -243,11 +249,111 @@ h1{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:0 0 8px}h2{font-
  document.getElementById('pinNext').addEventListener('click',()=>screen('recovery'));
  document.getElementById('finishPreview').addEventListener('click',()=>screen('activated'));
  document.getElementById('toLogin').addEventListener('click',()=>screen('login'));
- document.getElementById('loginPreview').addEventListener('click',()=>screen('securityPin'));
- document.getElementById('unlockPreview').addEventListener('click',()=>{const field=document.getElementById('securityPinEntry');const status=document.getElementById('pinEntryStatus');if(field.value==='4827'){screen('walletHome');field.value='';}else{status.textContent=lang==='te'?'PIN సరిపోలలేదు. మళ్లీ ప్రయత్నించండి.':'PIN does not match. Please try again.';field.focus();}});
+ let sessionPin=null,sessionActive=false,pinVisibleUntil=0,pinVisibilityTimer=null,loginAttempts=0;
+ function generateSessionPin(){
+  const limit=Math.floor(0x100000000/10000)*10000;
+  const value=new Uint32Array(1);
+  do{crypto.getRandomValues(value);}while(value[0]>=limit);
+  return String(value[0]%10000).padStart(4,'0');
+ }
+ function bytesToBase64url(bytes){let binary='';for(const b of new Uint8Array(bytes))binary+=String.fromCharCode(b);return btoa(binary).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');}
+ function b64urlToBytes(value){const base=value.replace(/-/g,'+').replace(/_/g,'/');const binary=atob(base+'='.repeat((4-base.length%4)%4));return Uint8Array.from(binary,ch=>ch.charCodeAt(0));}
+ function hideGeneratedPin(){
+  if(pinVisibilityTimer){clearInterval(pinVisibilityTimer);pinVisibilityTimer=null;}
+  pinVisibleUntil=0;
+  const display=document.getElementById('generatedPinDisplay');
+  const countdown=document.getElementById('pinVisibilityCountdown');
+  const again=document.getElementById('revealPinAgain');
+  if(display)display.textContent='••••';
+  if(countdown)countdown.textContent=lang==='te'?'PIN దాచబడింది. 30 సెకన్ల పాటు చూడటానికి మళ్లీ ధృవీకరించండి.':'PIN is hidden. Verify again to reveal it for 30 seconds.';
+  if(again)again.hidden=false;
+ }
+ function showGeneratedPin(){
+  hideGeneratedPin();
+  if(!sessionPin)sessionPin=generateSessionPin();
+  const display=document.getElementById('generatedPinDisplay');
+  const countdown=document.getElementById('pinVisibilityCountdown');
+  const again=document.getElementById('revealPinAgain');
+  display.textContent=sessionPin;
+  again.hidden=true;
+  pinVisibleUntil=Date.now()+30000;
+  const tick=()=>{
+   const seconds=Math.max(0,Math.ceil((pinVisibleUntil-Date.now())/1000));
+   countdown.textContent=lang==='te'?'PIN కనిపించే సమయం: '+seconds+' సెకన్లు':'PIN visible for '+seconds+' seconds';
+   if(seconds<=0)hideGeneratedPin();
+  };
+  tick();
+  pinVisibilityTimer=setInterval(tick,250);
+ }
+ function startFreshSession(){
+  sessionActive=false;sessionPin=generateSessionPin();loginAttempts=0;hideGeneratedPin();
+  if(localStorage.getItem(DEVICE_CREDENTIAL_KEY))screen('login');else screen('initialize');
+  const field=document.getElementById('securityPinEntry');if(field)field.value='';
+ }
+ async function verifyLoginDevice(){
+  const status=document.getElementById('loginStatus');
+  const button=document.getElementById('loginPreview');
+  const saved=localStorage.getItem(DEVICE_CREDENTIAL_KEY);
+  if(!saved){status.textContent=lang==='te'?'ముందుగా మొదటి సెటప్‌లో పరికర authentication నమోదు చేయండి.':'Register device authentication in first-time setup first.';return false;}
+  if(!window.isSecureContext||!navigator.credentials||!window.PublicKeyCredential){status.textContent=lang==='te'?'ఈ బ్రౌజర్‌లో device authentication అందుబాటులో లేదు.':'Device authentication is unavailable in this browser.';return false;}
+  button.disabled=true;button.textContent=lang==='te'?'ధృవీకరిస్తోంది…':'Verifying…';
+  try{
+   const challenge=randomBuffer(32);
+   const credential=await navigator.credentials.get({publicKey:{challenge,allowCredentials:[{type:'public-key',id:b64urlToBytes(saved)}],userVerification:'required',timeout:60000}});
+   if(!credential)throw new Error('Authentication was cancelled.');
+   const clientData=JSON.parse(new TextDecoder().decode(credential.response.clientDataJSON));
+   const authData=new Uint8Array(credential.response.authenticatorData);
+   if(authData.length<37)throw new Error('Invalid authenticator response.');
+   const expectedRpHash=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(location.hostname)));
+   const rpHashMatches=expectedRpHash.every((byte,index)=>authData[index]===byte);
+   const flags=authData[32];
+   const valid=credential.type==='public-key'&&bytesToBase64url(credential.rawId)===saved&&clientData.type==='webauthn.get'&&clientData.origin===location.origin&&clientData.challenge===bytesToBase64url(challenge)&&rpHashMatches&&(flags&1)!==0&&(flags&4)!==0;
+   if(!valid)throw new Error('Device verification could not be confirmed.');
+   showGeneratedPin();screen('securityPin');return true;
+  }catch(error){
+   status.textContent=(lang==='te'?'ధృవీకరణ కాలేదు: ':'Verification failed: ')+(error&&error.name==='NotAllowedError'?'Cancelled or timed out.':(error.message||'Try again.'));
+   return false;
+  }finally{
+   button.disabled=false;button.textContent=lang==='te'?'ధృవీకరించి కొత్త PIN చూపించండి':'Verify & Reveal New PIN';
+  }
+ }
+ document.getElementById('loginPreview').addEventListener('click',verifyLoginDevice);
+ document.getElementById('revealPinAgain').addEventListener('click',async()=>{
+  const button=document.getElementById('revealPinAgain'),status=document.getElementById('pinEntryStatus');
+  button.disabled=true;
+  try{
+   const saved=localStorage.getItem(DEVICE_CREDENTIAL_KEY);if(!saved)throw new Error('Device authentication is not registered.');
+   const challenge=randomBuffer(32);
+   const credential=await navigator.credentials.get({publicKey:{challenge,allowCredentials:[{type:'public-key',id:b64urlToBytes(saved)}],userVerification:'required',timeout:60000}});
+   if(!credential)throw new Error('Authentication was cancelled.');
+   const clientData=JSON.parse(new TextDecoder().decode(credential.response.clientDataJSON));
+   const authData=new Uint8Array(credential.response.authenticatorData);
+   const expectedRpHash=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(location.hostname)));
+   const valid=credential.type==='public-key'&&bytesToBase64url(credential.rawId)===saved&&clientData.type==='webauthn.get'&&clientData.origin===location.origin&&clientData.challenge===bytesToBase64url(challenge)&&authData.length>=37&&expectedRpHash.every((byte,index)=>authData[index]===byte)&&(authData[32]&1)!==0&&(authData[32]&4)!==0;
+   if(!valid)throw new Error('Device verification could not be confirmed.');
+   showGeneratedPin();
+  }catch(error){status.textContent=(lang==='te'?'ధృవీకరణ కాలేదు: ':'Verification failed: ')+(error.message||'Try again.');}
+  finally{button.disabled=false;}
+ });
+ document.getElementById('unlockPreview').addEventListener('click',()=>{
+  const field=document.getElementById('securityPinEntry'),status=document.getElementById('pinEntryStatus');
+  if(!sessionPin){status.textContent=lang==='te'?'కొత్త PIN రూపొందించబడలేదు.':'No session PIN is available.';return;}
+  if(field.value===sessionPin){sessionActive=true;hideGeneratedPin();field.value='';screen('walletHome');return;}
+  loginAttempts++;status.textContent=lang==='te'?'PIN సరిపోలలేదు. మళ్లీ ప్రయత్నించండి.':'PIN does not match. Try again.';
+  field.value='';field.focus();
+  if(loginAttempts>=5){loginAttempts=0;hideGeneratedPin();status.textContent=lang==='te'?'ఐదు తప్పు ప్రయత్నాలు. మళ్లీ Face / Fingerprint ధృవీకరించండి.':'Too many attempts. Verify with face / fingerprint again.';}
+ });
  document.getElementById('securityPinEntry').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\\D/g,'').slice(0,4)});
+ window.addEventListener('message',event=>{
+  if(event.origin!==location.origin||!event.data||event.data.type!=='GI_WALLET_LOGOUT')return;
+  startFreshSession();
+ });
+ window.addEventListener('pagehide',()=>{sessionActive=false;sessionPin=null;hideGeneratedPin();});
+ window.addEventListener('pageshow',event=>{if(event.persisted)startFreshSession();});
+
 
  applyTheme();applyLang();showMessage(0);
+ if(localStorage.getItem(DEVICE_CREDENTIAL_KEY))startFreshSession();else screen('initialize');
 })();
 </script>
 </body>
