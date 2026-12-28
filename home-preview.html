@@ -108,6 +108,7 @@ header{flex-wrap:wrap;row-gap:8px}
 .doc-session-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
 .doc-session-row .session-state{font-size:10px}.doc-session-row .session-times{gap:14px}.doc-session-row .session-times small{font-size:7px}.doc-session-row .session-times b{font-size:10px}
 .doc-session-row .logout-trigger{padding:6px 8px;font-size:10px}
+.auth-session-row{width:100%;max-width:440px;margin:0 auto 18px;padding:8px 10px}.auth-session-row .session-times{gap:10px}.auth-session-row .session-times small{font-size:7px}.auth-session-row .session-times b{font-size:10px}
 .logout-dialog{position:fixed;inset:0;z-index:240;display:none;align-items:center;justify-content:center;padding:22px;background:#0008}
 .logout-dialog.active{display:flex}
 .logout-panel{width:min(100%,360px);padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--text);box-shadow:0 18px 55px #0003}
@@ -185,7 +186,13 @@ header{flex-wrap:wrap;row-gap:8px}
 </section>
 <section class="quick"><div class="section-head"><h2 data-en="Quick Access" data-te="త్వరిత ఎంపికలు">త్వరిత ఎంపికలు</h2></div><div class="quick-grid"><button class="quick-item"><span>＋</span><span data-en="Add New" data-te="కొత్తది జోడించండి">కొత్తది జోడించండి</span></button><button class="quick-item"><span>▧</span><span data-en="Scan Document" data-te="డాక్యుమెంట్ స్కాన్">డాక్యుమెంట్ స్కాన్</span></button><button class="quick-item"><span>◷</span><span data-en="Recent" data-te="ఇటీవలి">ఇటీవలి</span></button></div></section>
 </div>
+
 <section class="auth-screen" id="walletAuthScreen" aria-live="polite">
+ <div class="doc-session-row auth-session-row">
+  <div class="session-state"><i class="session-dot"></i><span data-en="Logged in" data-te="లాగిన్ అయ్యారు">లాగిన్ అయ్యారు</span></div>
+  <div class="session-times"><span><small data-en="APP OPENED" data-te="యాప్ ప్రారంభం">యాప్ ప్రారంభం</small><b id="authAppOpenedAt">--:--</b></span><span><small data-en="SESSION" data-te="సెషన్ సమయం">సెషన్ సమయం</small><b id="authSessionElapsed">00:00:00</b></span></div>
+  <button class="logout-trigger" type="button" data-logout><span aria-hidden="true">↪</span><span data-en="Logout" data-te="లాగ్ అవుట్">లాగ్ అవుట్</span></button>
+ </div>
  <div class="auth-mark"><span style="font-size:34px">⌑</span></div>
  <h2 id="authWalletName">Verify to Open Wallet</h2>
  <p data-en="Use the fingerprint or face authentication supported by your device." data-te="మీ పరికరం అందించే వేలిముద్ర లేదా ముఖ గుర్తింపుతో ధృవీకరించండి.">మీ పరికరం అందించే వేలిముద్ర లేదా ముఖ గుర్తింపుతో ధృవీకరించండి.</p>
@@ -349,8 +356,8 @@ header{flex-wrap:wrap;row-gap:8px}
   const now=Date.now(),elapsed=Math.max(0,Math.floor((now-sessionStartedAt)/1000));
   const hh=String(Math.floor(elapsed/3600)).padStart(2,'0'),mm=String(Math.floor((elapsed%3600)/60)).padStart(2,'0'),ss=String(elapsed%60).padStart(2,'0');
   const stamp=new Intl.DateTimeFormat(document.documentElement.lang==='te'?'te-IN':'en-IN',{hour:'2-digit',minute:'2-digit'}).format(new Date(sessionStartedAt));
-  ['appOpenedAt','docAppOpenedAt'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=stamp;});
-  ['sessionElapsed','docSessionElapsed'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=hh+':'+mm+':'+ss;});
+  ['appOpenedAt','docAppOpenedAt','authAppOpenedAt'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=stamp;});
+  ['sessionElapsed','docSessionElapsed','authSessionElapsed'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=hh+':'+mm+':'+ss;});
  };
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){sessionStartedAt=Date.now();sessionClock();}});
  sessionClock();setInterval(sessionClock,1000);
