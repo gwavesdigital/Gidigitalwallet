@@ -288,8 +288,7 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
  <div class="head-actions">
   <button class="control iconbtn" id="themeBtn" aria-label="Change theme" title="Theme">◐</button>
   <button class="control" id="langBtn" aria-label="Change language">తెలుగు</button>
-  <button class="control iconbtn" aria-label="Settings" title="Settings">⚙</button>
- </div>
+   </div>
 
  <div class="session-bar" aria-label="Wallet session information">
   <div class="session-state"><i class="session-dot"></i><span data-en="Logged in" data-te="లాగిన్ అయ్యారు">లాగిన్ అయ్యారు</span></div>
@@ -491,8 +490,8 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
     : '<div class="footer-panel-head"><span class="panel-icon">⌁</span><div><h2>Activity</h2><p>Your wallet activity will appear here.</p></div></div><div class="footer-empty"><span>◷</span><strong>No activity yet</strong><p>Actions you take in your wallet will be listed here.</p></div>';
   }else{
    footerPanel.innerHTML=lang==='te'
-    ? '<div class="footer-panel-head"><span class="panel-icon">◉</span><div><h2>ప్రొఫైల్</h2><p>మీ వ్యక్తిగత సెట్టింగ్‌లు.</p></div></div><div class="profile-preview-row"><span>◉</span><div><strong>ప్రొఫైల్ వివరాలు</strong><small>ప్రొఫైల్ సెటప్ ఇంకా అందుబాటులో లేదు.</small></div></div><div class="profile-preview-row"><span>⚙</span><div><strong>సెట్టింగ్‌లు</strong><small>థీమ్ మరియు భాష ఎంపికలు పై భాగంలో ఉన్నాయి.</small></div></div>'
-    : '<div class="footer-panel-head"><span class="panel-icon">◉</span><div><h2>Profile</h2><p>Your personal preferences and settings.</p></div></div><div class="profile-preview-row"><span>◉</span><div><strong>Profile details</strong><small>Profile setup is not available in this preview yet.</small></div></div><div class="profile-preview-row"><span>⚙</span><div><strong>Settings</strong><small>Theme and language controls are available at the top.</small></div></div>';
+    ? '<div class="footer-panel-head"><span class="panel-icon">◉</span><div><h2>ప్రొఫైల్</h2><p>మీ వ్యక్తిగత సెట్టింగ్‌లు.</p></div></div><div class="profile-preview-row"><span>◉</span><div><strong>ప్రొఫైల్ వివరాలు</strong><small>ప్రొఫైల్ సెటప్ ఇంకా అందుబాటులో లేదు.</small></div></div><div class="profile-preview-row"><span>⌑</span><div><strong>భద్రత సెటప్</strong><small>పరికర ధృవీకరణను నిర్వహించండి.</small></div></div>'
+    : '<div class="footer-panel-head"><span class="panel-icon">◉</span><div><h2>Profile</h2><p>Your personal preferences and settings.</p></div></div><div class="profile-preview-row"><span>◉</span><div><strong>Profile details</strong><small>Profile setup is not available in this preview yet.</small></div></div><div class="profile-preview-row"><span>⌑</span><div><strong>Security Setup</strong><small>Manage your device authentication.</small></div></div>';
   }
   window.scrollTo({top:0,behavior:'smooth'});
  }
