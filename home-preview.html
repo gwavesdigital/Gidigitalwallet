@@ -9,7 +9,7 @@
 :root{color-scheme:light;--bg:#fff;--surface:#fff;--soft:#f7f7f7;--text:#17191c;--muted:#747980;--line:#e8e9eb;--green:#269b57;--yellow:#dfbd35;--red:#d94343;--orange:#ed8c3b;--shadow:0 4px 18px #1111}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#000;--surface:#000;--soft:#101010;--text:#fff;--muted:#b8b8b8;--line:#303030;--green:#36b96b;--yellow:#e5c52d;--red:#f05252;--orange:#ff983d;--shadow:0 4px 18px #0003}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Noto Sans Telugu",sans-serif;transition:background .2s,color .2s}
-button{font:inherit;color:inherit;cursor:pointer}.app{width:100%;max-width:760px;height:100dvh;margin:auto;padding:calc(9px + env(safe-area-inset-top)) 14px 0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}header{min-height:48px;margin-bottom:8px}.main-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 1px 14px;scrollbar-width:thin}.main-scroll::-webkit-scrollbar{width:3px}.main-scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px}
+button{font:inherit;color:inherit;cursor:pointer}.app{width:100%;max-width:760px;height:100dvh;margin:auto;padding:calc(9px + env(safe-area-inset-top)) 14px 0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}header{min-height:48px;margin-bottom:8px}.main-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 1px 100px;scrollbar-width:thin}.main-scroll::-webkit-scrollbar{width:3px}.main-scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand svg{width:48px;height:42px;flex:none}.brand-name{font-size:14px;font-weight:800;letter-spacing:.045em}.brand-sub{font-size:11px;color:var(--muted)}.head-actions{display:flex;align-items:center;gap:7px}.control{border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:8px 9px;font-size:12px;min-height:36px}.iconbtn{width:36px;display:grid;place-items:center;font-size:17px}
 .install{display:none;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;margin:0 0 16px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}.install.show{display:flex}.install strong{font-size:13px}.install small{display:block;color:var(--muted);font-size:11px}.install button{border:0;border-radius:9px;background:var(--text);color:var(--bg);padding:8px 12px;font-weight:700;font-size:12px}
 .welcome{position:relative;border-radius:21px;padding:1.5px;background:linear-gradient(90deg,#efc39f 0%,#f5dfcd 32.8%,#fff 33.4%,#fff 66.1%,#dce9dd 66.7%,#9fc5a4 100%);margin-bottom:13px;box-shadow:var(--shadow)}
@@ -123,7 +123,7 @@ header{flex-wrap:wrap;row-gap:8px}
 /* Premium navigation and back controls refresh */
 .app{padding-bottom:0}
 .bottom{
- position:relative;z-index:120;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ position:fixed;z-index:120;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,760px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
  align-items:stretch;gap:5px;margin:0 0 calc(8px + env(safe-area-inset-bottom));
  padding:7px;border:1px solid var(--line);border-radius:22px;min-height:76px;
  background:var(--surface);color:var(--muted);
@@ -168,9 +168,13 @@ header{flex-wrap:wrap;row-gap:8px}
 
 /* Premium, centered footer navigation and tab panels */
 .bottom{
- position:relative;
+ position:fixed;
  z-index:120;
- margin:0 -14px;
+ left:50%;
+ bottom:0;
+ transform:translateX(-50%);
+ width:min(100%,760px);
+ margin:0;
  padding:8px 12px calc(8px + env(safe-area-inset-bottom));
  min-height:76px;
  box-sizing:border-box;
@@ -361,7 +365,7 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
 </section>
 <section class="doc-screen" id="docScreen" aria-live="polite">
  <div class="doc-topbar">
-  <button class="doc-back-icon" id="docHomeBack" type="button" aria-label="Back to Wallets"><span aria-hidden="true">‹</span></button>
+  <button class="doc-back-icon" id="docHomeBack" type="button" aria-label="Back to Home"><span aria-hidden="true">‹</span></button>
   <div class="doc-top-title"><b data-en="Doc Wallet" data-te="డాక్ వాలెట్">డాక్ వాలెట్</b><small data-en="Your private document space" data-te="మీ వ్యక్తిగత డాక్యుమెంట్ ప్రదేశం">మీ వ్యక్తిగత డాక్యుమెంట్ ప్రదేశం</small></div>
   <div class="doc-shield" aria-label="Security status">♧</div>
  </div>
@@ -420,7 +424,7 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
 <section class="footer-panel" id="footerPanel" hidden aria-live="polite"></section>
 <nav class="bottom" id="mainNavigation" aria-label="Main navigation">
  <button class="nav-item active" type="button" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span data-en="Home" data-te="హోమ్">హోమ్</span></button>
- <button class="nav-item" type="button" data-tab="wallets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 5 5h14l2 2.5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 9h18M16 14h5"/></svg><span data-en="Wallets" data-te="వాలెట్లు">వాలెట్లు</span></button>
+ <button class="nav-item" type="button" data-tab="reminders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span data-en="Reminders" data-te="రిమైండర్లు">రిమైండర్లు</span></button>
  <button class="nav-item" type="button" data-tab="activity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span data-en="Activity" data-te="కార్యకలాపాలు">కార్యకలాపాలు</span></button>
  <button class="nav-item" type="button" data-tab="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-en="Profile" data-te="ప్రొఫైల్">ప్రొఫైల్</span></button>
 </nav>
@@ -481,7 +485,7 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
    if(active)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');
   });
   detail.classList.remove('active');
-  if(tab==='home'||tab==='wallets'){
+  if(tab==='home'){
    footerPanel.hidden=true;
    homeSections.forEach(el=>el.hidden=false);
    if(tab==='home')window.scrollTo({top:0,behavior:'smooth'});
@@ -494,6 +498,10 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
    footerPanel.innerHTML=lang==='te'
     ? '<div class="footer-panel-head"><span class="panel-icon">⌁</span><div><h2>కార్యకలాపాలు</h2><p>మీ వాలెట్ కార్యకలాపాలు ఇక్కడ కనిపిస్తాయి.</p></div></div><div class="footer-empty"><span>◷</span><strong>ఇంకా కార్యకలాపాలు లేవు</strong><p>మీరు వాలెట్‌లో చేసే చర్యలు ఇక్కడ చూపబడతాయి.</p></div>'
     : '<div class="footer-panel-head"><span class="panel-icon">⌁</span><div><h2>Activity</h2><p>Your wallet activity will appear here.</p></div></div><div class="footer-empty"><span>◷</span><strong>No activity yet</strong><p>Actions you take in your wallet will be listed here.</p></div>';
+  }else if(tab==='reminders'){
+   footerPanel.innerHTML=lang==='te'
+    ? '<div class="footer-panel-head"><span class="panel-icon">♧</span><div><h2>రిమైండర్లు</h2><p>బిల్లులు, రిన్యూవల్స్, ప్లానర్ గుర్తుచూపులు ఒకేచోట.</p></div></div><div class="profile-preview-row"><span>▤</span><div><strong>బిల్లు చెల్లింపులు</strong><small>చెల్లింపు తేదీలు, పెండింగ్ గుర్తుచూపులు.</small></div></div><div class="profile-preview-row"><span>↻</span><div><strong>సబ్‌స్క్రిప్షన్ రిన్యూవల్స్</strong><small>రిన్యూవల్ తేదీలను గుర్తుంచుకోండి.</small></div></div><div class="profile-preview-row"><span>▦</span><div><strong>ప్లానర్ రిమైండర్లు</strong><small>మీ పనులు, ముఖ్యమైన తేదీలు.</small></div></div><div class="footer-empty"><span>◷</span><strong>రిమైండర్‌లు ఇంకా జోడించలేదు</strong><p>రిమైండర్ నిర్వహణను తదుపరి దశలో ప్రారంభిస్తాం.</p></div>'
+    : '<div class="footer-panel-head"><span class="panel-icon">♧</span><div><h2>Reminders</h2><p>Bills, renewals and Planner reminders in one place.</p></div></div><div class="profile-preview-row"><span>▤</span><div><strong>Bills & Payments</strong><small>Payment dates and pending reminders.</small></div></div><div class="profile-preview-row"><span>↻</span><div><strong>Subscription Renewals</strong><small>Keep renewal dates in view.</small></div></div><div class="profile-preview-row"><span>▦</span><div><strong>Planner Reminders</strong><small>Your tasks and important dates.</small></div></div><div class="footer-empty"><span>◷</span><strong>No reminders added yet</strong><p>Reminder management will be enabled in a later step.</p></div>';
   }else{
    footerPanel.innerHTML=lang==='te'
     ? '<div class="footer-panel-head"><span class="panel-icon">◉</span><div><h2>ప్రొఫైల్</h2><p>మీ వ్యక్తిగత సెట్టింగ్‌లు.</p></div></div><div class="profile-preview-row"><span>◉</span><div><strong>ప్రొఫైల్ వివరాలు</strong><small>ప్రొఫైల్ వివరాలు ఇంకా సెటప్ కాలేదు.</small></div></div><div class="profile-preview-row"><span>⌑</span><div><strong>భద్రత సెటప్</strong><small>పరికర ధృవీకరణను నిర్వహించండి.</small></div></div><button type="button" data-action="manage-auth" class="doc-secondary" style="width:100%;margin-top:12px">పరికర Authentication జోడించండి / Update చేయండి</button><button type="button" data-action="logout" class="doc-secondary" style="width:100%;margin-top:10px">లాగ్ అవుట్</button>'
