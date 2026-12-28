@@ -129,13 +129,26 @@ h1{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:0 0 8px}h2{font-
    <div class="list-item"><div class="mini-icon"><svg viewBox="0 0 24 24"><path d="M12 2a8 8 0 0 0-8 8v3M7 15v-5a5 5 0 0 1 10 0v8M12 8v10M8 19c1 2 2 3 4 3"/></svg></div><div><b data-en="Registered device authentication" data-te="నమోదైన పరికర ధృవీకరణ">నమోదైన పరికర ధృవీకరణ</b><small data-en="Fingerprint or face, as supported" data-te="పరికర మద్దతు ప్రకారం వేలిముద్ర లేదా ముఖ గుర్తింపు">పరికర మద్దతు ప్రకారం వేలిముద్ర లేదా ముఖ గుర్తింపు</small></div></div>
    <div class="list-item"><div class="mini-icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-4 4 3 3m-6-1 3 3"/></svg></div><div><b data-en="PIN fallback" data-te="ప్రత్యామ్నాయ PIN">ప్రత్యామ్నాయ PIN</b><small data-en="Available when device verification cannot be used" data-te="పరికర ధృవీకరణ ఉపయోగించలేనప్పుడు అందుబాటులో ఉంటుంది">పరికర ధృవీకరణ ఉపయోగించలేనప్పుడు అందుబాటులో ఉంటుంది</small></div></div>
   </div>
-  <button class="btn" id="loginPreview" data-en="Open Home Preview" data-te="హోమ్ ప్రివ్యూ తెరవండి">ధృవీకరణ ప్రివ్యూ</button>
+  <button class="btn" id="loginPreview" data-en="Preview Device Verification" data-te="పరికర ధృవీకరణ ప్రివ్యూ">పరికర ధృవీకరణ ప్రివ్యూ</button>
   <p class="status" data-en="No biometric prompt or wallet unlock is performed in this design preview." data-te="ఈ డిజైన్ ప్రివ్యూలో బయోమెట్రిక్ అభ్యర్థన లేదా వాలెట్ అన్‌లాక్ జరగదు.">ఈ డిజైన్ ప్రివ్యూలో బయోమెట్రిక్ అభ్యర్థన లేదా వాలెట్ అన్‌లాక్ జరగదు.</p>
  </div></div>
  <details class="trust-center">
   <summary><span data-en="How GI protects your information" data-te="GI మీ సమాచారాన్ని ఎలా కాపాడుతుంది">GI మీ సమాచారాన్ని ఎలా కాపాడుతుంది</span><span>＋</span></summary>
   <div class="inside" id="loginSafety"></div>
  </details>
+</section>
+<section class="screen" id="securityPin">
+ <div class="flag-frame"><div class="panel center">
+  <div class="step-label" data-en="LOGIN · STEP 2" data-te="లాగిన్ · దశ 2">లాగిన్ · దశ 2</div>
+  <div class="hero-icon"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="23"/><path d="M22 32h20M32 22v20"/></svg></div>
+  <h1 data-en="Your new 4-digit Security PIN" data-te="మీ కొత్త 4 అంకెల సెక్యూరిటీ PIN">మీ కొత్త 4 అంకెల సెక్యూరిటీ PIN</h1>
+  <p class="sub" data-en="After device verification, view your new Security PIN and enter it below to unlock your wallet." data-te="పరికర ధృవీకరణ తర్వాత మీ కొత్త సెక్యూరిటీ PIN చూడండి. వాలెట్‌ను అన్‌లాక్ చేయడానికి దాన్ని క్రింద నమోదు చేయండి.">పరికర ధృవీకరణ తర్వాత మీ కొత్త సెక్యూరిటీ PIN చూడండి. వాలెట్‌ను అన్‌లాక్ చేయడానికి దాన్ని క్రింద నమోదు చేయండి.</p>
+  <div class="codebox"><div class="tag" data-en="SECURITY PIN · SAMPLE" data-te="సెక్యూరిటీ PIN · నమూనా">సెక్యూరిటీ PIN · నమూనా</div><div class="code" style="font-size:28px;letter-spacing:8px">4827</div><p class="muted" style="font-size:11px;margin-top:7px" data-en="Preview example only. A real PIN is not generated here." data-te="ఇది ప్రివ్యూ నమూనా మాత్రమే. ఇక్కడ నిజమైన PIN రూపొందించబడదు.">ఇది ప్రివ్యూ నమూనా మాత్రమే. ఇక్కడ నిజమైన PIN రూపొందించబడదు.</p></div>
+  <label for="securityPinEntry" class="sub" data-en="Enter your 4-digit Security PIN" data-te="మీ 4 అంకెల సెక్యూరిటీ PIN నమోదు చేయండి">మీ 4 అంకెల సెక్యూరిటీ PIN నమోదు చేయండి</label>
+  <input id="securityPinEntry" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]{4}" placeholder="••••" style="width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);text-align:center;font-size:22px;letter-spacing:10px;margin:8px 0">
+  <button class="btn" id="unlockPreview" data-en="Unlock Wallet Preview" data-te="వాలెట్ ప్రివ్యూ అన్‌లాక్ చేయండి">వాలెట్ ప్రివ్యూ అన్‌లాక్ చేయండి</button>
+  <p class="status" id="pinEntryStatus" data-en="Enter the sample PIN shown above to continue." data-te="కొనసాగడానికి పైన చూపిన నమూనా PIN నమోదు చేయండి.">కొనసాగడానికి పైన చూపిన నమూనా PIN నమోదు చేయండి.</p>
+ </div></div>
 </section>
 <section class="screen" id="walletHome">
  <button class="back" id="backToLogin" type="button">← <span data-en="Back to Login" data-te="లాగిన్‌కు వెనక్కి">లాగిన్‌కు వెనక్కి</span></button>
@@ -200,7 +213,9 @@ h1{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:0 0 8px}h2{font-
  document.getElementById('pinNext').addEventListener('click',()=>screen('recovery'));
  document.getElementById('finishPreview').addEventListener('click',()=>screen('activated'));
  document.getElementById('toLogin').addEventListener('click',()=>screen('login'));
- document.getElementById('loginPreview').addEventListener('click',()=>screen('walletHome'));
+ document.getElementById('loginPreview').addEventListener('click',()=>screen('securityPin'));
+ document.getElementById('unlockPreview').addEventListener('click',()=>{const field=document.getElementById('securityPinEntry');const status=document.getElementById('pinEntryStatus');if(field.value==='4827'){screen('walletHome');field.value='';}else{status.textContent=lang==='te'?'PIN సరిపోలలేదు. మళ్లీ ప్రయత్నించండి.':'PIN does not match. Please try again.';field.focus();}});
+ document.getElementById('securityPinEntry').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\\D/g,'').slice(0,4)});
  document.getElementById('backToLogin').addEventListener('click',()=>screen('login'));
  document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>screen(b.dataset.back)));
  applyTheme();applyLang();showMessage(0);
