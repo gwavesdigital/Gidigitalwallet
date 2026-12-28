@@ -32,6 +32,13 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .detail-empty strong{display:block;font-size:13px;margin:8px 0 4px}
 .detail-empty p{font-size:11px;color:var(--muted)}
 .detail-note{font-size:11px;color:var(--muted);background:var(--soft);border-radius:12px;padding:12px;margin-top:14px}
+.wallet-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}
+.wallet-section{min-height:76px;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:12px;text-align:left;display:flex;align-items:center;gap:10px;font:inherit;color:var(--text)}
+.wallet-section .section-symbol{width:34px;height:34px;flex:none;border-radius:11px;background:var(--soft);display:grid;place-items:center;color:var(--green);font-size:17px}
+.wallet-section b{font-size:12px;line-height:1.35;font-weight:650}
+.wallet-section:active{transform:scale(.985)}
+@media(max-width:360px){.wallet-sections{grid-template-columns:1fr}}
+
 .quick{margin-top:14px}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quick-item{border:1px solid var(--line);border-radius:13px;padding:12px 10px;background:var(--surface);font-size:12px;font-weight:650}.quick-item span{display:block;font-size:18px;margin-bottom:5px}.bottom{position:relative;z-index:120;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:4px;margin:0 -14px;padding:7px 9px calc(7px + env(safe-area-inset-bottom));min-height:72px;border-top:1px solid var(--line);background:var(--surface);color:var(--muted);box-shadow:0 -5px 18px #00000008}.bottom .nav-item{position:relative;min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 2px;font-size:10.5px;line-height:1.2;font-weight:600;white-space:nowrap}.bottom .nav-item:before{content:"";position:absolute;top:0;width:18px;height:3px;border-radius:0 0 4px 4px;background:transparent}.bottom .nav-item.active{color:var(--text);font-weight:750}.bottom .nav-item.active:before{background:var(--green)}.bottom svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.bottom .nav-item.active svg{stroke:var(--green)}@media(max-width:350px){.bottom .nav-item{font-size:9.5px}.bottom svg{width:19px;height:19px}}
 @media(min-width:560px){.wallet-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.wallet{min-height:78px;padding:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -329,16 +336,20 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
   <div class="welcome-bottom"><span class="secure">✓ <span data-en="Protection status" data-te="భద్రత స్థితి">భద్రత స్థితి</span></span><div class="date-time"><strong id="clock">--:--</strong><span id="today">Loading date…</span></div></div>
  </div>
 </section>
-<div class="section-head"><h2 data-en="My Wallets" data-te="నా వాలెట్లు">నా వాలెట్లు</h2><span data-en="8 categories" data-te="8 విభాగాలు">8 విభాగాలు</span></div>
-<section class="wallet-grid" aria-label="Wallet categories">
+<div class="section-head"><h2 data-en="My Wallets" data-te="నా వాలెట్లు">నా వాలెట్లు</h2><span data-en="12 separate wallets" data-te="12 ప్రత్యేక వాలెట్లు">12 ప్రత్యేక వాలెట్లు</span></div>
+<section class="wallet-grid" aria-label="12 separate wallet categories">
  <article class="wallet"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg><b>Doc Wallet</b></article>
  <article class="wallet"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="9" r="3"/><path d="M8 17q4-5 8 0"/></svg><b>ID Wallet</b></article>
- <article class="wallet"><svg class="green" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><b>Accounts &amp; Security</b></article>
+ <article class="wallet"><svg class="green" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><b>Security Wallet</b></article>
+ <article class="wallet"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8 2 2-2 2 2 2-3 3-2-2-2 2"/></svg><b>Password Wallet</b></article>
+ <article class="wallet"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12a4 4 0 1 0 4-4M12 8V4M12 8h4"/></svg><b>Social Wallet</b></article>
  <article class="wallet"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><b>Card Wallet</b></article>
  <article class="wallet"><svg class="red" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M20.8 8.7c0 5.5-8.8 11-8.8 11s-8.8-5.5-8.8-11A4.7 4.7 0 0 1 12 6a4.7 4.7 0 0 1 8.8 2.7Z"/></svg><b>Health Wallet</b></article>
  <article class="wallet"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/></svg><b>Notes Wallet</b></article>
- <article class="wallet"><svg class="green" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><b>Money &amp; Payments</b></article>
- <article class="wallet"><svg class="orange" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M8 13h3M8 17h7"/></svg><b>Planner Wallet</b></article>
+ <article class="wallet"><svg class="green" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><b>Money Wallet</b></article>
+ <article class="wallet"><svg class="orange" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M8 13h3M8 17h7"/></svg><b>Bill Wallet</b></article>
+ <article class="wallet"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 5h16v14H4zM8 3v4M16 3v4M4 9h16M8 13h8M8 16h5"/></svg><b>Subscription Wallet</b></article>
+ <article class="wallet"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 4h18v17H3zM16 2v4M8 2v4M3 9h18M8 13h3M8 17h7"/></svg><b>Planner Wallet</b></article>
 </section>
 
 
@@ -346,7 +357,8 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
  <button class="detail-back" id="detailBack" type="button"><span class="back-glyph" aria-hidden="true">‹</span><span data-en="Back to Home" data-te="హోమ్‌కు వెనక్కి">హోమ్‌కు వెనక్కి</span></button>
  <div class="detail-top"><div class="detail-symbol" id="detailSymbol">▤</div><div><h2 id="detailTitle">Doc Wallet</h2><p id="detailSubtitle"></p></div></div>
  <div class="section-head"><h2 data-en="Your Items" data-te="మీ వివరాలు">మీ వివరాలు</h2><span id="detailCount" data-en="No items" data-te="ఇంకా వివరాలు లేవు">ఇంకా వివరాలు లేవు</span></div>
- <div class="detail-empty"><div style="font-size:27px">＋</div><strong data-en="Nothing added yet" data-te="ఇంకా ఏమీ జోడించలేదు">ఇంకా ఏమీ జోడించలేదు</strong><p data-en="This category is ready for its next development step." data-te="ఈ విభాగంలో తదుపరి అభివృద్ధి దశలో వివరాలు జోడించవచ్చు.">ఈ విభాగంలో తదుపరి అభివృద్ధి దశలో వివరాలు జోడించవచ్చు.</p></div>
+ <div class="wallet-sections" id="walletSections" aria-label="Wallet sections"></div>
+ <div class="detail-empty" id="walletSectionEmpty"><div style="font-size:27px">＋</div><strong data-en="Choose a section" data-te="ఒక విభాగాన్ని ఎంచుకోండి">ఒక విభాగాన్ని ఎంచుకోండి</strong><p data-en="Choose a section to continue. Record creation and secure storage will be enabled in a later development step." data-te="కొనసాగడానికి ఒక విభాగాన్ని ఎంచుకోండి. వివరాలు జోడించడం, సురక్షిత నిల్వ తదుపరి అభివృద్ధి దశలో అందుబాటులోకి వస్తాయి.">కొనసాగడానికి ఒక విభాగాన్ని ఎంచుకోండి. వివరాలు జోడించడం, సురక్షిత నిల్వ తదుపరి అభివృద్ధి దశలో అందుబాటులోకి వస్తాయి.</p></div>
  <div class="detail-note" id="detailNote"></div>
 </section>
 
@@ -443,28 +455,48 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
  const root=document.documentElement;
 
  const walletData=[
-  ["Doc Wallet","డాక్ వాలెట్","▤","Keep important documents organised.","ముఖ్యమైన డాక్యుమెంట్లను క్రమంగా ఉంచండి.","Document details will be stored only after secure storage is implemented.","సురక్షిత నిల్వ అమలైన తర్వాతే డాక్యుమెంట్ వివరాలు భద్రపరచబడతాయి."],
-  ["ID Wallet","ఐడీ వాలెట్","▣","Organise identity document references such as Aadhaar and PAN.","ఆధార్, పాన్ వంటి గుర్తింపు పత్రాల వివరాలను క్రమబద్ధీకరించండి.","Avoid adding real identity numbers in this preview.","ఈ ప్రివ్యూలో నిజమైన గుర్తింపు నంబర్లను జోడించవద్దు."],
-  ["Accounts & Security","అకౌంట్స్ & సెక్యూరిటీ","⬡","Manage password references, account recovery details, security records and social account references in separate sections.","పాస్‌వర్డ్ వివరాలు, ఖాతా రికవరీ సమాచారం, భద్రతా వివరాలు, సోషల్ ఖాతాల వివరాలను వేర్వేరు విభాగాల్లో నిర్వహించండి.","Password saving and account connections are not enabled. Never enter real passwords or recovery codes here.","పాస్‌వర్డ్ నిల్వ, ఖాతాల అనుసంధానాలు ఇంకా ప్రారంభం కాలేదు. ఇక్కడ నిజమైన పాస్‌వర్డ్‌లు లేదా రికవరీ కోడ్‌లు నమోదు చేయవద్దు."],
-  ["Card Wallet","కార్డ్ వాలెట్","▭","Organise bank, membership and loyalty card references in one place.","బ్యాంక్, మెంబర్‌షిప్, లాయల్టీ కార్డ్ వివరాలను ఒకే చోట క్రమబద్ధీకరించండి.","Do not enter full card numbers or security codes in this preview.","ఈ ప్రివ్యూలో పూర్తి కార్డ్ నంబర్లు లేదా సెక్యూరిటీ కోడ్‌లు నమోదు చేయవద్దు."],
-  ["Health Wallet","హెల్త్ వాలెట్","♡","Keep health-related information organised.","ఆరోగ్య సంబంధిత సమాచారాన్ని క్రమబద్ధీకరించండి.","Sensitive health data storage is not enabled in this preview.","ఈ ప్రివ్యూలో సున్నితమైన ఆరోగ్య సమాచారం నిల్వ చేయడం ప్రారంభం కాలేదు."],
-  ["Notes Wallet","నోట్స్ వాలెట్","▤","A simple space for personal notes and ideas.","వ్యక్తిగత నోట్స్, ఆలోచనల కోసం సరళమైన విభాగం.","Notes will become editable after local storage is implemented.","స్థానిక నిల్వ అమలైన తర్వాత నోట్స్ సవరించవచ్చు."],
-  ["Money & Payments","మనీ & పేమెంట్స్","₹","Organise money records, bills, due dates and subscription information in separate sections.","డబ్బు వివరాలు, బిల్లులు, చెల్లింపు తేదీలు, సబ్‌స్క్రిప్షన్ సమాచారాన్ని వేర్వేరు విభాగాల్లో క్రమబద్ధీకరించండి.","This is not a bank account or payment service. No payments or automatic renewals are connected.","ఇది బ్యాంక్ ఖాతా లేదా చెల్లింపు సేవ కాదు. చెల్లింపులు లేదా ఆటోమేటిక్ రెన్యూవల్స్ అనుసంధానం కాలేదు."],
-  ["Planner Wallet","ప్లానర్ వాలెట్","▦","Organise plans, tasks, reminders and important dates.","ప్రణాళికలు, పనులు, రిమైండర్లు, ముఖ్యమైన తేదీలను క్రమబద్ధీకరించండి.","Calendar sync and reminders are not enabled yet.","క్యాలెండర్ సింక్, రిమైండర్లు ఇంకా ప్రారంభం కాలేదు."]
+  ["Doc Wallet","డాక్ వాలెట్","▤","Organise important documents in folders.","ముఖ్యమైన డాక్యుమెంట్లను ఫోల్డర్లలో క్రమబద్ధీకరించండి.","Document storage is a preview; files are not yet saved permanently.","డాక్యుమెంట్ నిల్వ ప్రివ్యూ మాత్రమే; ఫైల్స్ శాశ్వతంగా ఇంకా సేవ్ కావు.",["Education Documents|విద్యా పత్రాలు","Personal Documents|వ్యక్తిగత పత్రాలు","Work Documents|పని పత్రాలు","Other Documents|ఇతర పత్రాలు"]],
+  ["ID Wallet","ఐడీ వాలెట్","▣","Organise identity document references.","గుర్తింపు పత్రాల వివరాలను క్రమబద్ధీకరించండి.","Do not enter real identity numbers in this preview.","ఈ ప్రివ్యూలో నిజమైన గుర్తింపు నంబర్లు నమోదు చేయవద్దు.",["Identity Documents|గుర్తింపు పత్రాలు","Address Proofs|చిరునామా ధృవీకరణలు","Travel & Driving IDs|ప్రయాణ, డ్రైవింగ్ ఐడీలు","Other IDs|ఇతర ఐడీలు"]],
+  ["Security Wallet","సెక్యూరిటీ వాలెట్","⬡","Keep bank and financial account login references organised.","బ్యాంక్, ఆర్థిక ఖాతాల లాగిన్ వివరాల సూచనలను క్రమబద్ధీకరించండి.","Never store real bank passwords, PINs, OTPs or recovery codes in this preview.","ఈ ప్రివ్యూలో నిజమైన బ్యాంక్ పాస్‌వర్డ్‌లు, PINలు, OTPలు లేదా రికవరీ కోడ్‌లు నిల్వ చేయవద్దు.",["Bank Accounts|బ్యాంక్ ఖాతాలు","Net Banking|నెట్ బ్యాంకింగ్","Financial Login References|ఆర్థిక లాగిన్ వివరాలు","Security & Recovery Notes|భద్రత, రికవరీ నోట్స్"]],
+  ["Password Wallet","పాస్‌వర్డ్ వాలెట్","⚿","Organise login records for apps, websites, email and other services.","యాప్‌లు, వెబ్‌సైట్లు, ఇమెయిల్ తదితర సేవల లాగిన్ వివరాలను క్రమబద్ధీకరించండి.","Secure password storage is not implemented. Do not enter real passwords yet.","సురక్షిత పాస్‌వర్డ్ నిల్వ ఇంకా అమలు కాలేదు. నిజమైన పాస్‌వర్డ్‌లు నమోదు చేయవద్దు.",["Apps & Software|యాప్‌లు, సాఫ్ట్‌వేర్","Websites|వెబ్‌సైట్లు","Email Accounts|ఇమెయిల్ ఖాతాలు","Other Logins|ఇతర లాగిన్‌లు"]],
+  ["Social Wallet","సోషల్ వాలెట్","◎","Organise your social platform profiles and account references.","సోషల్ ప్లాట్‌ఫారమ్ ప్రొఫైల్స్, ఖాతా వివరాలను క్రమబద్ధీకరించండి.","Social account connections are not enabled in this preview.","ఈ ప్రివ్యూలో సోషల్ ఖాతాల అనుసంధానం ప్రారంభం కాలేదు.",["Social Platforms|సోషల్ ప్లాట్‌ఫారమ్‌లు","Profile Links|ప్రొఫైల్ లింకులు","Usernames|యూజర్ పేర్లు","Connected Accounts|అనుసంధాన ఖాతాలు"]],
+  ["Card Wallet","కార్డ్ వాలెట్","▭","Organise bank, membership and loyalty card references.","బ్యాంక్, మెంబర్‌షిప్, లాయల్టీ కార్డ్ వివరాలను క్రమబద్ధీకరించండి.","Do not enter full card numbers, CVVs or PINs in this preview.","ఈ ప్రివ్యూలో పూర్తి కార్డ్ నంబర్లు, CVVలు లేదా PINలు నమోదు చేయవద్దు.",["Bank Cards|బ్యాంక్ కార్డులు","Membership Cards|మెంబర్‌షిప్ కార్డులు","Loyalty & Reward Cards|లాయల్టీ, రివార్డ్ కార్డులు","Other Cards|ఇతర కార్డులు"]],
+  ["Health Wallet","హెల్త్ వాలెట్","♡","Organise health records and appointment references.","ఆరోగ్య రికార్డులు, అపాయింట్‌మెంట్ వివరాలను క్రమబద్ధీకరించండి.","Sensitive health data storage is not enabled in this preview.","ఈ ప్రివ్యూలో సున్నితమైన ఆరోగ్య సమాచారం నిల్వ చేయడం ప్రారంభం కాలేదు.",["Health Records|ఆరోగ్య రికార్డులు","Medical Reports|వైద్య నివేదికలు","Prescriptions|ప్రిస్క్రిప్షన్లు","Appointments|అపాయింట్‌మెంట్లు"]],
+  ["Notes Wallet","నోట్స్ వాలెట్","▤","Keep personal notes, ideas and saved information organised.","వ్యక్తిగత నోట్స్, ఆలోచనలు, సేవ్ చేసిన సమాచారాన్ని క్రమబద్ధీకరించండి.","Persistent note editing is not enabled yet.","నోట్స్ శాశ్వతంగా సేవ్ చేసి సవరించే సదుపాయం ఇంకా లేదు.",["Personal Notes|వ్యక్తిగత నోట్స్","Ideas|ఆలోచనలు","Important Information|ముఖ్యమైన సమాచారం","Saved References|సేవ్ చేసిన సూచనలు"]],
+  ["Money Wallet","మనీ వాలెట్","₹","Track income, expenses, budgets and spending summaries.","ఆదాయం, ఖర్చులు, బడ్జెట్లు, ఖర్చుల సంగ్రహాన్ని నిర్వహించండి.","This is a planning tool, not a bank account or payment service.","ఇది ప్రణాళిక సాధనం మాత్రమే; బ్యాంక్ ఖాతా లేదా చెల్లింపు సేవ కాదు.",["Income Management|ఆదాయ నిర్వహణ","Expense Tracking|ఖర్చుల నమోదు","Monthly Budget|నెలవారీ బడ్జెట్","Spending Reports|ఖర్చుల నివేదికలు"]],
+  ["Bill Wallet","బిల్ వాలెట్","▤","Track bills, due dates and payment reminders; payment integration may be added in future.","బిల్లులు, గడువు తేదీలు, చెల్లింపు రిమైండర్లను నిర్వహించండి; భవిష్యత్తులో చెల్లింపు అనుసంధానం జోడించవచ్చు.","Bill payment is not available in this preview.","ఈ ప్రివ్యూలో బిల్లు చెల్లింపు సదుపాయం లేదు.",["Electricity Bills|విద్యుత్ బిల్లులు","Mobile & Internet Bills|మొబైల్, ఇంటర్నెట్ బిల్లులు","Water & Utilities|నీరు, ఇతర యుటిలిటీలు","Due Dates & Reminders|గడువు తేదీలు, రిమైండర్లు"]],
+  ["Subscription Wallet","సబ్‌స్క్రిప్షన్ వాలెట్","↻","Track subscriptions, plans, validity and renewal dates.","సబ్‌స్క్రిప్షన్లు, ప్లాన్లు, వ్యాలిడిటీ, రెన్యూవల్ తేదీలను నిర్వహించండి.","No subscription is purchased or renewed automatically here.","ఇక్కడ ఎలాంటి సబ్‌స్క్రిప్షన్ కొనుగోలు లేదా ఆటోమేటిక్ రెన్యూవల్ జరగదు.",["Active Subscriptions|యాక్టివ్ సబ్‌స్క్రిప్షన్లు","Plans & Pricing|ప్లాన్లు, ధరలు","Validity & Expiry|వ్యాలిడిటీ, గడువు","Renewals & Reminders|రెన్యూవల్స్, రిమైండర్లు"]],
+  ["Planner Wallet","ప్లానర్ వాలెట్","▦","Organise tasks, plans, events and important dates.","పనులు, ప్రణాళికలు, ఈవెంట్లు, ముఖ్యమైన తేదీలను క్రమబద్ధీకరించండి.","Calendar sync and scheduled notifications are not enabled yet.","క్యాలెండర్ సింక్, షెడ్యూల్ నోటిఫికేషన్లు ఇంకా ప్రారంభం కాలేదు.",["Daily Planner|రోజువారీ ప్లానర్","Tasks|పనులు","Events|ఈవెంట్లు","Important Dates|ముఖ్యమైన తేదీలు"]]
  ];;
  const homeSections=[document.querySelector('.welcome'),document.querySelector('.section-head'),document.querySelector('.wallet-grid')];
  const detail=document.getElementById('walletDetail');
+ function renderWalletSections(index){
+  const item=walletData[index],container=document.getElementById('walletSections');
+  if(!item||!container)return;
+  container.innerHTML=(item[7]||[]).map((entry,i)=>{const parts=entry.split('|');return '<button type="button" class="wallet-section" data-section-index="'+i+'"><span class="section-symbol">'+(i+1)+'</span><b>'+escapeWalletText(parts[lang==='te'?1:0]||parts[0])+'</b></button>';}).join('');
+  document.getElementById('walletSectionEmpty').hidden=false;
+ }
+ function escapeWalletText(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
  function openWallet(index){
   const item=walletData[index];if(!item)return;
   homeSections.forEach(el=>el.hidden=true);
   detail.classList.add('active');
   document.getElementById('detailTitle').textContent=lang==='te'?item[1]:item[0];
   document.getElementById('detailSymbol').textContent=item[2];
-  document.getElementById('detailSubtitle').textContent=lang==='te'?'వాలెట్ విభాగం':'Wallet category';
+  document.getElementById('detailSubtitle').textContent=lang==='te'?'వాలెట్ విభాగాలు':'Wallet sections';
   document.getElementById('detailNote').textContent=lang==='te'?item[6]:item[5];
-  document.getElementById('detailCount').textContent=lang==='te'?'ఇంకా వివరాలు లేవు':'No items';
+  document.getElementById('detailCount').textContent=(item[7]||[]).length+(lang==='te'?' విభాగాలు':' sections');
+  renderWalletSections(index);
   window.scrollTo({top:0,behavior:'smooth'});
  }
+ document.getElementById('walletSections').addEventListener('click',event=>{
+  const button=event.target.closest('[data-section-index]');if(!button)return;
+  const walletIndex=walletData.findIndex(item=>(lang==='te'?item[1]:item[0])===document.getElementById('detailTitle').textContent);
+  const section=walletData[walletIndex]?.[7]?.[Number(button.dataset.sectionIndex)];
+  if(!section)return;
+  const title=section.split('|')[lang==='te'?1:0]||section.split('|')[0];
+  document.getElementById('walletSectionEmpty').innerHTML='<div style="font-size:27px">＋</div><strong>'+escapeWalletText(title)+'</strong><p>'+(lang==='te'?'ఈ విభాగానికి వివరాలు జోడించే సదుపాయం తదుపరి దశలో అమలు చేస్తాం.':'Record management for this section will be implemented in the next development step.')+'</p>';
+ });
  function closeWallet(){
   detail.classList.remove('active');homeSections.forEach(el=>el.hidden=false);
   window.scrollTo({top:0,behavior:'smooth'});
@@ -621,7 +653,7 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
  const themeBtn=document.getElementById('themeBtn'),langBtn=document.getElementById('langBtn');
  let theme=localStorage.getItem('gi-theme')||'system',lang=localStorage.getItem('gi-lang')||'te';
  function applyTheme(){const dark=theme==='dark'||(theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);root.dataset.theme=dark?'dark':'light';themeBtn.textContent=dark?'☀':'◐';document.querySelector('meta[name="theme-color"]').content=dark?'#000000':'#ffffff'}
- function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-en][data-te]').forEach(el=>el.textContent=el.dataset[lang==='te'?'te':'en']);langBtn.textContent=lang==='te'?'తెలుగు':'English';if(detail.classList.contains('active')){const i=walletData.findIndex(x=>x[0]===document.getElementById('detailTitle').textContent||x[1]===document.getElementById('detailTitle').textContent);if(i>=0){document.getElementById('detailTitle').textContent=lang==='te'?walletData[i][1]:walletData[i][0];document.getElementById('detailNote').textContent=lang==='te'?walletData[i][6]:walletData[i][5];document.getElementById('detailCount').textContent=lang==='te'?'ఇంకా వివరాలు లేవు':'No items';}}}
+ function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-en][data-te]').forEach(el=>el.textContent=el.dataset[lang==='te'?'te':'en']);langBtn.textContent=lang==='te'?'తెలుగు':'English';if(detail.classList.contains('active')){const i=walletData.findIndex(x=>x[0]===document.getElementById('detailTitle').textContent||x[1]===document.getElementById('detailTitle').textContent);if(i>=0){document.getElementById('detailTitle').textContent=lang==='te'?walletData[i][1]:walletData[i][0];document.getElementById('detailNote').textContent=lang==='te'?walletData[i][6]:walletData[i][5];document.getElementById('detailCount').textContent=(walletData[i][7]||[]).length+(lang==='te'?' విభాగాలు':' sections');renderWalletSections(i);}}}
  themeBtn.addEventListener('click',()=>{theme=theme==='system'?'light':theme==='light'?'dark':'system';localStorage.setItem('gi-theme',theme);applyTheme()});
  // Keep the embedded Home Preview in sync when the integrated shell changes theme.
  window.addEventListener('storage',event=>{if(event.key==='gi-theme'){theme=event.newValue||'system';applyTheme();}if(event.key==='gi-lang'){lang=event.newValue||'te';applyLang();}});
