@@ -496,14 +496,20 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
     : '<div class="footer-panel-head"><span class="panel-icon">⌁</span><div><h2>Activity</h2><p>Your wallet activity will appear here.</p></div></div><div class="footer-empty"><span>◷</span><strong>No activity yet</strong><p>Actions you take in your wallet will be listed here.</p></div>';
   }else{
    footerPanel.innerHTML=lang==='te'
-    ? '<div class="footer-panel-head"><span class="panel-icon">◉</span><div><h2>ప్రొఫైల్</h2><p>మీ వ్యక్తిగత సెట్టింగ్‌లు.</p></div></div><div class="profile-preview-row"><span>◉</span><div><strong>ప్రొఫైల్ వివరాలు</strong><small>ప్రొఫైల్ సెటప్ ఇంకా అందుబాటులో లేదు.</small></div></div><div class="profile-preview-row"><span>⌑</span><div><strong>భద్రత సెటప్</strong><small>పరికర ధృవీకరణను నిర్వహించండి.</small></div></div>'
-    : '<div class="footer-panel-head"><span class="panel-icon">◉</span><div><h2>Profile</h2><p>Your personal preferences and settings.</p></div></div><div class="profile-preview-row"><span>◉</span><div><strong>Profile details</strong><small>Profile setup is not available in this preview yet.</small></div></div><div class="profile-preview-row"><span>⌑</span><div><strong>Security Setup</strong><small>Manage your device authentication.</small></div></div>';
+    ? '<div class="footer-panel-head"><span class="panel-icon">◉</span><div><h2>ప్రొఫైల్</h2><p>మీ వ్యక్తిగత సెట్టింగ్‌లు.</p></div></div><div class="profile-preview-row"><span>◉</span><div><strong>ప్రొఫైల్ వివరాలు</strong><small>ప్రొఫైల్ సెటప్ ఇంకా అందుబాటులో లేదు.</small></div></div><div class="profile-preview-row"><span>⌑</span><div><strong>భద్రత సెటప్</strong><small>పరికర ధృవీకరణను నిర్వహించండి.</small></div></div><button type="button" data-action="logout" class="doc-secondary" style="width:100%;margin-top:16px">లాగ్ అవుట్</button>'
+    : '<div class="footer-panel-head"><span class="panel-icon">◉</span><div><h2>Profile</h2><p>Your personal preferences and settings.</p></div></div><div class="profile-preview-row"><span>◉</span><div><strong>Profile details</strong><small>Profile setup is not available in this preview yet.</small></div></div><div class="profile-preview-row"><span>⌑</span><div><strong>Security Setup</strong><small>Manage your device authentication.</small></div></div><button type="button" data-action="logout" class="doc-secondary" style="width:100%;margin-top:16px">Log out</button>';
   }
   window.scrollTo({top:0,behavior:'smooth'});
  }
  footerNav.addEventListener('click',event=>{
   const button=event.target.closest('[data-tab]');
   if(button)setFooterTab(button.dataset.tab);
+ });
+ footerPanel.addEventListener('click',event=>{
+  const button=event.target.closest('[data-action="logout"]');
+  if(!button)return;
+  if(window.parent&&window.parent!==window)window.parent.postMessage({type:'GI_WALLET_LOGOUT'},location.origin);
+  else{window.scrollTo({top:0,behavior:'smooth'});alert(lang==='te'?'లాగ్ అవుట్ చేయడానికి ప్రధాన యాప్‌లోకి తిరిగి వెళ్లండి.':'Return to the main app to complete logout.');}
  });
 
  // Each wallet requires a fresh platform-authenticator assertion.
