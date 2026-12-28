@@ -256,7 +256,6 @@ h1{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:0 0 8px}h2{font-
   do{crypto.getRandomValues(value);}while(value[0]>=limit);
   return String(value[0]%10000).padStart(4,'0');
  }
- function bytesToBase64url(bytes){let binary='';for(const b of new Uint8Array(bytes))binary+=String.fromCharCode(b);return btoa(binary).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');}
  function b64urlToBytes(value){const base=value.replace(/-/g,'+').replace(/_/g,'/');const binary=atob(base+'='.repeat((4-base.length%4)%4));return Uint8Array.from(binary,ch=>ch.charCodeAt(0));}
  function hideGeneratedPin(){
   if(pinVisibilityTimer){clearInterval(pinVisibilityTimer);pinVisibilityTimer=null;}
@@ -343,7 +342,7 @@ h1{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:0 0 8px}h2{font-
   field.value='';field.focus();
   if(loginAttempts>=5){loginAttempts=0;hideGeneratedPin();status.textContent=lang==='te'?'ఐదు తప్పు ప్రయత్నాలు. మళ్లీ Face / Fingerprint ధృవీకరించండి.':'Too many attempts. Verify with face / fingerprint again.';}
  });
- document.getElementById('securityPinEntry').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\\D/g,'').slice(0,4)});
+ document.getElementById('securityPinEntry').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4)});
  window.addEventListener('message',event=>{
   if(event.origin!==location.origin||!event.data||event.data.type!=='GI_WALLET_LOGOUT')return;
   startFreshSession();
