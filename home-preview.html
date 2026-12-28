@@ -166,6 +166,59 @@ header{flex-wrap:wrap;row-gap:8px}
  .bottom svg{width:20px;height:20px}
 }
 
+/* Premium, centered footer navigation and tab panels */
+.bottom{
+ margin:0 -14px;
+ padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+ min-height:76px;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ align-items:center;
+ gap:5px;
+ border-top:1px solid var(--line);
+ background:var(--surface);
+ box-shadow:0 -8px 24px #0000000a;
+}
+.bottom .nav-item{
+ appearance:none;
+ border:0;
+ border-radius:15px;
+ background:transparent;
+ color:var(--muted);
+ width:100%;
+ min-width:0;
+ min-height:58px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ padding:6px 2px;
+ font:600 10.5px/1.15 system-ui,-apple-system,"Noto Sans Telugu",sans-serif;
+ text-align:center;
+ white-space:nowrap;
+ cursor:pointer;
+ transition:background .18s,color .18s,transform .18s;
+}
+.bottom .nav-item svg{width:22px;height:22px;display:block;flex:none;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bottom .nav-item.active{color:var(--green);background:color-mix(in srgb,var(--green) 9%,var(--surface));font-weight:750}
+.bottom .nav-item.active svg{stroke:var(--green)}
+.bottom .nav-item:active{transform:scale(.96)}
+.footer-panel{min-height:220px;padding:8px 2px 22px}
+.footer-panel-head{display:flex;align-items:center;gap:13px;padding:16px 14px;border:1px solid var(--line);border-radius:17px;background:var(--surface)}
+.footer-panel-head h2{font-size:19px;margin:0 0 3px}
+.footer-panel-head p{font-size:12px;color:var(--muted);margin:0}
+.panel-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--soft);color:var(--green);font-size:24px;flex:none}
+.footer-empty{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px 15px;color:var(--muted)}
+.footer-empty>span{width:54px;height:54px;display:grid;place-items:center;border-radius:17px;background:var(--soft);color:var(--green);font-size:27px;margin-bottom:12px}
+.footer-empty strong{font-size:14px;color:var(--text)}
+.footer-empty p{font-size:12px;max-width:250px;margin:5px 0 0}
+.profile-preview-row{display:flex;align-items:center;gap:13px;margin-top:11px;padding:15px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
+.profile-preview-row>span{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--green);font-size:19px}
+.profile-preview-row strong,.profile-preview-row small{display:block}
+.profile-preview-row strong{font-size:13px}
+.profile-preview-row small{font-size:11px;color:var(--muted);margin-top:3px}
+@media(max-width:350px){.bottom{padding-left:8px;padding-right:8px;gap:3px}.bottom .nav-item{font-size:9.5px}.bottom .nav-item svg{width:20px;height:20px}}
+
 </style>
 </head>
 <body>
@@ -305,11 +358,12 @@ header{flex-wrap:wrap;row-gap:8px}
  <div id="docNotice" class="doc-status" hidden></div>
  </div>
 </section>
-<nav class="bottom" aria-label="Main navigation">
- <span class="nav-item active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span data-en="Home" data-te="హోమ్">హోమ్</span></span>
- <span class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 5 5h14l2 2.5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 9h18M16 14h5"/></svg><span data-en="Wallets" data-te="వాలెట్లు">వాలెట్లు</span></span>
- <span class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span data-en="Activity" data-te="కార్యకలాపాలు">కార్యకలాపాలు</span></span>
- <span class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-en="Profile" data-te="ప్రొఫైల్">ప్రొఫైల్</span></span>
+<section class="footer-panel" id="footerPanel" hidden aria-live="polite"></section>
+<nav class="bottom" id="mainNavigation" aria-label="Main navigation">
+ <button class="nav-item active" type="button" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span data-en="Home" data-te="హోమ్">హోమ్</span></button>
+ <button class="nav-item" type="button" data-tab="wallets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 5 5h14l2 2.5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 9h18M16 14h5"/></svg><span data-en="Wallets" data-te="వాలెట్లు">వాలెట్లు</span></button>
+ <button class="nav-item" type="button" data-tab="activity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span data-en="Activity" data-te="కార్యకలాపాలు">కార్యకలాపాలు</span></button>
+ <button class="nav-item" type="button" data-tab="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-en="Profile" data-te="ప్రొఫైల్">ప్రొఫైల్</span></button>
 </nav>
 </main>
 <div class="logout-dialog" id="logoutDialog" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
@@ -360,6 +414,42 @@ header{flex-wrap:wrap;row-gap:8px}
   card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();showWalletAuth(index)}});
  });
  document.getElementById('detailBack').addEventListener('click',closeWallet);
+
+ // Main footer navigation: each tab opens its own useful view.
+ const footerPanel=document.getElementById('footerPanel');
+ const footerNav=document.getElementById('mainNavigation');
+ const walletGrid=document.querySelector('.wallet-grid');
+ function setFooterTab(tab){
+  footerNav.querySelectorAll('[data-tab]').forEach(btn=>{
+   const active=btn.dataset.tab===tab;
+   btn.classList.toggle('active',active);
+   if(active)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');
+  });
+  detail.classList.remove('active');
+  if(tab==='home'||tab==='wallets'){
+   footerPanel.hidden=true;
+   homeSections.forEach(el=>el.hidden=false);
+   if(tab==='home')window.scrollTo({top:0,behavior:'smooth'});
+   else walletGrid.scrollIntoView({behavior:'smooth',block:'start'});
+   return;
+  }
+  homeSections.forEach(el=>el.hidden=true);
+  footerPanel.hidden=false;
+  if(tab==='activity'){
+   footerPanel.innerHTML=lang==='te'
+    ? '<div class="footer-panel-head"><span class="panel-icon">⌁</span><div><h2>కార్యకలాపాలు</h2><p>మీ వాలెట్ కార్యకలాపాలు ఇక్కడ కనిపిస్తాయి.</p></div></div><div class="footer-empty"><span>◷</span><strong>ఇంకా కార్యకలాపాలు లేవు</strong><p>మీరు వాలెట్‌లో చేసే చర్యలు ఇక్కడ చూపబడతాయి.</p></div>'
+    : '<div class="footer-panel-head"><span class="panel-icon">⌁</span><div><h2>Activity</h2><p>Your wallet activity will appear here.</p></div></div><div class="footer-empty"><span>◷</span><strong>No activity yet</strong><p>Actions you take in your wallet will be listed here.</p></div>';
+  }else{
+   footerPanel.innerHTML=lang==='te'
+    ? '<div class="footer-panel-head"><span class="panel-icon">◉</span><div><h2>ప్రొఫైల్</h2><p>మీ వ్యక్తిగత సెట్టింగ్‌లు.</p></div></div><div class="profile-preview-row"><span>◉</span><div><strong>ప్రొఫైల్ వివరాలు</strong><small>ప్రొఫైల్ సెటప్ ఇంకా అందుబాటులో లేదు.</small></div></div><div class="profile-preview-row"><span>⚙</span><div><strong>సెట్టింగ్‌లు</strong><small>థీమ్ మరియు భాష ఎంపికలు పై భాగంలో ఉన్నాయి.</small></div></div>'
+    : '<div class="footer-panel-head"><span class="panel-icon">◉</span><div><h2>Profile</h2><p>Your personal preferences and settings.</p></div></div><div class="profile-preview-row"><span>◉</span><div><strong>Profile details</strong><small>Profile setup is not available in this preview yet.</small></div></div><div class="profile-preview-row"><span>⚙</span><div><strong>Settings</strong><small>Theme and language controls are available at the top.</small></div></div>';
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+ }
+ footerNav.addEventListener('click',event=>{
+  const button=event.target.closest('[data-tab]');
+  if(button)setFooterTab(button.dataset.tab);
+ });
 
  // Device authentication gate is UI-only until real WebAuthn credentials and server challenges are configured.
  let pendingWalletIndex=null;
