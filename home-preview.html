@@ -344,14 +344,15 @@ header{flex-wrap:wrap;row-gap:8px}
 
  document.querySelector('.bottom span').addEventListener('click',closeWallet);
 
- const sessionStartedAt=Date.now();
+ let sessionStartedAt=Date.now();
  const sessionClock=()=>{
   const now=Date.now(),elapsed=Math.max(0,Math.floor((now-sessionStartedAt)/1000));
   const hh=String(Math.floor(elapsed/3600)).padStart(2,'0'),mm=String(Math.floor((elapsed%3600)/60)).padStart(2,'0'),ss=String(elapsed%60).padStart(2,'0');
-  const stamp=new Intl.DateTimeFormat(lang==='te'?'te-IN':'en-IN',{hour:'2-digit',minute:'2-digit'}).format(new Date(sessionStartedAt));
+  const stamp=new Intl.DateTimeFormat(document.documentElement.lang==='te'?'te-IN':'en-IN',{hour:'2-digit',minute:'2-digit'}).format(new Date(sessionStartedAt));
   ['appOpenedAt','docAppOpenedAt'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=stamp;});
   ['sessionElapsed','docSessionElapsed'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=hh+':'+mm+':'+ss;});
  };
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){sessionStartedAt=Date.now();sessionClock();}});
  sessionClock();setInterval(sessionClock,1000);
  const logoutDialog=document.getElementById('logoutDialog');
  document.querySelectorAll('[data-logout]').forEach(btn=>btn.addEventListener('click',()=>logoutDialog.classList.add('active')));
