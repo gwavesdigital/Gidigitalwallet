@@ -67,7 +67,7 @@ h1{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:0 0 8px}h2{font-
 </section>
 
 <section class="screen" id="device">
- <button class="back" data-back="initialize">← <span data-en="Back" data-te="వెనక్కి">వెనక్కి</span></button>
+ 
  <div class="panel center">
   <div class="step-label" data-en="STEP 1 OF 3 · DEVICE AUTHENTICATION" data-te="దశ 1 / 3 · పరికర ధృవీకరణ">దశ 1 / 3 · పరికర ధృవీకరణ</div>
   <div class="hero-icon"><svg viewBox="0 0 64 64"><path d="M32 8c-12 0-21 9-21 21v7M18 39v-9c0-8 6-14 14-14s14 6 14 14v12M25 28a7 7 0 0 1 14 0v17M32 25v21M20 47c2 5 6 8 12 9M44 48c-1 3-3 5-5 7"/></svg></div>
@@ -84,7 +84,7 @@ h1{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:0 0 8px}h2{font-
 </section>
 
 <section class="screen" id="pin">
- <button class="back" data-back="device">← <span data-en="Back" data-te="వెనక్కి">వెనక్కి</span></button>
+ 
  <div class="panel center">
   <div class="step-label" data-en="STEP 2 OF 3 · WALLET PIN" data-te="దశ 2 / 3 · వాలెట్ పిన్">దశ 2 / 3 · వాలెట్ పిన్</div>
   <div class="hero-icon"><svg viewBox="0 0 64 64"><circle cx="23" cy="35" r="13"/><path d="m32 26 22-18M44 16l7 7M38 22l7 7M23 35h.1"/></svg></div>
@@ -97,7 +97,7 @@ h1{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:0 0 8px}h2{font-
 </section>
 
 <section class="screen" id="recovery">
- <button class="back" data-back="pin">← <span data-en="Back" data-te="వెనక్కి">వెనక్కి</span></button>
+ 
  <div class="panel center">
   <div class="step-label" data-en="STEP 3 OF 3 · RECOVERY" data-te="దశ 3 / 3 · రికవరీ">దశ 3 / 3 · రికవరీ</div>
   <div class="hero-icon"><svg viewBox="0 0 64 64"><path d="M32 7 51 15v14c0 13-8 22-19 28C21 51 13 42 13 29V15z"/><path d="m23 32 6 6 13-14"/></svg></div>
@@ -217,7 +217,6 @@ h1{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:0 0 8px}h2{font-
  document.getElementById('unlockPreview').addEventListener('click',()=>{const field=document.getElementById('securityPinEntry');const status=document.getElementById('pinEntryStatus');if(field.value==='4827'){screen('walletHome');field.value='';}else{status.textContent=lang==='te'?'PIN సరిపోలలేదు. మళ్లీ ప్రయత్నించండి.':'PIN does not match. Please try again.';field.focus();}});
  document.getElementById('securityPinEntry').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\\D/g,'').slice(0,4)});
  document.getElementById('backToLogin').addEventListener('click',()=>screen('login'));
- document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>screen(b.dataset.back)));
  applyTheme();applyLang();showMessage(0);
 })();
 </script>
