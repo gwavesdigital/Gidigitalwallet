@@ -119,6 +119,53 @@ header{flex-wrap:wrap;row-gap:8px}
 .logout-actions .confirm-logout{background:var(--red);border-color:var(--red);color:white}
 @media(max-width:380px){.session-bar{grid-template-columns:1fr auto;row-gap:7px}.session-state{grid-column:1}.session-times{grid-column:1;grid-row:2;justify-content:flex-start}.logout-trigger{grid-column:2;grid-row:1/3}.doc-session-row .session-times{gap:8px}}
 
+
+/* Premium navigation and back controls refresh */
+.app{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.bottom{
+ position:relative;z-index:120;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ align-items:stretch;gap:5px;margin:0 0 calc(8px + env(safe-area-inset-bottom));
+ padding:7px;border:1px solid var(--line);border-radius:22px;min-height:76px;
+ background:var(--surface);color:var(--muted);
+ box-shadow:0 8px 28px #00000010,0 1px 3px #00000008;
+}
+.bottom .nav-item{
+ min-width:0;min-height:60px;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;gap:5px;padding:5px 2px;border-radius:16px;
+ font-size:10.5px;line-height:1.15;font-weight:600;white-space:nowrap;
+ transition:background .18s,color .18s,transform .18s;
+}
+.bottom .nav-item:before{display:none}
+.bottom .nav-item.active{color:var(--green);background:color-mix(in srgb,var(--green) 8%,var(--surface));font-weight:750}
+.bottom svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.9}
+.bottom .nav-item.active svg{stroke:var(--green);transform:translateY(-1px)}
+.detail-back{
+ display:inline-flex;align-items:center;justify-content:flex-start;gap:8px;
+ min-height:42px;padding:5px 14px 5px 7px;margin:0 0 16px;
+ border:1px solid var(--line);border-radius:14px;background:var(--surface);
+ color:var(--text);font-size:12px;font-weight:700;
+ box-shadow:0 2px 8px #00000006;
+}
+.back-glyph{
+ width:29px;height:29px;display:grid;place-items:center;border-radius:10px;
+ background:var(--soft);font-size:25px;line-height:1;color:var(--green);
+}
+.detail-back:active,.doc-back-icon:active{transform:scale(.97)}
+.doc-topbar{grid-template-columns:46px minmax(0,1fr) 38px;gap:12px;padding-left:18px;padding-right:18px}
+.doc-back-icon{
+ width:44px;height:44px;border:1px solid var(--line);border-radius:15px;
+ background:var(--surface);display:grid;place-items:center;color:var(--text);
+ box-shadow:0 3px 10px #00000008;transition:transform .15s,background .15s;
+}
+.doc-back-icon span{font-size:29px;line-height:1;margin-top:-3px;color:var(--green)}
+.doc-top-title b{font-size:16px;letter-spacing:-.02em}
+.doc-top-title small{font-size:10.5px}
+@media(max-width:380px){
+ .bottom{min-height:72px;padding:6px;gap:3px;border-radius:19px}
+ .bottom .nav-item{min-height:58px;font-size:9.5px}
+ .bottom svg{width:20px;height:20px}
+}
+
 </style>
 </head>
 <body>
@@ -178,7 +225,7 @@ header{flex-wrap:wrap;row-gap:8px}
 
 
 <section class="wallet-detail" id="walletDetail" aria-live="polite">
- <button class="detail-back" id="detailBack" type="button">← <span data-en="Back to Home" data-te="హోమ్‌కు వెనక్కి">హోమ్‌కు వెనక్కి</span></button>
+ <button class="detail-back" id="detailBack" type="button"><span class="back-glyph" aria-hidden="true">‹</span><span data-en="Back to Home" data-te="హోమ్‌కు వెనక్కి">హోమ్‌కు వెనక్కి</span></button>
  <div class="detail-top"><div class="detail-symbol" id="detailSymbol">▤</div><div><h2 id="detailTitle">Doc Wallet</h2><p id="detailSubtitle"></p></div></div>
  <div class="section-head"><h2 data-en="Your Items" data-te="మీ వివరాలు">మీ వివరాలు</h2><span id="detailCount" data-en="No items" data-te="ఇంకా వివరాలు లేవు">ఇంకా వివరాలు లేవు</span></div>
  <div class="detail-empty"><div style="font-size:27px">＋</div><strong data-en="Nothing added yet" data-te="ఇంకా ఏమీ జోడించలేదు">ఇంకా ఏమీ జోడించలేదు</strong><p data-en="This category is ready for its next development step." data-te="ఈ విభాగంలో తదుపరి అభివృద్ధి దశలో వివరాలు జోడించవచ్చు.">ఈ విభాగంలో తదుపరి అభివృద్ధి దశలో వివరాలు జోడించవచ్చు.</p></div>
@@ -202,7 +249,7 @@ header{flex-wrap:wrap;row-gap:8px}
 </section>
 <section class="doc-screen" id="docScreen" aria-live="polite">
  <div class="doc-topbar">
-  <button class="doc-back-icon" id="docHomeBack" type="button" aria-label="Back to Wallets">←</button>
+  <button class="doc-back-icon" id="docHomeBack" type="button" aria-label="Back to Wallets"><span aria-hidden="true">‹</span></button>
   <div class="doc-top-title"><b data-en="Doc Wallet" data-te="డాక్ వాలెట్">డాక్ వాలెట్</b><small data-en="Your private document space" data-te="మీ వ్యక్తిగత డాక్యుమెంట్ ప్రదేశం">మీ వ్యక్తిగత డాక్యుమెంట్ ప్రదేశం</small></div>
   <div class="doc-shield" aria-label="Security status">♧</div>
  </div>
