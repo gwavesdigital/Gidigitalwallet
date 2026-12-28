@@ -465,8 +465,8 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
  }
  document.querySelectorAll('.wallet').forEach((card,index)=>{
   card.setAttribute('role','button');card.setAttribute('tabindex','0');
-  card.addEventListener('click',()=>showWalletAuth(index));
-  card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();showWalletAuth(index)}});
+  card.addEventListener('click',()=>{showWalletAuth(index);verifyPendingWallet();});
+  card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();showWalletAuth(index);verifyPendingWallet();}});
  });
  document.getElementById('detailBack').addEventListener('click',closeWallet);
 
@@ -496,8 +496,8 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
     : '<div class="footer-panel-head"><span class="panel-icon">⌁</span><div><h2>Activity</h2><p>Your wallet activity will appear here.</p></div></div><div class="footer-empty"><span>◷</span><strong>No activity yet</strong><p>Actions you take in your wallet will be listed here.</p></div>';
   }else{
    footerPanel.innerHTML=lang==='te'
-    ? '<div class="footer-panel-head"><span class="panel-icon">◉</span><div><h2>ప్రొఫైల్</h2><p>మీ వ్యక్తిగత సెట్టింగ్‌లు.</p></div></div><div class="profile-preview-row"><span>◉</span><div><strong>ప్రొఫైల్ వివరాలు</strong><small>ప్రొఫైల్ వివరాలు ఇంకా సెటప్ కాలేదు.</small></div></div><div class="profile-preview-row"><span>⌑</span><div><strong>భద్రత సెటప్</strong><small>పరికర ధృవీకరణను నిర్వహించండి.</small></div></div><button type="button" data-action="logout" class="doc-secondary" style="width:100%;margin-top:16px">లాగ్ అవుట్</button>'
-    : '<div class="footer-panel-head"><span class="panel-icon">◉</span><div><h2>Profile</h2><p>Your personal preferences and settings.</p></div></div><div class="profile-preview-row"><span>◉</span><div><strong>Profile details</strong><small>Profile details are not set up yet.</small></div></div><div class="profile-preview-row"><span>⌑</span><div><strong>Security Setup</strong><small>Manage your device authentication.</small></div></div><button type="button" data-action="logout" class="doc-secondary" style="width:100%;margin-top:16px">Log out</button>';
+    ? '<div class="footer-panel-head"><span class="panel-icon">◉</span><div><h2>ప్రొఫైల్</h2><p>మీ వ్యక్తిగత సెట్టింగ్‌లు.</p></div></div><div class="profile-preview-row"><span>◉</span><div><strong>ప్రొఫైల్ వివరాలు</strong><small>ప్రొఫైల్ వివరాలు ఇంకా సెటప్ కాలేదు.</small></div></div><div class="profile-preview-row"><span>⌑</span><div><strong>భద్రత సెటప్</strong><small>పరికర ధృవీకరణను నిర్వహించండి.</small></div></div><button type="button" data-action="manage-auth" class="doc-secondary" style="width:100%;margin-top:12px">పరికర Authentication జోడించండి / Update చేయండి</button><button type="button" data-action="logout" class="doc-secondary" style="width:100%;margin-top:10px">లాగ్ అవుట్</button>'
+    : '<div class="footer-panel-head"><span class="panel-icon">◉</span><div><h2>Profile</h2><p>Your personal preferences and settings.</p></div></div><div class="profile-preview-row"><span>◉</span><div><strong>Profile details</strong><small>Profile details are not set up yet.</small></div></div><div class="profile-preview-row"><span>⌑</span><div><strong>Security Setup</strong><small>Manage your device authentication.</small></div></div><button type="button" data-action="manage-auth" class="doc-secondary" style="width:100%;margin-top:12px">Add / Update Device Authentication</button><button type="button" data-action="logout" class="doc-secondary" style="width:100%;margin-top:10px">Log out</button>';
   }
   window.scrollTo({top:0,behavior:'smooth'});
  }
@@ -506,10 +506,17 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
   if(button)setFooterTab(button.dataset.tab);
  });
  footerPanel.addEventListener('click',event=>{
-  const button=event.target.closest('[data-action="logout"]');
+  const button=event.target.closest('[data-action]');
   if(!button)return;
-  if(window.parent&&window.parent!==window)window.parent.postMessage({type:'GI_WALLET_LOGOUT'},location.origin);
-  else{window.scrollTo({top:0,behavior:'smooth'});alert(lang==='te'?'లాగ్ అవుట్ చేయడానికి ప్రధాన యాప్‌లోకి తిరిగి వెళ్లండి.':'Return to the main app to complete logout.');}
+  if(button.dataset.action==='manage-auth'){
+   if(window.parent&&window.parent!==window)window.parent.postMessage({type:'GI_WALLET_MANAGE_AUTH'},location.origin);
+   else alert(lang==='te'?'పరికర authentication update చేయడానికి ప్రధాన యాప్‌ను ఉపయోగించండి.':'Open the integrated wallet app to update device authentication.');
+   return;
+  }
+  if(button.dataset.action==='logout'){
+   if(window.parent&&window.parent!==window)window.parent.postMessage({type:'GI_WALLET_LOGOUT'},location.origin);
+   else{window.scrollTo({top:0,behavior:'smooth'});alert(lang==='te'?'లాగ్ అవుట్ చేయడానికి ప్రధాన యాప్‌లోకి తిరిగి వెళ్లండి.':'Return to the main app to complete logout.');}
+  }
  });
 
  // Each wallet requires a fresh platform-authenticator assertion.
