@@ -32,7 +32,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .detail-empty strong{display:block;font-size:13px;margin:8px 0 4px}
 .detail-empty p{font-size:11px;color:var(--muted)}
 .detail-note{font-size:11px;color:var(--muted);background:var(--soft);border-radius:12px;padding:12px;margin-top:14px}
-.quick{margin-top:14px}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quick-item{border:1px solid var(--line);border-radius:13px;padding:12px 10px;background:var(--surface);font-size:12px;font-weight:650}.quick-item span{display:block;font-size:18px;margin-bottom:5px}.bottom{position:relative;z-index:120;display:flex;justify-content:space-around;margin:0 -14px;padding:8px 4px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg);color:var(--muted);font-size:11px;min-height:57px}.bottom .active{color:var(--text);font-weight:750}.bottom span{display:flex;flex-direction:column;align-items:center;gap:4px}.bottom i{font-style:normal;font-size:18px}
+.quick{margin-top:14px}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quick-item{border:1px solid var(--line);border-radius:13px;padding:12px 10px;background:var(--surface);font-size:12px;font-weight:650}.quick-item span{display:block;font-size:18px;margin-bottom:5px}.bottom{position:relative;z-index:120;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:4px;margin:0 -14px;padding:7px 9px calc(7px + env(safe-area-inset-bottom));min-height:72px;border-top:1px solid var(--line);background:var(--surface);color:var(--muted);box-shadow:0 -5px 18px #00000008}.bottom .nav-item{position:relative;min-width:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 2px;font-size:10.5px;line-height:1.2;font-weight:600;white-space:nowrap}.bottom .nav-item:before{content:"";position:absolute;top:0;width:18px;height:3px;border-radius:0 0 4px 4px;background:transparent}.bottom .nav-item.active{color:var(--text);font-weight:750}.bottom .nav-item.active:before{background:var(--green)}.bottom svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.bottom .nav-item.active svg{stroke:var(--green)}@media(max-width:350px){.bottom .nav-item{font-size:9.5px}.bottom svg{width:19px;height:19px}}
 @media(min-width:560px){.wallet-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.wallet{min-height:78px;padding:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -43,7 +43,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 :root[data-theme="dark"] .tri-card{background:linear-gradient(90deg,#e8a66e 0%,#f2c69e 32.7%,#fff 33.3%,#fff 66.3%,#fff 66.9%,#8dbb94 67.5%,#6f9e78 100%)}
 .tri-card-inner{height:100%;min-height:106px;border-radius:15.5px;background:var(--surface);padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
 .doc-screen{display:none;position:fixed;inset:0;z-index:105;width:100vw;height:100dvh;max-width:none;margin:0;padding:calc(18px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);color:var(--text);border:0;border-radius:0}
-.doc-screen.active{display:grid;grid-template-rows:auto minmax(0,1fr)}.doc-back{position:relative;z-index:1;margin:0;padding:calc(10px + env(safe-area-inset-top)) 18px 12px;background:var(--bg);border-bottom:1px solid var(--line)}.doc-content{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 18px calc(76px + env(safe-area-inset-bottom));scrollbar-width:thin}.doc-content::-webkit-scrollbar{width:3px}.doc-content::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px}
+.doc-screen.active{display:grid;grid-template-rows:auto minmax(0,1fr)}.doc-back{position:relative;z-index:1;margin:0;padding:calc(10px + env(safe-area-inset-top)) 18px 12px;background:var(--bg);border-bottom:1px solid var(--line)}.doc-content{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 18px calc(104px + env(safe-area-inset-bottom));scrollbar-width:thin}.doc-content::-webkit-scrollbar{width:3px}.doc-content::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px}
 .auth-screen{display:none;position:fixed;inset:0;z-index:130;width:100vw;height:100dvh;max-width:none;min-height:100dvh;margin:0;padding:24px 22px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;align-content:center;background:var(--bg);color:var(--text);border:0;border-radius:0;text-align:center}
 .auth-screen.active{display:grid}
 body.wallet-overlay-open{overflow:hidden}
@@ -203,7 +203,12 @@ header{margin-bottom:8px}
  <div id="docNotice" class="doc-status" hidden></div>
  </div>
 </section>
-<nav class="bottom"><span class="active"><i>⌂</i><span data-en="Home" data-te="హోమ్">హోమ్</span></span><span><i>▤</i><span data-en="Files" data-te="ఫైల్స్">ఫైల్స్</span></span><span><i>◷</i><span data-en="Activity" data-te="కార్యకలాపాలు">కార్యకలాపాలు</span></span><span><i>○</i><span data-en="Profile" data-te="ప్రొఫైల్">ప్రొఫైల్</span></span></nav>
+<nav class="bottom" aria-label="Main navigation">
+ <span class="nav-item active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span data-en="Home" data-te="హోమ్">హోమ్</span></span>
+ <span class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 5 5h14l2 2.5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 9h18M16 14h5"/></svg><span data-en="Wallets" data-te="వాలెట్లు">వాలెట్లు</span></span>
+ <span class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span data-en="Activity" data-te="కార్యకలాపాలు">కార్యకలాపాలు</span></span>
+ <span class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-en="Profile" data-te="ప్రొఫైల్">ప్రొఫైల్</span></span>
+</nav>
 </main>
 <script>
 (()=> {
