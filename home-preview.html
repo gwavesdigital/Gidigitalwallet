@@ -358,7 +358,7 @@ header{flex-wrap:wrap;row-gap:8px}
  document.getElementById('cancelLogout').addEventListener('click',()=>logoutDialog.classList.remove('active'));
  document.getElementById('confirmLogout').addEventListener('click',()=>{
   logoutDialog.classList.remove('active');
-  if(window.parent!==window&&typeof window.parent.handleWalletLogout==='function'){window.parent.handleWalletLogout();}
+  if(window.parent!==window){window.parent.document.querySelector('.home-frame').src='home-preview.html';window.parent.document.querySelector('#loginTab').click();}
   else{alert(lang==='te'?'ఈ ప్రివ్యూ లాగ్ అవుట్ చర్యను ప్రధాన లాగిన్ స్క్రీన్ నిర్వహిస్తుంది.':'The integrated preview handles the logout transition.');}
  });
 
