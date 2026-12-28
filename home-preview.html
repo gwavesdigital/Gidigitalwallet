@@ -219,6 +219,56 @@ header{flex-wrap:wrap;row-gap:8px}
 .profile-preview-row small{font-size:11px;color:var(--muted);margin-top:3px}
 @media(max-width:350px){.bottom{padding-left:8px;padding-right:8px;gap:3px}.bottom .nav-item{font-size:9.5px}.bottom .nav-item svg{width:20px;height:20px}}
 
+
+/* Readability and responsive screen-fit refinement */
+body{font-size:16px;line-height:1.5}
+.brand-name{font-size:15px}
+.brand-sub{font-size:12px}
+.control{font-size:13px;min-height:39px;padding:9px 10px}
+.iconbtn{width:39px}
+.welcome{margin-bottom:12px}
+.welcome-inner{padding:clamp(13px,2.2vh,18px)}
+.eyebrow{font-size:13px}
+h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
+.desc{font-size:14px;line-height:1.45;margin-bottom:12px}
+.welcome-bottom{font-size:13px;padding-top:11px}
+.date-time strong{font-size:15px}
+.date-time span{font-size:12px}
+.section-head{margin-bottom:11px}
+.section-head h2{font-size:19px}
+.section-head span{font-size:12px}
+.wallet-grid{gap:10px}
+.wallet{min-height:clamp(78px,10vh,94px);padding:12px 11px;gap:8px}
+.wallet svg{width:25px;height:25px}
+.wallet b{font-size:13.5px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}
+.bottom .nav-item{font-size:11.5px}
+.bottom .nav-item svg{width:23px;height:23px}
+.session-state{font-size:12px}
+.session-times small{font-size:9px}
+.session-times b{font-size:12px}
+.logout-trigger{font-size:12px}
+@media(max-height:720px){
+ .app{padding-top:calc(5px + env(safe-area-inset-top))}
+ header{margin-bottom:5px}
+ .welcome-inner{padding:11px 13px}
+ .welcome{margin-bottom:9px}
+ .desc{margin-bottom:8px}
+ .wallet-grid{gap:8px}
+ .wallet{min-height:clamp(72px,8.8vh,84px);padding:10px}
+ .wallet svg{width:23px;height:23px}
+}
+@media(max-width:380px){
+ .app{padding-left:11px;padding-right:11px}
+ .wallet-grid{gap:8px}
+ .wallet{padding:10px 9px}
+ .wallet b{font-size:12.8px}
+ .bottom{margin-left:-11px;margin-right:-11px}
+}
+@media(min-width:560px){
+ .wallet{min-height:92px}
+ .wallet b{font-size:14px}
+}
+
 </style>
 </head>
 <body>
@@ -284,7 +334,7 @@ header{flex-wrap:wrap;row-gap:8px}
  <div class="detail-empty"><div style="font-size:27px">＋</div><strong data-en="Nothing added yet" data-te="ఇంకా ఏమీ జోడించలేదు">ఇంకా ఏమీ జోడించలేదు</strong><p data-en="This category is ready for its next development step." data-te="ఈ విభాగంలో తదుపరి అభివృద్ధి దశలో వివరాలు జోడించవచ్చు.">ఈ విభాగంలో తదుపరి అభివృద్ధి దశలో వివరాలు జోడించవచ్చు.</p></div>
  <div class="detail-note" id="detailNote"></div>
 </section>
-<section class="quick"><div class="section-head"><h2 data-en="Quick Access" data-te="త్వరిత ఎంపికలు">త్వరిత ఎంపికలు</h2></div><div class="quick-grid"><button class="quick-item"><span>＋</span><span data-en="Add New" data-te="కొత్తది జోడించండి">కొత్తది జోడించండి</span></button><button class="quick-item"><span>▧</span><span data-en="Scan Document" data-te="డాక్యుమెంట్ స్కాన్">డాక్యుమెంట్ స్కాన్</span></button><button class="quick-item"><span>◷</span><span data-en="Recent" data-te="ఇటీవలి">ఇటీవలి</span></button></div></section>
+
 </div>
 
 <section class="auth-screen" id="walletAuthScreen" aria-live="polite">
@@ -391,7 +441,7 @@ header{flex-wrap:wrap;row-gap:8px}
   ["Social Wallet","సోషల్ వాలెట్","◎","Organise social account references.","సోషల్ ఖాతాల వివరాలను క్రమబద్ధీకరించండి.","Social account connections are not active.","సోషల్ ఖాతాల అనుసంధానాలు ఇంకా ప్రారంభం కాలేదు."],
   ["Planner Wallet","ప్లానర్ వాలెట్","▦","Organise plans and important dates.","ప్రణాళికలు, ముఖ్యమైన తేదీలను క్రమబద్ధీకరించండి.","Calendar sync and reminders are not enabled yet.","క్యాలెండర్ సింక్, రిమైండర్లు ఇంకా ప్రారంభం కాలేదు."]
  ];
- const homeSections=[document.querySelector('.welcome'),document.querySelector('.section-head'),document.querySelector('.wallet-grid'),document.querySelector('.quick')];
+ const homeSections=[document.querySelector('.welcome'),document.querySelector('.section-head'),document.querySelector('.wallet-grid')];
  const detail=document.getElementById('walletDetail');
  function openWallet(index){
   const item=walletData[index];if(!item)return;
