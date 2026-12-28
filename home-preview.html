@@ -85,9 +85,39 @@ html,body{width:100%;height:100%;min-height:100%;background:var(--bg);color:var(
 header{margin-bottom:8px}
 .desc{margin-bottom:10px}
 .doc-screen{padding:0}
-.doc-screen .doc-back{position:relative;margin:0;padding:calc(10px + env(safe-area-inset-top)) 18px 12px;background:var(--bg);color:var(--muted);border:0;border-bottom:1px solid var(--line)}
+.doc-screen .doc-back{display:none}
 .bottom{align-self:stretch}
 :root[data-theme="dark"] .doc-edit-preview iframe{background:#000}
+
+/* Shared premium session strip */
+header{flex-wrap:wrap;row-gap:8px}
+.session-bar{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 3px 12px #00000006}
+.session-state{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:750;color:var(--green);white-space:nowrap}
+.session-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 13%,transparent)}
+.session-times{display:flex;justify-content:center;gap:clamp(10px,4vw,26px);min-width:0}
+.session-times span{display:grid;gap:1px;min-width:0}
+.session-times small{font-size:8px;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+.session-times b{font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.logout-trigger{display:flex;align-items:center;gap:5px;border:1px solid color-mix(in srgb,var(--red) 35%,var(--line));border-radius:10px;padding:7px 9px;background:var(--surface);color:var(--red);font-size:11px;font-weight:750;white-space:nowrap}
+.logout-trigger span:first-child{font-size:15px}
+.doc-screen.active{grid-template-rows:auto auto minmax(0,1fr)}
+.doc-topbar{position:relative;z-index:4;display:grid;grid-template-columns:44px minmax(0,1fr) 38px;align-items:center;gap:10px;padding:calc(9px + env(safe-area-inset-top)) 16px 9px;background:var(--bg);border-bottom:1px solid var(--line)}
+.doc-back-icon{width:44px;height:44px;border:1px solid var(--line);border-radius:13px;background:var(--surface);display:grid;place-items:center;font-size:21px}
+.doc-top-title{min-width:0}.doc-top-title b{display:block;font-size:15px;line-height:1.2}.doc-top-title small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.doc-shield{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:var(--soft);color:var(--green);font-size:18px;justify-self:end}
+.doc-session-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.doc-session-row .session-state{font-size:10px}.doc-session-row .session-times{gap:14px}.doc-session-row .session-times small{font-size:7px}.doc-session-row .session-times b{font-size:10px}
+.doc-session-row .logout-trigger{padding:6px 8px;font-size:10px}
+.logout-dialog{position:fixed;inset:0;z-index:240;display:none;align-items:center;justify-content:center;padding:22px;background:#0008}
+.logout-dialog.active{display:flex}
+.logout-panel{width:min(100%,360px);padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--text);box-shadow:0 18px 55px #0003}
+.logout-symbol{width:48px;height:48px;border-radius:15px;background:var(--soft);display:grid;place-items:center;color:var(--red);font-size:23px;margin-bottom:13px}
+.logout-panel h3{font-size:18px;margin:0 0 6px}.logout-panel p{font-size:12px;color:var(--muted);line-height:1.5}
+.logout-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+.logout-actions button{border:1px solid var(--line);border-radius:11px;padding:11px;background:var(--surface);font-size:12px;font-weight:700}
+.logout-actions .confirm-logout{background:var(--red);border-color:var(--red);color:white}
+@media(max-width:380px){.session-bar{grid-template-columns:1fr auto;row-gap:7px}.session-state{grid-column:1}.session-times{grid-column:1;grid-row:2;justify-content:flex-start}.logout-trigger{grid-column:2;grid-row:1/3}.doc-session-row .session-times{gap:8px}}
+
 </style>
 </head>
 <body>
@@ -108,6 +138,15 @@ header{margin-bottom:8px}
   <button class="control iconbtn" id="themeBtn" aria-label="Change theme" title="Theme">◐</button>
   <button class="control" id="langBtn" aria-label="Change language">తెలుగు</button>
   <button class="control iconbtn" aria-label="Settings" title="Settings">⚙</button>
+ </div>
+
+ <div class="session-bar" aria-label="Wallet session information">
+  <div class="session-state"><i class="session-dot"></i><span data-en="Logged in" data-te="లాగిన్ అయ్యారు">లాగిన్ అయ్యారు</span></div>
+  <div class="session-times">
+   <span><small data-en="APP OPENED" data-te="యాప్ ప్రారంభం">యాప్ ప్రారంభం</small><b id="appOpenedAt">--:--</b></span>
+   <span><small data-en="SESSION" data-te="సెషన్ సమయం">సెషన్ సమయం</small><b id="sessionElapsed">00:00:00</b></span>
+  </div>
+  <button class="logout-trigger" type="button" data-logout><span aria-hidden="true">↪</span><span data-en="Logout" data-te="లాగ్ అవుట్">లాగ్ అవుట్</span></button>
  </div>
 </header>
 <div class="main-scroll" id="mainScroll">
@@ -155,10 +194,19 @@ header{margin-bottom:8px}
  <button class="doc-secondary" id="authCancel" type="button" style="margin-top:10px" data-en="Cancel" data-te="రద్దు చేయండి">రద్దు చేయండి</button>
 </section>
 <section class="doc-screen" id="docScreen" aria-live="polite">
- <button class="doc-back" id="docHomeBack" type="button">← <span data-en="Back to Wallets" data-te="వాలెట్లకు వెనక్కి">వాలెట్లకు వెనక్కి</span></button>
+ <div class="doc-topbar">
+  <button class="doc-back-icon" id="docHomeBack" type="button" aria-label="Back to Wallets">←</button>
+  <div class="doc-top-title"><b data-en="Doc Wallet" data-te="డాక్ వాలెట్">డాక్ వాలెట్</b><small data-en="Your private document space" data-te="మీ వ్యక్తిగత డాక్యుమెంట్ ప్రదేశం">మీ వ్యక్తిగత డాక్యుమెంట్ ప్రదేశం</small></div>
+  <div class="doc-shield" aria-label="Security status">♧</div>
+ </div>
+ <div class="doc-session-row">
+  <div class="session-state"><i class="session-dot"></i><span data-en="Logged in" data-te="లాగిన్ అయ్యారు">లాగిన్ అయ్యారు</span></div>
+  <div class="session-times"><span><small data-en="APP OPENED" data-te="యాప్ ప్రారంభం">యాప్ ప్రారంభం</small><b id="docAppOpenedAt">--:--</b></span><span><small data-en="SESSION" data-te="సెషన్ సమయం">సెషన్ సమయం</small><b id="docSessionElapsed">00:00:00</b></span></div>
+  <button class="logout-trigger" type="button" data-logout><span aria-hidden="true">↪</span><span data-en="Logout" data-te="లాగ్ అవుట్">లాగ్ అవుట్</span></button>
+ </div>
  <div class="doc-content">
  <div id="docFolderHome">
-  <div class="doc-head"><div class="detail-symbol">▤</div><div><h2 data-en="Doc Wallet" data-te="డాక్ వాలెట్">డాక్ వాలెట్</h2><p data-en="Choose a folder to organise your documents" data-te="మీ డాక్యుమెంట్లను క్రమబద్ధీకరించడానికి ఫోల్డర్ ఎంచుకోండి">మీ డాక్యుమెంట్లను క్రమబద్ధీకరించడానికి ఫోల్డర్ ఎంచుకోండి</p></div></div>
+  <p class="doc-hint" data-en="Choose a folder to organise your documents." data-te="మీ డాక్యుమెంట్లను క్రమబద్ధీకరించడానికి ఫోల్డర్ ఎంచుకోండి.">మీ డాక్యుమెంట్లను క్రమబద్ధీకరించడానికి ఫోల్డర్ ఎంచుకోండి.</p>
   <div class="doc-folder-grid">
    <button class="doc-folder" data-folder="Education"><div class="tri-card"><div class="tri-card-inner"><span class="folder-icon">🎓</span><b data-en="Education" data-te="విద్య">విద్య</b><small data-en="Study records" data-te="విద్యా పత్రాలు">విద్యా పత్రాలు</small></div></div></button>
    <button class="doc-folder" data-folder="Personal"><div class="tri-card"><div class="tri-card-inner"><span class="folder-icon">👤</span><b data-en="Personal" data-te="వ్యక్తిగతం">వ్యక్తిగతం</b><small data-en="Personal files" data-te="వ్యక్తిగత ఫైల్స్">వ్యక్తిగత ఫైల్స్</small></div></div></button>
@@ -210,6 +258,13 @@ header{margin-bottom:8px}
  <span class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-en="Profile" data-te="ప్రొఫైల్">ప్రొఫైల్</span></span>
 </nav>
 </main>
+<div class="logout-dialog" id="logoutDialog" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
+ <div class="logout-panel"><div class="logout-symbol">↪</div>
+  <h3 id="logoutTitle" data-en="Log out of GI Wallet?" data-te="GI Wallet నుంచి లాగ్ అవుట్ చేయాలా?">GI Wallet నుంచి లాగ్ అవుట్ చేయాలా?</h3>
+  <p data-en="Your current preview session will end and the wallet will return to the Login screen." data-te="ప్రస్తుత ప్రివ్యూ సెషన్ ముగిసి వాలెట్ లాగిన్ స్క్రీన్‌కు వెళ్తుంది.">ప్రస్తుత ప్రివ్యూ సెషన్ ముగిసి వాలెట్ లాగిన్ స్క్రీన్‌కు వెళ్తుంది.</p>
+  <div class="logout-actions"><button type="button" id="cancelLogout" data-en="Stay logged in" data-te="వెనక్కి వెళ్లండి">వెనక్కి వెళ్లండి</button><button type="button" class="confirm-logout" id="confirmLogout" data-en="Logout" data-te="లాగ్ అవుట్">లాగ్ అవుట్</button></div>
+ </div>
+</div>
 <script>
 (()=> {
  const root=document.documentElement;
@@ -288,6 +343,25 @@ header{margin-bottom:8px}
  document.getElementById('saveDocument').addEventListener('click',()=>{if(!docPages.length){alert(lang==='te'?'ముందుగా కనీసం ఒక పేజీ జోడించండి.':'Add at least one page first.');return;}const name=document.getElementById('docName').value.trim()||docPages[0].name;folderDocs[activeFolder]=folderDocs[activeFolder]||[];folderDocs[activeFolder].push({name,count:docPages.length});revokeDocUrls();docPages=[];renderFolderDocs();docView('folder');document.getElementById('docNotice').hidden=false;document.getElementById('docNotice').textContent=lang==='te'?'ప్రివ్యూ సెషన్‌లో డాక్యుమెంట్ జోడించబడింది. పేజీ మూసిన తర్వాత ఫైల్ నిల్వ ఉండదు.':'Added to this preview session only. The file will not persist after the page closes.';});
 
  document.querySelector('.bottom span').addEventListener('click',closeWallet);
+
+ const sessionStartedAt=Date.now();
+ const sessionClock=()=>{
+  const now=Date.now(),elapsed=Math.max(0,Math.floor((now-sessionStartedAt)/1000));
+  const hh=String(Math.floor(elapsed/3600)).padStart(2,'0'),mm=String(Math.floor((elapsed%3600)/60)).padStart(2,'0'),ss=String(elapsed%60).padStart(2,'0');
+  const stamp=new Intl.DateTimeFormat(lang==='te'?'te-IN':'en-IN',{hour:'2-digit',minute:'2-digit'}).format(new Date(sessionStartedAt));
+  ['appOpenedAt','docAppOpenedAt'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=stamp;});
+  ['sessionElapsed','docSessionElapsed'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=hh+':'+mm+':'+ss;});
+ };
+ sessionClock();setInterval(sessionClock,1000);
+ const logoutDialog=document.getElementById('logoutDialog');
+ document.querySelectorAll('[data-logout]').forEach(btn=>btn.addEventListener('click',()=>logoutDialog.classList.add('active')));
+ document.getElementById('cancelLogout').addEventListener('click',()=>logoutDialog.classList.remove('active'));
+ document.getElementById('confirmLogout').addEventListener('click',()=>{
+  logoutDialog.classList.remove('active');
+  if(window.parent!==window){window.parent.postMessage({type:'GI_WALLET_LOGOUT'},window.location.origin);}
+  else{alert(lang==='te'?'ఈ ప్రివ్యూ లాగ్ అవుట్ చర్యను ప్రధాన లాగిన్ స్క్రీన్ నిర్వహిస్తుంది.':'The integrated preview handles the logout transition.');}
+ });
+
  const themeBtn=document.getElementById('themeBtn'),langBtn=document.getElementById('langBtn');
  let theme=localStorage.getItem('gi-theme')||'system',lang=localStorage.getItem('gi-lang')||'te';
  function applyTheme(){const dark=theme==='dark'||(theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);root.dataset.theme=dark?'dark':'light';themeBtn.textContent=dark?'☀':'◐';document.querySelector('meta[name="theme-color"]').content=dark?'#000000':'#ffffff'}
