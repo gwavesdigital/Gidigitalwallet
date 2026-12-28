@@ -1,4 +1,4 @@
-const CACHE_NAME = "gi-wallet-pwa-v24";
+const CACHE_NAME = "gi-wallet-pwa-v25";
 const APP_FILES = [
   "./integrated-preview.html",
   "./home-preview.html",
