@@ -151,7 +151,7 @@ h1{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:0 0 8px}h2{font-
  </div></div>
 </section>
 <section class="screen" id="walletHome">
- <button class="back" id="backToLogin" type="button">← <span data-en="Back to Login" data-te="లాగిన్‌కు వెనక్కి">లాగిన్‌కు వెనక్కి</span></button>
+ 
  <div class="note home-demo-note" data-en="Home screen preview only. No real authentication, personal data storage or security protection is active." data-te="ఇది హోమ్ స్క్రీన్ ప్రివ్యూ మాత్రమే. నిజమైన లాగిన్, వ్యక్తిగత సమాచారం నిల్వ లేదా భద్రతా రక్షణ ఇంకా అమలులో లేవు.">ఇది హోమ్ స్క్రీన్ ప్రివ్యూ మాత్రమే. నిజమైన లాగిన్, వ్యక్తిగత సమాచారం నిల్వ లేదా భద్రతా రక్షణ ఇంకా అమలులో లేవు.</div>
  <iframe class="home-frame" src="home-preview.html" title="GI Digital Wallet Home Screen Preview" loading="lazy"></iframe>
 </section>
@@ -216,7 +216,7 @@ h1{font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:0 0 8px}h2{font-
  document.getElementById('loginPreview').addEventListener('click',()=>screen('securityPin'));
  document.getElementById('unlockPreview').addEventListener('click',()=>{const field=document.getElementById('securityPinEntry');const status=document.getElementById('pinEntryStatus');if(field.value==='4827'){screen('walletHome');field.value='';}else{status.textContent=lang==='te'?'PIN సరిపోలలేదు. మళ్లీ ప్రయత్నించండి.':'PIN does not match. Please try again.';field.focus();}});
  document.getElementById('securityPinEntry').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\\D/g,'').slice(0,4)});
- document.getElementById('backToLogin').addEventListener('click',()=>screen('login'));
+
  applyTheme();applyLang();showMessage(0);
 })();
 </script>
