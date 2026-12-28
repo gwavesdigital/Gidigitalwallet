@@ -214,6 +214,8 @@ header{flex-wrap:wrap;row-gap:8px}
 .bottom .nav-item.active svg{stroke:var(--green)}
 .bottom .nav-item:active{transform:scale(.96)}
 .footer-panel{min-height:220px;padding:8px 2px 22px}
+.footer-panel[hidden]{display:none!important}
+.footer-panel:not([hidden]){position:fixed;inset:0 0 calc(92px + env(safe-area-inset-bottom));z-index:110;width:min(100%,760px);margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 18px 28px;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);color:var(--text);border:0;border-radius:0;box-shadow:none}
 .footer-panel-head{display:flex;align-items:center;gap:13px;padding:16px 14px;border:1px solid var(--line);border-radius:17px;background:var(--surface)}
 .footer-panel-head h2{font-size:19px;margin:0 0 3px}
 .footer-panel-head p{font-size:12px;color:var(--muted);margin:0}
@@ -479,17 +481,20 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
  const footerNav=document.getElementById('mainNavigation');
  const walletGrid=document.querySelector('.wallet-grid');
  function setFooterTab(tab){
+  if(docScreen.classList.contains('active'))closeDocHome();
+  authScreen.classList.remove('active');
+  document.body.classList.remove('wallet-overlay-open');
+  pendingWalletIndex=null;
+  detail.classList.remove('active');
   footerNav.querySelectorAll('[data-tab]').forEach(btn=>{
    const active=btn.dataset.tab===tab;
    btn.classList.toggle('active',active);
    if(active)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');
   });
-  detail.classList.remove('active');
   if(tab==='home'){
    footerPanel.hidden=true;
    homeSections.forEach(el=>el.hidden=false);
-   if(tab==='home')window.scrollTo({top:0,behavior:'smooth'});
-   else walletGrid.scrollIntoView({behavior:'smooth',block:'start'});
+   document.getElementById('mainScroll').scrollTo({top:0,behavior:'smooth'});
    return;
   }
   homeSections.forEach(el=>el.hidden=true);
@@ -507,6 +512,7 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
     ? '<div class="footer-panel-head"><span class="panel-icon">◉</span><div><h2>ప్రొఫైల్</h2><p>మీ వ్యక్తిగత సెట్టింగ్‌లు.</p></div></div><div class="profile-preview-row"><span>◉</span><div><strong>ప్రొఫైల్ వివరాలు</strong><small>ప్రొఫైల్ వివరాలు ఇంకా సెటప్ కాలేదు.</small></div></div><div class="profile-preview-row"><span>⌑</span><div><strong>భద్రత సెటప్</strong><small>పరికర ధృవీకరణను నిర్వహించండి.</small></div></div><button type="button" data-action="manage-auth" class="doc-secondary" style="width:100%;margin-top:12px">పరికర Authentication జోడించండి / Update చేయండి</button><button type="button" data-action="logout" class="doc-secondary" style="width:100%;margin-top:10px">లాగ్ అవుట్</button>'
     : '<div class="footer-panel-head"><span class="panel-icon">◉</span><div><h2>Profile</h2><p>Your personal preferences and settings.</p></div></div><div class="profile-preview-row"><span>◉</span><div><strong>Profile details</strong><small>Profile details are not set up yet.</small></div></div><div class="profile-preview-row"><span>⌑</span><div><strong>Security Setup</strong><small>Manage your device authentication.</small></div></div><button type="button" data-action="manage-auth" class="doc-secondary" style="width:100%;margin-top:12px">Add / Update Device Authentication</button><button type="button" data-action="logout" class="doc-secondary" style="width:100%;margin-top:10px">Log out</button>';
   }
+  footerPanel.scrollTop=0;
   window.scrollTo({top:0,behavior:'smooth'});
  }
  footerNav.addEventListener('click',event=>{
