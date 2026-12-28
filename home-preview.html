@@ -275,6 +275,14 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
  .wallet b{font-size:14px}
 }
 
+
+/* Eight-wallet home layout: two equal columns and four balanced rows */
+.wallet-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(74px,9.3vh,88px);gap:9px}
+.wallet{min-height:0;height:100%;padding:11px 12px;gap:7px}
+.wallet svg{width:27px;height:27px}
+.wallet b{font-size:clamp(12px,3.2vw,14px);line-height:1.25}
+@media(max-height:720px){.wallet-grid{grid-auto-rows:clamp(66px,8.7vh,78px);gap:8px}.wallet{padding:9px 10px}.wallet svg{width:24px;height:24px}}
+@media(min-width:560px){.wallet-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:92px}.wallet{min-height:0}}
 </style>
 </head>
 <body>
@@ -315,19 +323,15 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
   <div class="welcome-bottom"><span class="secure">✓ <span data-en="Protection status" data-te="భద్రత స్థితి">భద్రత స్థితి</span></span><div class="date-time"><strong id="clock">--:--</strong><span id="today">Loading date…</span></div></div>
  </div>
 </section>
-<div class="section-head"><h2 data-en="My Wallets" data-te="నా వాలెట్లు">నా వాలెట్లు</h2><span data-en="12 categories" data-te="12 విభాగాలు">12 విభాగాలు</span></div>
+<div class="section-head"><h2 data-en="My Wallets" data-te="నా వాలెట్లు">నా వాలెట్లు</h2><span data-en="8 categories" data-te="8 విభాగాలు">8 విభాగాలు</span></div>
 <section class="wallet-grid" aria-label="Wallet categories">
  <article class="wallet"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg><b>Doc Wallet</b></article>
  <article class="wallet"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="9" r="3"/><path d="M8 17q4-5 8 0"/></svg><b>ID Wallet</b></article>
- <article class="wallet"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-4 4 3 3m-6-1 3 3"/></svg><b>Password Wallet</b></article>
- <article class="wallet"><svg class="green" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><b>Security Wallet</b></article>
+ <article class="wallet"><svg class="green" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><b>Accounts &amp; Security</b></article>
  <article class="wallet"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><b>Card Wallet</b></article>
  <article class="wallet"><svg class="red" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M20.8 8.7c0 5.5-8.8 11-8.8 11s-8.8-5.5-8.8-11A4.7 4.7 0 0 1 12 6a4.7 4.7 0 0 1 8.8 2.7Z"/></svg><b>Health Wallet</b></article>
  <article class="wallet"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/></svg><b>Notes Wallet</b></article>
- <article class="wallet"><svg class="green" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><b>Money Wallet</b></article>
- <article class="wallet"><svg class="orange" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 2h9l4 4v16H6zM14 2v5h5M9 13h7M9 17h7"/></svg><b>Bill Wallet</b></article>
- <article class="wallet"><svg class="yellow" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 9a7 7 0 0 1 12-2l2 5M4 12l2 5a7 7 0 0 0 12-2"/></svg><b>Subscription Wallet</b></article>
- <article class="wallet"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20q0-7 6-7t6 7M15 14q5-1 6 5"/></svg><b>Social Wallet</b></article>
+ <article class="wallet"><svg class="green" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><b>Money &amp; Payments</b></article>
  <article class="wallet"><svg class="orange" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M8 13h3M8 17h7"/></svg><b>Planner Wallet</b></article>
 </section>
 
@@ -434,18 +438,14 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
 
  const walletData=[
   ["Doc Wallet","డాక్ వాలెట్","▤","Keep important documents organised.","ముఖ్యమైన డాక్యుమెంట్లను క్రమంగా ఉంచండి.","Document details will be stored only after secure storage is implemented.","సురక్షిత నిల్వ అమలైన తర్వాతే డాక్యుమెంట్ వివరాలు భద్రపరచబడతాయి."],
-  ["ID Wallet","ఐడీ వాలెట్","▣","Organise your identity document references.","మీ గుర్తింపు పత్రాల వివరాలను క్రమబద్ధీకరించండి.","Avoid adding real identity numbers in this preview.","ఈ ప్రివ్యూలో నిజమైన గుర్తింపు నంబర్లను జోడించవద్దు."],
-  ["Password Wallet","పాస్‌వర్డ్ వాలెట్","⚿","A dedicated space for account access details.","ఖాతా యాక్సెస్ వివరాల కోసం ప్రత్యేక విభాగం.","Password saving is not enabled. Never enter real passwords here.","పాస్‌వర్డ్ నిల్వ ఇంకా ప్రారంభం కాలేదు. ఇక్కడ నిజమైన పాస్‌వర్డ్‌లు నమోదు చేయవద్దు."],
-  ["Security Wallet","సెక్యూరిటీ వాలెట్","⬡","Review your security-related records.","భద్రతకు సంబంధించిన వివరాలను నిర్వహించండి.","Security checks and protected storage are not active yet.","భద్రతా తనిఖీలు, రక్షిత నిల్వ ఇంకా అమలులో లేవు."],
-  ["Card Wallet","కార్డ్ వాలెట్","▭","Organise card references in one place.","కార్డ్ వివరాలను ఒకే చోట క్రమబద్ధీకరించండి.","Do not enter full card numbers or security codes in this preview.","ఈ ప్రివ్యూలో పూర్తి కార్డ్ నంబర్లు లేదా సెక్యూరిటీ కోడ్‌లు నమోదు చేయవద్దు."],
+  ["ID Wallet","ఐడీ వాలెట్","▣","Organise identity document references such as Aadhaar and PAN.","ఆధార్, పాన్ వంటి గుర్తింపు పత్రాల వివరాలను క్రమబద్ధీకరించండి.","Avoid adding real identity numbers in this preview.","ఈ ప్రివ్యూలో నిజమైన గుర్తింపు నంబర్లను జోడించవద్దు."],
+  ["Accounts & Security","అకౌంట్స్ & సెక్యూరిటీ","⬡","Manage password references, account recovery details, security records and social account references in separate sections.","పాస్‌వర్డ్ వివరాలు, ఖాతా రికవరీ సమాచారం, భద్రతా వివరాలు, సోషల్ ఖాతాల వివరాలను వేర్వేరు విభాగాల్లో నిర్వహించండి.","Password saving and account connections are not enabled. Never enter real passwords or recovery codes here.","పాస్‌వర్డ్ నిల్వ, ఖాతాల అనుసంధానాలు ఇంకా ప్రారంభం కాలేదు. ఇక్కడ నిజమైన పాస్‌వర్డ్‌లు లేదా రికవరీ కోడ్‌లు నమోదు చేయవద్దు."],
+  ["Card Wallet","కార్డ్ వాలెట్","▭","Organise bank, membership and loyalty card references in one place.","బ్యాంక్, మెంబర్‌షిప్, లాయల్టీ కార్డ్ వివరాలను ఒకే చోట క్రమబద్ధీకరించండి.","Do not enter full card numbers or security codes in this preview.","ఈ ప్రివ్యూలో పూర్తి కార్డ్ నంబర్లు లేదా సెక్యూరిటీ కోడ్‌లు నమోదు చేయవద్దు."],
   ["Health Wallet","హెల్త్ వాలెట్","♡","Keep health-related information organised.","ఆరోగ్య సంబంధిత సమాచారాన్ని క్రమబద్ధీకరించండి.","Sensitive health data storage is not enabled in this preview.","ఈ ప్రివ్యూలో సున్నితమైన ఆరోగ్య సమాచారం నిల్వ చేయడం ప్రారంభం కాలేదు."],
-  ["Notes Wallet","నోట్స్ వాలెట్","▤","A simple space for personal notes.","వ్యక్తిగత నోట్స్ కోసం సరళమైన విభాగం.","Notes will become editable after local storage is implemented.","స్థానిక నిల్వ అమలైన తర్వాత నోట్స్ సవరించవచ్చు."],
-  ["Money Wallet","మనీ వాలెట్","₹","Organise personal money records.","వ్యక్తిగత ఆర్థిక వివరాలను క్రమబద్ధీకరించండి.","This is not a bank account or payment service.","ఇది బ్యాంక్ ఖాతా లేదా చెల్లింపు సేవ కాదు."],
-  ["Bill Wallet","బిల్ వాలెట్","▧","Keep bill references organised.","బిల్లుల వివరాలను క్రమబద్ధీకరించండి.","Bill uploads and reminders are not enabled yet.","బిల్ అప్‌లోడ్‌లు, రిమైండర్లు ఇంకా ప్రారంభం కాలేదు."],
-  ["Subscription Wallet","సబ్‌స్క్రిప్షన్ వాలెట్","↻","Track subscription information.","సబ్‌స్క్రిప్షన్ వివరాలను నిర్వహించండి.","No payments or automatic renewals are connected.","చెల్లింపులు లేదా ఆటోమేటిక్ రెన్యూవల్స్ అనుసంధానం కాలేదు."],
-  ["Social Wallet","సోషల్ వాలెట్","◎","Organise social account references.","సోషల్ ఖాతాల వివరాలను క్రమబద్ధీకరించండి.","Social account connections are not active.","సోషల్ ఖాతాల అనుసంధానాలు ఇంకా ప్రారంభం కాలేదు."],
-  ["Planner Wallet","ప్లానర్ వాలెట్","▦","Organise plans and important dates.","ప్రణాళికలు, ముఖ్యమైన తేదీలను క్రమబద్ధీకరించండి.","Calendar sync and reminders are not enabled yet.","క్యాలెండర్ సింక్, రిమైండర్లు ఇంకా ప్రారంభం కాలేదు."]
- ];
+  ["Notes Wallet","నోట్స్ వాలెట్","▤","A simple space for personal notes and ideas.","వ్యక్తిగత నోట్స్, ఆలోచనల కోసం సరళమైన విభాగం.","Notes will become editable after local storage is implemented.","స్థానిక నిల్వ అమలైన తర్వాత నోట్స్ సవరించవచ్చు."],
+  ["Money & Payments","మనీ & పేమెంట్స్","₹","Organise money records, bills, due dates and subscription information in separate sections.","డబ్బు వివరాలు, బిల్లులు, చెల్లింపు తేదీలు, సబ్‌స్క్రిప్షన్ సమాచారాన్ని వేర్వేరు విభాగాల్లో క్రమబద్ధీకరించండి.","This is not a bank account or payment service. No payments or automatic renewals are connected.","ఇది బ్యాంక్ ఖాతా లేదా చెల్లింపు సేవ కాదు. చెల్లింపులు లేదా ఆటోమేటిక్ రెన్యూవల్స్ అనుసంధానం కాలేదు."],
+  ["Planner Wallet","ప్లానర్ వాలెట్","▦","Organise plans, tasks, reminders and important dates.","ప్రణాళికలు, పనులు, రిమైండర్లు, ముఖ్యమైన తేదీలను క్రమబద్ధీకరించండి.","Calendar sync and reminders are not enabled yet.","క్యాలెండర్ సింక్, రిమైండర్లు ఇంకా ప్రారంభం కాలేదు."]
+ ];;
  const homeSections=[document.querySelector('.welcome'),document.querySelector('.section-head'),document.querySelector('.wallet-grid')];
  const detail=document.getElementById('walletDetail');
  function openWallet(index){
