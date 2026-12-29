@@ -361,8 +361,8 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
   <div class="welcome-bottom"><span class="secure">✓ <span data-en="Protection status" data-te="భద్రత స్థితి">భద్రత స్థితి</span></span><div class="date-time"><strong id="clock">--:--</strong><span id="today">Loading date…</span></div></div>
  </div>
 </section>
-<div class="section-head"><h2 data-en="My Wallets" data-te="నా వాలెట్లు">నా వాలెట్లు</h2><span data-en="12 separate wallets" data-te="12 ప్రత్యేక వాలెట్లు">12 ప్రత్యేక వాలెట్లు</span></div>
-<section class="wallet-grid" aria-label="12 separate wallet categories">
+<div class="section-head"><h2 data-en="My Wallets" data-te="నా వాలెట్లు">నా వాలెట్లు</h2><span data-en="10 active wallets" data-te="10 యాక్టివ్ వాలెట్లు">10 యాక్టివ్ వాలెట్లు</span></div>
+<section class="wallet-grid" aria-label="10 active wallet categories">
  <article class="wallet"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg><b>Doc Wallet</b></article>
  <article class="wallet"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="9" r="3"/><path d="M8 17q4-5 8 0"/></svg><b>ID Wallet</b></article>
  <article class="wallet"><svg class="green" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><b>Security Wallet</b></article>
@@ -589,7 +589,9 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
  }
  function openWallet(index){const item=walletData[index];if(!item)return;document.getElementById('detailTitle').textContent=lang==='te'?item[1]:item[0];document.getElementById('detailSymbol').textContent=item[2];document.getElementById('detailSubtitle').textContent=lang==='te'?item[4]:item[3];document.getElementById('detailCount').textContent=(item[7]||[]).length+(lang==='te'?' విభాగాలు':' sections');document.getElementById('detailNote').textContent=lang==='te'?item[6]:item[5];detail.classList.add('active');homeSections.forEach(el=>el.hidden=true);document.getElementById('footerPanel').hidden=true;document.getElementById('securitySectionPanel').hidden=true;document.getElementById('idSectionPanel').hidden=true;renderWalletSections(index);window.scrollTo({top:0,behavior:'smooth'});}
  function closeWallet(){closeIdSection();closeSecuritySection();detail.classList.remove('active');homeSections.forEach(el=>el.hidden=false);window.scrollTo({top:0,behavior:'smooth'});}
+ const disabledWalletIndexes=new Set([2,5]); // Security Wallet and Card Wallet are retained in code but disabled.
  document.querySelectorAll('.wallet').forEach((card,index)=>{
+  if(disabledWalletIndexes.has(index)){card.hidden=true;card.setAttribute('aria-hidden','true');card.setAttribute('aria-disabled','true');card.removeAttribute('role');card.removeAttribute('tabindex');return;}
   card.setAttribute('role','button');card.setAttribute('tabindex','0');
   card.addEventListener('click',()=>{showWalletAuth(index);verifyPendingWallet();});
   card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();showWalletAuth(index);verifyPendingWallet();}});
