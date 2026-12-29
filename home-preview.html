@@ -545,7 +545,7 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
   document.getElementById('walletSections').hidden=true;document.getElementById('walletSectionEmpty').hidden=true;document.getElementById('detailNote').hidden=true;document.getElementById('idSectionPanel').hidden=false;
   document.getElementById('idAddForm').hidden=true;document.getElementById('idAddButton').hidden=false;renderIdRecords();
  }
- function closeIdSection(){document.getElementById('idSectionPanel').hidden=true;document.getElementById('walletSections').hidden=false;document.getElementById('walletSectionEmpty').hidden=false;document.getElementById('detailNote').hidden=false;activeIdSection=-1;}
+ function closeIdSection(){document.getElementById('idSectionPanel').hidden=true;document.getElementById('walletSections').hidden=false;document.getElementById('walletSectionEmpty').hidden=false;document.getElementById('detailNote').hidden=false;activeIdSection=-1;if(document.getElementById('detailTitle').textContent===(lang==='te'?walletData[1][1]:walletData[1][0]))renderWalletSections(1);}
  function resetIdForm(){idEditingIndex=-1;idTempFile=null;document.getElementById('idDocName').value='';document.getElementById('idIssuer').value='';document.getElementById('idExpiry').value='';document.getElementById('idFileInput').value='';document.getElementById('idFormTitle').textContent=lang==='te'?'ఐడీ పత్రం జోడించండి':'Add ID document';}
  function showIdForm(index=-1){
   resetIdForm();idEditingIndex=index;
