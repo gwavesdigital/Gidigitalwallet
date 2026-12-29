@@ -319,7 +319,7 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
 @media(min-width:560px){.wallet-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:92px}.wallet{min-height:0}}
 
 .id-section-panel{margin-top:16px}.id-panel-head,.id-form-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.id-count{font-size:11px;color:var(--muted)}.id-panel-title{display:flex;align-items:center;gap:12px;margin:15px 0}.id-panel-title h3{font-size:16px;margin:0}.id-panel-title p{font-size:11px;color:var(--muted);margin:3px 0}.id-record-list{display:grid;gap:9px}.id-record{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;border:1px solid transparent;border-radius:15px;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(90deg,#efc39f,#f5dfcd,#fff,#dce9dd,#9fc5a4) border-box}.id-record-icon{width:44px;height:48px;border-radius:11px;background:var(--soft);display:grid;place-items:center;font-size:20px}.id-record h4{font-size:12px;margin:0 0 3px;overflow-wrap:anywhere}.id-record p{font-size:10px;color:var(--muted);margin:0;overflow-wrap:anywhere}.id-record-actions{display:flex;gap:5px}.id-record-actions button{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:7px;font-size:11px}.id-empty{border:1px dashed var(--line);border-radius:14px;padding:22px 14px;text-align:center;color:var(--muted);font-size:12px}.id-add-form{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.id-add-form h3{font-size:15px;margin:0}.id-field{display:grid;gap:6px;margin-top:12px;font-size:11px;color:var(--muted)}.id-field input{width:100%;min-width:0;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}.id-safety-note{font-size:10px;line-height:1.5;color:var(--muted);padding:10px;border-radius:10px;background:var(--soft)}
-</style>
+.wallet-section-copy{display:grid;gap:4px;min-width:0}.wallet-section-copy b{display:block}.id-section-summary{font-size:9px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}.id-section-arrow{margin-left:auto;color:var(--muted);font-size:20px}</style>
 </head>
 <body>
 <main class="app">
@@ -526,7 +526,7 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
  function renderWalletSections(index){
   const item=walletData[index],container=document.getElementById('walletSections');
   if(!item||!container)return;
-  container.innerHTML=(item[7]||[]).map((entry,i)=>{const parts=entry.split('|');return '<button type="button" class="wallet-section" data-section-index="'+i+'"><span class="section-symbol">'+(i+1)+'</span><b>'+escapeWalletText(parts[lang==='te'?1:0]||parts[0])+'</b></button>';}).join('');
+  container.innerHTML=(item[7]||[]).map((entry,i)=>{const parts=entry.split('|'),records=index===1?(idRecords[idStoreKey(i)]||[]):[],sample=records.slice(0,2).map(r=>escapeWalletText(r.name)).join(' · ');return '<button type="button" class="wallet-section" data-section-index="'+i+'"><span class="section-symbol">'+(i+1)+'</span><span class="wallet-section-copy"><b>'+escapeWalletText(parts[lang==='te'?1:0]||parts[0])+'</b>'+(index===1?'<small class="id-section-summary">'+records.length+(lang==='te'?' పత్రాలు':' saved')+(sample?' · '+sample:'')+'</small>':'')+'</span>'+(index===1?'<span class="id-section-arrow">›</span>':'')+'</button>';}).join('');
   document.getElementById('walletSectionEmpty').hidden=false;
   const panel=document.getElementById('idSectionPanel');if(panel)panel.hidden=true;
   document.getElementById('walletSections').hidden=false;document.getElementById('detailNote').hidden=false;
@@ -552,54 +552,6 @@ h1{font-size:clamp(23px,5.8vw,27px);line-height:1.22}
   if(index>=0){const r=(idRecords[idStoreKey(activeIdSection)]||[])[index];if(!r)return;document.getElementById('idDocName').value=r.name;document.getElementById('idIssuer').value=r.issuer;document.getElementById('idExpiry').value=r.expiry;idTempFile=r.file;document.getElementById('idFormTitle').textContent=lang==='te'?'ఐడీ వివరాలు సవరించండి':'Edit ID details';}
   document.getElementById('idAddButton').hidden=true;document.getElementById('idAddForm').hidden=false;
  }
- document.getElementById('walletSections').addEventListener('click',event=>{
-  const button=event.target.closest('[data-section-index]');if(!button)return;
-  const walletIndex=walletData.findIndex(item=>(lang==='te'?item[1]:item[0])===document.getElementById('detailTitle').textContent);
-  if(walletIndex===1){openIdSection(Number(button.dataset.sectionIndex));return;}
-  const section=walletData[walletIndex]?.[7]?.[Number(button.dataset.sectionIndex)];if(!section)return;
-  const title=section.split('|')[lang==='te'?1:0]||section.split('|')[0];
-  document.getElementById('walletSectionEmpty').innerHTML='<div style="font-size:27px">＋</div><strong>'+escapeWalletText(title)+'</strong><p>'+(lang==='te'?'ఈ విభాగానికి వివరాలు జోడించే సదుపాయం తదుపరి దశలో అమలు చేస్తాం.':'Record management for this section will be implemented in the next development step.')+'</p>';
- });
- document.getElementById('idSectionBack').addEventListener('click',closeIdSection);
- document.getElementById('idAddButton').addEventListener('click',()=>showIdForm());
- document.getElementById('idCancelForm').addEventListener('click',()=>{document.getElementById('idAddForm').hidden=true;document.getElementById('idAddButton').hidden=false;});
- document.getElementById('idFileInput').addEventListener('change',e=>{idTempFile=e.target.files?.[0]||null;});
- document.getElementById('idSaveButton').addEventListener('click',()=>{
-  const name=document.getElementById('idDocName').value.trim();if(!name){alert(lang==='te'?'పత్రం పేరు నమోదు చేయండి.':'Enter a document name first.');return;}
-  const key=idStoreKey(activeIdSection);idRecords[key]=idRecords[key]||[];
-  const record={name,issuer:document.getElementById('idIssuer').value.trim(),expiry:document.getElementById('idExpiry').value,file:idTempFile};
-  if(idEditingIndex>=0)idRecords[key][idEditingIndex]=record;else idRecords[key].push(record);
-  document.getElementById('idAddForm').hidden=true;document.getElementById('idAddButton').hidden=false;resetIdForm();renderIdRecords();
- });
- document.getElementById('idRecordsList').addEventListener('click',event=>{
-  const view=event.target.closest('[data-id-view]'),edit=event.target.closest('[data-id-edit]'),del=event.target.closest('[data-id-delete]');
-  const index=Number((view||edit||del)?.dataset.idView??(view||edit||del)?.dataset.idEdit??(view||edit||del)?.dataset.idDelete);
-  const record=(idRecords[idStoreKey(activeIdSection)]||[])[index];if(!record)return;
-  if(view){if(!record.file){alert(lang==='te'?'ఈ రికార్డుకు ఫైల్ జోడించలేదు.':'No file is attached to this record.');return;}const url=URL.createObjectURL(record.file);const win=window.open(url,'_blank','noopener');if(!win)alert(lang==='te'?'పాప్-అప్ అనుమతి అవసరం.':'Allow pop-ups to preview this file.');}
-  else if(edit)showIdForm(index);
-  else if(del&&confirm(lang==='te'?'ఈ ఐడీ రికార్డును తొలగించాలా?':'Delete this ID record?')){idRecords[idStoreKey(activeIdSection)].splice(index,1);renderIdRecords();}
- });
- function escapeWalletText(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
- function openWallet(index){
-  const item=walletData[index];if(!item)return;
-  homeSections.forEach(el=>el.hidden=true);
-  detail.classList.add('active');
-  document.getElementById('detailTitle').textContent=lang==='te'?item[1]:item[0];
-  document.getElementById('detailSymbol').textContent=item[2];
-  document.getElementById('detailSubtitle').textContent=lang==='te'?'వాలెట్ విభాగాలు':'Wallet sections';
-  document.getElementById('detailNote').textContent=lang==='te'?item[6]:item[5];
-  document.getElementById('detailCount').textContent=(item[7]||[]).length+(lang==='te'?' విభాగాలు':' sections');
-  renderWalletSections(index);
-  window.scrollTo({top:0,behavior:'smooth'});
- }
- document.getElementById('walletSections').addEventListener('click',event=>{
-  const button=event.target.closest('[data-section-index]');if(!button)return;
-  const walletIndex=walletData.findIndex(item=>(lang==='te'?item[1]:item[0])===document.getElementById('detailTitle').textContent);
-  const section=walletData[walletIndex]?.[7]?.[Number(button.dataset.sectionIndex)];
-  if(!section)return;
-  const title=section.split('|')[lang==='te'?1:0]||section.split('|')[0];
-  document.getElementById('walletSectionEmpty').innerHTML='<div style="font-size:27px">＋</div><strong>'+escapeWalletText(title)+'</strong><p>'+(lang==='te'?'ఈ విభాగానికి వివరాలు జోడించే సదుపాయం తదుపరి దశలో అమలు చేస్తాం.':'Record management for this section will be implemented in the next development step.')+'</p>';
- });
  function closeWallet(){
   closeIdSection();detail.classList.remove('active');homeSections.forEach(el=>el.hidden=false);
   window.scrollTo({top:0,behavior:'smooth'});
