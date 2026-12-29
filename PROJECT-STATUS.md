@@ -18,7 +18,7 @@
 - [x] GI DIGITAL WALLET identity and approved logo direction
 - [x] Light / Dark theme direction; System is the initial preference
 - [x] Telugu and English language direction
-- [x] Twelve standalone Wallet categories
+- [x] Twelve Wallet definitions retained in code; 10 active Wallets shown in Home
 - [x] Four-tab footer: Home, Activity, Reminders, Profile
 - [x] Full-screen Wallet navigation pattern
 - [x] PWA-first, Android-later development strategy
@@ -60,18 +60,13 @@
 
 **Status:** Prototype implemented; persistence, security and shared reminders pending.
 
-### 3. Security Wallet
-- [x] Five separate sections: Bank Accounts, Banking Apps, Net Banking, Financial Services, Other Financial Logins
-- [x] Demo record form with service name, holder, login ID, password, website/app, reference, expiry, renewal and notes fields
-- [x] Section-wise record list and edit/delete controls in the prototype
-- [x] Temporary reminder preview for Security Wallet expiry / renewal dates
-- [x] Warning that credentials are not securely stored and real credentials must not be entered
-- [ ] Production-grade encrypted credential storage and key management
-- [ ] Trusted authentication and sensitive-record reveal protection
-- [ ] Secure recovery, backup and device-change design
-- [ ] Full security audit and testing
+### 3. Security Wallet — DISABLED
+- [x] Wallet definition and prototype code retained for possible future reconsideration
+- [x] Hidden from the active Home Wallet grid and cannot be opened from Home
+- [x] No new records can be created through the active app navigation
+- [ ] Decide whether any legacy Security Wallet prototype data needs explicit deletion
 
-**Status:** Prototype flow present; credential fields are demo-only. Not safe for real banking credentials.
+**Status:** Disabled by product decision. Not part of the 10 active Wallets. No financial credentials should be entered or retained.
 
 ### 4. Password Wallet
 - [ ] Design and confirm sections
@@ -87,12 +82,12 @@
 - [ ] Reminder integration where applicable
 - [ ] Testing
 
-### 6. Card Wallet
-- [ ] Design and confirm sections
-- [ ] Card record management
-- [ ] Expiry reminders
-- [ ] Sensitive-data protection
-- [ ] Testing
+### 6. Card Wallet — DISABLED
+- [x] Wallet definition retained in code for possible future reconsideration
+- [x] Hidden from the active Home Wallet grid and cannot be opened from Home
+- [ ] Decide whether any legacy Card Wallet prototype data needs explicit deletion
+
+**Status:** Disabled by product decision. Not part of the 10 active Wallets.
 
 ### 7. Health Wallet
 - [ ] Design and confirm sections
@@ -108,14 +103,14 @@
 - [ ] Optional date reminders
 - [ ] Testing
 
-### 9. Money Wallet
+### 9. Money Wallet — KEEP ACTIVE
 - [ ] Design and confirm sections
 - [ ] Budget and money records
 - [ ] Expense tracking and reports
 - [ ] Relevant maturity / renewal reminders
 - [ ] Testing
 
-### 10. Bill Wallet
+### 10. Bill Wallet — KEEP ACTIVE
 - [ ] Design and confirm sections
 - [ ] Bill records and due dates
 - [ ] Reminder and overdue handling
@@ -197,6 +192,11 @@ After each Wallet is completed, update this file in the same repository commit o
 6. Keep security and production-readiness separate from visual / prototype completion.
 
 ## 8. Changelog
+
+### 2026-12-29 — Wallet availability update
+- Disabled Security Wallet and Card Wallet in the Home grid while retaining their definitions and prototype code.
+- Updated Home count to 10 active Wallets; Money Wallet and Bill Wallet remain active.
+- No existing data was deliberately deleted. This UI change does not provide secure storage or guarantee deletion of any legacy data.
 
 ### 2026-12-29 — Initial project tracker
 - Added the living status checklist for all 12 Wallets and shared app systems.
